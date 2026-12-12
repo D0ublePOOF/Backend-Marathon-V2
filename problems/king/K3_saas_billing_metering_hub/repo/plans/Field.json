@@ -1,0 +1,13 @@
+{
+  "product": "Field",
+  "currency": "CNY",
+  "ceilings": [
+    5,
+    10
+  ],
+  "rates": [
+    10,
+    7,
+    4
+  ]
+}

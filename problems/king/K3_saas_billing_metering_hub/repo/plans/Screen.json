@@ -1,0 +1,13 @@
+{
+  "product": "Screen",
+  "currency": "CNY",
+  "ceilings": [
+    25,
+    75
+  ],
+  "rates": [
+    25,
+    10,
+    5
+  ]
+}

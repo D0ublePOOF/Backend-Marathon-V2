@@ -1,0 +1,13 @@
+{
+  "product": "Partner",
+  "currency": "CNY",
+  "ceilings": [
+    10,
+    50
+  ],
+  "rates": [
+    15,
+    8,
+    3
+  ]
+}

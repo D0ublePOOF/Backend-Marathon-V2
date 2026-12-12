@@ -1,0 +1,13 @@
+{
+  "product": "Press",
+  "currency": "CNY",
+  "ceilings": [
+    50,
+    100
+  ],
+  "rates": [
+    3,
+    2,
+    1
+  ]
+}

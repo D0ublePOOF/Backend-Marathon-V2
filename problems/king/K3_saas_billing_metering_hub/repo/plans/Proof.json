@@ -1,0 +1,13 @@
+{
+  "product": "Proof",
+  "currency": "CNY",
+  "ceilings": [
+    6,
+    25
+  ],
+  "rates": [
+    8,
+    6,
+    4
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "product": "Letters",
+  "currency": "CNY",
+  "ceilings": [
+    80,
+    200
+  ],
+  "rates": [
+    4,
+    3,
+    2
+  ]
+}

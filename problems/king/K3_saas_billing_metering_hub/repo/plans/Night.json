@@ -1,0 +1,13 @@
+{
+  "product": "Night",
+  "currency": "CNY",
+  "ceilings": [
+    12,
+    35
+  ],
+  "rates": [
+    7,
+    5,
+    2
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "product": "Studio",
+  "currency": "CNY",
+  "ceilings": [
+    4,
+    9
+  ],
+  "rates": [
+    20,
+    12,
+    3
+  ]
+}

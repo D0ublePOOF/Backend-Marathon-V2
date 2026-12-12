@@ -1,0 +1,13 @@
+{
+  "product": "Pilot",
+  "currency": "CNY",
+  "ceilings": [
+    2,
+    7
+  ],
+  "rates": [
+    12,
+    10,
+    7
+  ]
+}

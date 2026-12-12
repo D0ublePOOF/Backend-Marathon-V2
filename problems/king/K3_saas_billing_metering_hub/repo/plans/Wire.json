@@ -1,0 +1,13 @@
+{
+  "product": "Wire",
+  "currency": "CNY",
+  "ceilings": [
+    8,
+    22
+  ],
+  "rates": [
+    17,
+    8,
+    3
+  ]
+}

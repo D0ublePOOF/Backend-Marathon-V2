@@ -1,0 +1,13 @@
+{
+  "product": "Courier",
+  "currency": "CNY",
+  "ceilings": [
+    35,
+    90
+  ],
+  "rates": [
+    11,
+    7,
+    2
+  ]
+}

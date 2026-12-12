@@ -1,0 +1,13 @@
+{
+  "product": "Archive",
+  "currency": "CNY",
+  "ceilings": [
+    20,
+    80
+  ],
+  "rates": [
+    5,
+    3,
+    1
+  ]
+}
