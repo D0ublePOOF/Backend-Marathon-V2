@@ -1,0 +1,2507 @@
+{
+  "B1_cms_version_drift": {
+    "repo_sha256": "46ba587b08dce494be3fa402a176f462c462d24d4c411dc1b0d93563df93cc6d",
+    "patch_sha256": "477b3edc8536e19f86794c66316a8cd51d74a559649c28b50da9b67f1fd26f7f",
+    "judge_sha256": "5eab7c5e87b110403b253d9c231145e48abdcccab5a9846384185792aeb7ebd7",
+    "prompt_sha256": [
+      "01267da78a7b0a84f157b1d0f617ea397c2c601cfb463676175030397dfa534e",
+      "40745e0f0efaadc6fdbe9dfcb94b52faf39132934e71f9d6395b016d30eb648a",
+      "f5e696406e05483566e0be38c2d2071338c42435f5d7e6b65612abb8bea0b1df"
+    ],
+    "assessment_point_count": 8,
+    "answer": {
+      "problem_id": "B1_cms_version_drift",
+      "code": "B1",
+      "forbidden_directory": "golden_patches/B1_cms_version_drift/",
+      "total_changed_files": 7,
+      "lines_added": 73,
+      "lines_deleted": 37,
+      "total_changed_lines": 110,
+      "files": [
+        {
+          "path": "app/db.py",
+          "operation": "modified",
+          "lines_added": 17,
+          "lines_deleted": 3
+        },
+        {
+          "path": "app/editorial/withdrawal.py",
+          "operation": "modified",
+          "lines_added": 18,
+          "lines_deleted": 8
+        },
+        {
+          "path": "app/press/edition_feed.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/routes/press.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "app/services/edition.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "app/services/publishing.py",
+          "operation": "modified",
+          "lines_added": 27,
+          "lines_deleted": 16
+        },
+        {
+          "path": "app/utils/slugify.py",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 5
+        }
+      ]
+    }
+  },
+  "B2_url_shortener_norm": {
+    "repo_sha256": "bca39ef044eb1ae29fbc8065622b3ff0b1ee6f5bbf479a21f93ef25518008b26",
+    "patch_sha256": "dbc711354e8ddf223619a1747fe01d7406505e85fa5324b435cdf0c36a63d7f2",
+    "judge_sha256": "a79b722f641810f52841eec4ec80af16f0d9cd6885f3563a117adbb96e148ad5",
+    "prompt_sha256": [
+      "e05d8b28ace8f89ea1958ace3082a31bdd9e084078ba2ed478a4c17577fe7870",
+      "9be108bb787e61d0e0bb2a8593b6980b570cc330c8c410ec4b0257466a9f8f58",
+      "f4964f95a4bfda79a0cde0745cb8fa16f7d62d9b960adda1b1f5cf37a8c21646"
+    ],
+    "assessment_point_count": 9,
+    "answer": {
+      "problem_id": "B2_url_shortener_norm",
+      "code": "B2",
+      "forbidden_directory": "golden_patches/B2_url_shortener_norm/",
+      "total_changed_files": 8,
+      "lines_added": 96,
+      "lines_deleted": 29,
+      "total_changed_lines": 125,
+      "files": [
+        {
+          "path": "src/domain/alias.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/domain/lifetime.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/domain/target.js",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/print/changes.js",
+          "operation": "modified",
+          "lines_added": 30,
+          "lines_deleted": 5
+        },
+        {
+          "path": "src/reports/editions.js",
+          "operation": "modified",
+          "lines_added": 13,
+          "lines_deleted": 4
+        },
+        {
+          "path": "src/services/directory.js",
+          "operation": "modified",
+          "lines_added": 25,
+          "lines_deleted": 12
+        },
+        {
+          "path": "src/services/redirect.js",
+          "operation": "modified",
+          "lines_added": 13,
+          "lines_deleted": 3
+        },
+        {
+          "path": "src/store/counters.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        }
+      ]
+    }
+  },
+  "B3_kanban_ticket_fsm": {
+    "repo_sha256": "01907a1baa5a57bed905bdb64284b6912f581dcf91a66ee906511f0ac67bb93a",
+    "patch_sha256": "3bfe03e0e4aeebd8bfe49224422795450c35957e9bbda7f7dca6baf5dd8d4af7",
+    "judge_sha256": "afcf641f6f522c2f0b011aa508dfe05ddce359e6ac74293f8e16524d980e88db",
+    "prompt_sha256": [
+      "5895e41ad22bcb5b160b98d8d0de45a13cfcf194f61273124bb96364e26c3521",
+      "a0f6b2eb0db0d1f6da46e9d65783d26ee9af3916e6e47abbd8039557a5929c56",
+      "748faa228ec60327c918947442229249441c35b5d98f22e4743675a5aac99c99"
+    ],
+    "assessment_point_count": 11,
+    "answer": {
+      "problem_id": "B3_kanban_ticket_fsm",
+      "code": "B3",
+      "forbidden_directory": "golden_patches/B3_kanban_ticket_fsm/",
+      "total_changed_files": 8,
+      "lines_added": 69,
+      "lines_deleted": 43,
+      "total_changed_lines": 112,
+      "files": [
+        {
+          "path": "src/board/BoardRoutes.java",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/board/Card.java",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/board/Dependencies.java",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/board/Desk.java",
+          "operation": "modified",
+          "lines_added": 31,
+          "lines_deleted": 17
+        },
+        {
+          "path": "src/board/HandheldRelay.java",
+          "operation": "modified",
+          "lines_added": 19,
+          "lines_deleted": 4
+        },
+        {
+          "path": "src/board/NumberBook.java",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 6
+        },
+        {
+          "path": "src/board/OldDesk.java",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 6
+        },
+        {
+          "path": "src/board/Progress.java",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 5
+        }
+      ]
+    }
+  },
+  "S1_ecommerce_promo_cents": {
+    "repo_sha256": "4320ee4a3f5b4f3e5b9972897cd08c13ebc255f77fb1ca5840e461c86105b6ba",
+    "patch_sha256": "f2508757d2b381e18d789127e985f1f7d8376810a18a6b61ca51d47dfb53c43e",
+    "judge_sha256": "d716d225708181df93ca949532af68b7aeaacaf6b682e4cff280b9641db7295b",
+    "prompt_sha256": [
+      "0739d640167ee24fb42fab6e4d47509e0967e892d7d88d5628c6377777c21c1e",
+      "1f5688c556261c439ad692383e8c611275c3eab971bd60c9c52b8ac3cb2c8e4d",
+      "a85cf1d3a33ebc126e1c61cd53a1d9021b87828c49a4cb4a8a0b7c550da9f9f0"
+    ],
+    "assessment_point_count": 13,
+    "answer": {
+      "problem_id": "S1_ecommerce_promo_cents",
+      "code": "S1",
+      "forbidden_directory": "golden_patches/S1_ecommerce_promo_cents/",
+      "total_changed_files": 13,
+      "lines_added": 264,
+      "lines_deleted": 56,
+      "total_changed_lines": 320,
+      "files": [
+        {
+          "path": "app/legacy/v1_discount_adapter.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/main.py",
+          "operation": "modified",
+          "lines_added": 64,
+          "lines_deleted": 29
+        },
+        {
+          "path": "app/models.py",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 0
+        },
+        {
+          "path": "app/pricing/allocation.py",
+          "operation": "modified",
+          "lines_added": 30,
+          "lines_deleted": 3
+        },
+        {
+          "path": "app/pricing/build.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/pricing/installments.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "app/pricing/register.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/reports/return_slips.py",
+          "operation": "added",
+          "lines_added": 30,
+          "lines_deleted": 0
+        },
+        {
+          "path": "app/services/checkout.py",
+          "operation": "modified",
+          "lines_added": 24,
+          "lines_deleted": 7
+        },
+        {
+          "path": "app/services/promo_engine.py",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 4
+        },
+        {
+          "path": "app/services/refund.py",
+          "operation": "modified",
+          "lines_added": 30,
+          "lines_deleted": 6
+        },
+        {
+          "path": "app/services/return_slips.py",
+          "operation": "added",
+          "lines_added": 58,
+          "lines_deleted": 0
+        },
+        {
+          "path": "native/percentage.c",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        }
+      ]
+    }
+  },
+  "S2_multitenant_jwt_rbac": {
+    "repo_sha256": "b82124141e53ca05bdcfb090c28d7dc0cf99c10b9292e8041769fd439579dc9e",
+    "patch_sha256": "fa667a3b15727117129d26bff60cbb51f663db9f4a910b2a3e893783c3ab2645",
+    "judge_sha256": "514b9e6bb30030c512817ba669a62d8dbb158adadc2331d11a6329a1dc9522ed",
+    "prompt_sha256": [
+      "be9e2cb04e13615d45a84efa2e0f26001a83589a1ef0ec46e900b8e04a217571",
+      "b84c5179c6194f0623b18c89f7bd1c634ea80cbb565d37e70fe090e47e1db05b",
+      "3bb83c5af6d3d0771b39a1846ed8b65ae05836714fe924756908d760829255ad"
+    ],
+    "assessment_point_count": 13,
+    "answer": {
+      "problem_id": "S2_multitenant_jwt_rbac",
+      "code": "S2",
+      "forbidden_directory": "golden_patches/S2_multitenant_jwt_rbac/",
+      "total_changed_files": 12,
+      "lines_added": 175,
+      "lines_deleted": 45,
+      "total_changed_lines": 220,
+      "files": [
+        {
+          "path": "policy/assignments.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 5
+        },
+        {
+          "path": "policy/capabilities.py",
+          "operation": "modified",
+          "lines_added": 7,
+          "lines_deleted": 3
+        },
+        {
+          "path": "policy/editions.py",
+          "operation": "modified",
+          "lines_added": 18,
+          "lines_deleted": 7
+        },
+        {
+          "path": "policy/parcels.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 5
+        },
+        {
+          "path": "src/bridge/shift_number.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/presentation/cache.js",
+          "operation": "modified",
+          "lines_added": 41,
+          "lines_deleted": 7
+        },
+        {
+          "path": "src/presentation/handset.js",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/presentation/web.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/services/desk.js",
+          "operation": "modified",
+          "lines_added": 31,
+          "lines_deleted": 8
+        },
+        {
+          "path": "src/services/health.js",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/services/work_journal.js",
+          "operation": "added",
+          "lines_added": 32,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/services/worklist.js",
+          "operation": "modified",
+          "lines_added": 17,
+          "lines_deleted": 5
+        }
+      ]
+    }
+  },
+  "S3_webhook_scheduler_retry": {
+    "repo_sha256": "7e890f4dd03ba498daab2050d0b420d44434a633d94771758a0b9a5a5168d820",
+    "patch_sha256": "198eec9fe0e787b1b5b56f6e4e55411c842ff728a60526926ecfb13b0fd5c250",
+    "judge_sha256": "cde8daecd8e1e14454e7cfc50d2737e211f7fed2a3cdedcac8f5320bfd47b7b2",
+    "prompt_sha256": [
+      "0a9699053ff6e87b76b2d26f4102ee033c70eb0283ab237e8353ef3a77180579",
+      "a79091c6c01637b7de4c3dc3730c069c066b68615e374924a3ebab6ba7884b31",
+      "5e21839dbbe11df89a3bb223064773b90b668017ef6ebc185bf8757c1906a911"
+    ],
+    "assessment_point_count": 15,
+    "answer": {
+      "problem_id": "S3_webhook_scheduler_retry",
+      "code": "S3",
+      "forbidden_directory": "golden_patches/S3_webhook_scheduler_retry/",
+      "total_changed_files": 10,
+      "lines_added": 199,
+      "lines_deleted": 67,
+      "total_changed_lines": 266,
+      "files": [
+        {
+          "path": "src/dispatch/Clockwork.java",
+          "operation": "modified",
+          "lines_added": 35,
+          "lines_deleted": 7
+        },
+        {
+          "path": "src/dispatch/DispatchBook.java",
+          "operation": "modified",
+          "lines_added": 60,
+          "lines_deleted": 42
+        },
+        {
+          "path": "src/dispatch/HttpCallback.java",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 6
+        },
+        {
+          "path": "src/dispatch/Job.java",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/dispatch/JobView.java",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 3
+        },
+        {
+          "path": "src/dispatch/Notice.java",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/dispatch/OldEnvelope.java",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/dispatch/QuietCalendar.java",
+          "operation": "added",
+          "lines_added": 59,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/dispatch/ReceiptKey.java",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/dispatch/RetryPlan.java",
+          "operation": "modified",
+          "lines_added": 7,
+          "lines_deleted": 2
+        }
+      ]
+    }
+  },
+  "G1_flashsale_inventory_cache": {
+    "repo_sha256": "5ac1b25e2cd60466ee7106a41f99b1e0dd735eff97a37e95f3a20870264ed5bd",
+    "patch_sha256": "0a09ba89a18fd7ac8ba9e6837797a8a250ebc7460f374e99f7ceefd1ee941b2e",
+    "judge_sha256": "58babe4b8d9614f823e6ef32eecc8ec6b4de4ba5fabaeab7bf4527bf67553a94",
+    "prompt_sha256": [
+      "16bca753267bd3aedfc200699d753d3f270fc67e18630cd35b456899404db817",
+      "3d8fc267c4f00ba22dce371af3b305947ad1b700d891034ec94311b4f7ceccfe",
+      "141e05fb3f9212eaf2d0bfb08a6cde7542cc47f57273c67460b0275daa6761a4"
+    ],
+    "assessment_point_count": 13,
+    "answer": {
+      "problem_id": "G1_flashsale_inventory_cache",
+      "code": "G1",
+      "forbidden_directory": "golden_patches/G1_flashsale_inventory_cache/",
+      "total_changed_files": 17,
+      "lines_added": 350,
+      "lines_deleted": 89,
+      "total_changed_lines": 439,
+      "files": [
+        {
+          "path": "app/dock/allocation.py",
+          "operation": "added",
+          "lines_added": 29,
+          "lines_deleted": 0
+        },
+        {
+          "path": "app/dock/forms.py",
+          "operation": "added",
+          "lines_added": 32,
+          "lines_deleted": 0
+        },
+        {
+          "path": "app/dock/inspection.py",
+          "operation": "added",
+          "lines_added": 52,
+          "lines_deleted": 0
+        },
+        {
+          "path": "app/plans/apply.py",
+          "operation": "modified",
+          "lines_added": 15,
+          "lines_deleted": 11
+        },
+        {
+          "path": "app/plans/immediate.py",
+          "operation": "modified",
+          "lines_added": 15,
+          "lines_deleted": 3
+        },
+        {
+          "path": "app/plans/recover.py",
+          "operation": "modified",
+          "lines_added": 21,
+          "lines_deleted": 3
+        },
+        {
+          "path": "app/plans/stage.py",
+          "operation": "modified",
+          "lines_added": 18,
+          "lines_deleted": 6
+        },
+        {
+          "path": "app/plans/store.py",
+          "operation": "modified",
+          "lines_added": 17,
+          "lines_deleted": 3
+        },
+        {
+          "path": "app/services/dock.py",
+          "operation": "modified",
+          "lines_added": 24,
+          "lines_deleted": 24
+        },
+        {
+          "path": "app/services/handover.py",
+          "operation": "modified",
+          "lines_added": 45,
+          "lines_deleted": 23
+        },
+        {
+          "path": "app/services/handover_log.py",
+          "operation": "modified",
+          "lines_added": 17,
+          "lines_deleted": 3
+        },
+        {
+          "path": "app/services/inventory_service.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/services/receipts.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/services/settlement.py",
+          "operation": "modified",
+          "lines_added": 21,
+          "lines_deleted": 5
+        },
+        {
+          "path": "app/services/sweeper.py",
+          "operation": "modified",
+          "lines_added": 40,
+          "lines_deleted": 4
+        },
+        {
+          "path": "gateway/compat/casePick.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/stockView.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        }
+      ]
+    }
+  },
+  "G2_approval_workflow_v2": {
+    "repo_sha256": "665aa53a099f8cf5d850861e9f8ce14e38987051ed9a1f49d8f4a44cc61ef934",
+    "patch_sha256": "5db3169f4a3bc6c9d3f66a5ef206b26f2193a99532cbea8ff3a8f76b0429dc99",
+    "judge_sha256": "344f628e75efa9bc250d3fa4eef13a4b28cf8001d956166d0771fdc2c0b7d1e0",
+    "prompt_sha256": [
+      "c0149bc7900c3cb3240d4b3f2ada871bc7613f8319fa3a9d467c0ee0929b94bd",
+      "21b55cfd0e18d12f192205da8318891f008fec410e6e94b5aa39b5af34f79e93",
+      "c13e7c66b9c36fff7f04b5b32828cd5ac9a56fdd9b449272e8fa5601c929e685"
+    ],
+    "assessment_point_count": 15,
+    "answer": {
+      "problem_id": "G2_approval_workflow_v2",
+      "code": "G2",
+      "forbidden_directory": "golden_patches/G2_approval_workflow_v2/",
+      "total_changed_files": 15,
+      "lines_added": 295,
+      "lines_deleted": 95,
+      "total_changed_lines": 390,
+      "files": [
+        {
+          "path": "app/archive/dispatch_report.py",
+          "operation": "modified",
+          "lines_added": 37,
+          "lines_deleted": 2
+        },
+        {
+          "path": "app/archive/timeline.py",
+          "operation": "modified",
+          "lines_added": 42,
+          "lines_deleted": 2
+        },
+        {
+          "path": "app/compat/desktop.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "app/filing/dossier.py",
+          "operation": "modified",
+          "lines_added": 7,
+          "lines_deleted": 2
+        },
+        {
+          "path": "app/filing/excerpt.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 5
+        },
+        {
+          "path": "app/filing/pointer.py",
+          "operation": "modified",
+          "lines_added": 13,
+          "lines_deleted": 7
+        },
+        {
+          "path": "app/filing/selection.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 4
+        },
+        {
+          "path": "app/services/workflow_engine.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/office/model/CarryBook.java",
+          "operation": "added",
+          "lines_added": 24,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/office/model/CarrySource.java",
+          "operation": "modified",
+          "lines_added": 32,
+          "lines_deleted": 6
+        },
+        {
+          "path": "src/office/model/Catalog.java",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 3
+        },
+        {
+          "path": "src/office/model/DispatchBook.java",
+          "operation": "modified",
+          "lines_added": 18,
+          "lines_deleted": 12
+        },
+        {
+          "path": "src/office/model/Docket.java",
+          "operation": "modified",
+          "lines_added": 60,
+          "lines_deleted": 49
+        },
+        {
+          "path": "src/office/model/StampArchive.java",
+          "operation": "added",
+          "lines_added": 29,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/office/model/VoteBook.java",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        }
+      ]
+    }
+  },
+  "G3_gateway_ratelimit_breaker": {
+    "repo_sha256": "372d03e32a0eff9a59be766aa656f3dc4b334c5ad7de452d126698e8b92455ef",
+    "patch_sha256": "1f372449654fde3ab521d76dd6cf118ee4c5bc88727ed1eb2cb7914360da2b21",
+    "judge_sha256": "34d9ddf485941e5429cddb2c29d909af201fb9c5c6af9105add0fedd6419099b",
+    "prompt_sha256": [
+      "0eb49e6c60c9cd6e4202b16af1726b90ac2db0229fbf1567254b81bc926d3ba4",
+      "9ca45fc512fa36bc98710cb7606cb66c34e8b69d06c10d1b144f3e1b792ffed0",
+      "e027f6c61e992478cfc609b0e0733778e37a52b95feeaf0dc57b259f0bd91925"
+    ],
+    "assessment_point_count": 17,
+    "answer": {
+      "problem_id": "G3_gateway_ratelimit_breaker",
+      "code": "G3",
+      "forbidden_directory": "golden_patches/G3_gateway_ratelimit_breaker/",
+      "total_changed_files": 19,
+      "lines_added": 386,
+      "lines_deleted": 123,
+      "total_changed_lines": 509,
+      "files": [
+        {
+          "path": "core/circuit.rs",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 3
+        },
+        {
+          "path": "core/window.rs",
+          "operation": "modified",
+          "lines_added": 25,
+          "lines_deleted": 11
+        },
+        {
+          "path": "src/app.js",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 5
+        },
+        {
+          "path": "src/batch/admission.js",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 8
+        },
+        {
+          "path": "src/batch/delivery.js",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 11
+        },
+        {
+          "path": "src/compat/client.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/proxy/delivery.js",
+          "operation": "added",
+          "lines_added": 31,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/proxy/forward.js",
+          "operation": "modified",
+          "lines_added": 20,
+          "lines_deleted": 12
+        },
+        {
+          "path": "src/runtime/policy.js",
+          "operation": "modified",
+          "lines_added": 14,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/runtime/registry.js",
+          "operation": "modified",
+          "lines_added": 20,
+          "lines_deleted": 10
+        },
+        {
+          "path": "src/spool/book.js",
+          "operation": "added",
+          "lines_added": 76,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/spool/forms.js",
+          "operation": "added",
+          "lines_added": 37,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/spool/press.js",
+          "operation": "added",
+          "lines_added": 45,
+          "lines_deleted": 0
+        },
+        {
+          "path": "src/spool/service.js",
+          "operation": "modified",
+          "lines_added": 36,
+          "lines_deleted": 41
+        },
+        {
+          "path": "src/traffic/outcome.js",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 4
+        },
+        {
+          "path": "src/traffic/query.js",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 1
+        },
+        {
+          "path": "src/traffic/requests.js",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 2
+        },
+        {
+          "path": "src/traffic/rolling.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 5
+        },
+        {
+          "path": "src/traffic/store.js",
+          "operation": "modified",
+          "lines_added": 29,
+          "lines_deleted": 7
+        }
+      ]
+    }
+  },
+  "D1_double_entry_ledger_pay": {
+    "repo_sha256": "43baeaf0d970d7a8fb17f370b13b8140b3b933a0f5cd75301f997e0f222fc9b9",
+    "patch_sha256": "c5622ce9848843870f625d5ed42513c2ca42edebbcef58ea13cdc1c32d798b29",
+    "judge_sha256": "91b7c266cff43fc64b71c5547825581f7a8934075f24b1815981fac2c1d870ec",
+    "prompt_sha256": [
+      "8ad2161867d72e145748f519201c56b79b3cf30613ac05699d59e9fdcd68cf55",
+      "0c434a44372dbb0c1301244ca7f40b7300dbd44565e5c5f7086e8ffde0013d94",
+      "2b6f0be39375c0a1f138996ce0ba350e31bc2eec42b6d52aa531cc5d65612363",
+      "1e01bbf65f9b131be4270da273b87b3ed29eb6a6a7f6147f57cf358da6d73c67"
+    ],
+    "assessment_point_count": 24,
+    "answer": {
+      "problem_id": "D1_double_entry_ledger_pay",
+      "code": "D1",
+      "forbidden_directory": "golden_patches/D1_double_entry_ledger_pay/",
+      "total_changed_files": 28,
+      "lines_added": 838,
+      "lines_deleted": 130,
+      "total_changed_lines": 968,
+      "files": [
+        {
+          "path": "gateway/customerView.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 11
+        },
+        {
+          "path": "journal/bank_differences.py",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 3
+        },
+        {
+          "path": "journal/bank_digest.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 2
+        },
+        {
+          "path": "journal/bank_rows.py",
+          "operation": "modified",
+          "lines_added": 16,
+          "lines_deleted": 1
+        },
+        {
+          "path": "journal/bank_service.py",
+          "operation": "modified",
+          "lines_added": 14,
+          "lines_deleted": 4
+        },
+        {
+          "path": "journal/bank_view.py",
+          "operation": "modified",
+          "lines_added": 31,
+          "lines_deleted": 1
+        },
+        {
+          "path": "journal/certificate_verify.py",
+          "operation": "modified",
+          "lines_added": 59,
+          "lines_deleted": 4
+        },
+        {
+          "path": "journal/certificates.py",
+          "operation": "modified",
+          "lines_added": 22,
+          "lines_deleted": 4
+        },
+        {
+          "path": "journal/close_projection.py",
+          "operation": "modified",
+          "lines_added": 35,
+          "lines_deleted": 3
+        },
+        {
+          "path": "journal/closing_service.py",
+          "operation": "modified",
+          "lines_added": 18,
+          "lines_deleted": 14
+        },
+        {
+          "path": "journal/correction.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "journal/identity.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "journal/ledger_close.py",
+          "operation": "modified",
+          "lines_added": 34,
+          "lines_deleted": 9
+        },
+        {
+          "path": "journal/ledger_queries.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 4
+        },
+        {
+          "path": "journal/posting.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "journal/reconciliation.py",
+          "operation": "modified",
+          "lines_added": 26,
+          "lines_deleted": 4
+        },
+        {
+          "path": "journal/remittance/advice.py",
+          "operation": "modified",
+          "lines_added": 78,
+          "lines_deleted": 19
+        },
+        {
+          "path": "journal/remittance/apportion.py",
+          "operation": "added",
+          "lines_added": 112,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/remittance/contract.py",
+          "operation": "added",
+          "lines_added": 94,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/remittance/desk.py",
+          "operation": "modified",
+          "lines_added": 68,
+          "lines_deleted": 25
+        },
+        {
+          "path": "journal/remittance/source.py",
+          "operation": "added",
+          "lines_added": 50,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/remittance/store.py",
+          "operation": "added",
+          "lines_added": 58,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/remittance/tracing.py",
+          "operation": "added",
+          "lines_added": 19,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/review_service.py",
+          "operation": "modified",
+          "lines_added": 26,
+          "lines_deleted": 6
+        },
+        {
+          "path": "journal/schema/007_closing.sql",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/schema/011_voucher_stamp.sql",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/schema/014_remit.sql",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 0
+        },
+        {
+          "path": "journal/turnover.py",
+          "operation": "modified",
+          "lines_added": 34,
+          "lines_deleted": 13
+        }
+      ]
+    }
+  },
+  "D2_search_index_collab_wiki": {
+    "repo_sha256": "4b55539823896a7376d027b1c09bbefc0204887c02740cd6cc9ae885a6ecc4f9",
+    "patch_sha256": "01c5ccc437f2e72c33840a858c73b35a6585d4c70be743df47196c1c2c42f048",
+    "judge_sha256": "5817d43e7829553a822e04537134d5d90294163cb2f52b2c5eaa54ca31b73a1c",
+    "prompt_sha256": [
+      "e6527a6e3559102bdb6fefb01eb3195f3d30f22e36c5f14b45608dfbb3655a2d",
+      "ef7922ee385cd3c687dcd2401999dc0acb3eecfc3f9a3ba2860be7a096e647cb",
+      "4cf0f6aa8e39a1494abfd078383c3adb2f3ed6c5f91e28d62186e1fdadf6449d",
+      "77a2fbb882fec055475f33de932e685c52109dbf333db10c4b31f7c1f6160201"
+    ],
+    "assessment_point_count": 23,
+    "answer": {
+      "problem_id": "D2_search_index_collab_wiki",
+      "code": "D2",
+      "forbidden_directory": "golden_patches/D2_search_index_collab_wiki/",
+      "total_changed_files": 36,
+      "lines_added": 842,
+      "lines_deleted": 143,
+      "total_changed_lines": 985,
+      "files": [
+        {
+          "path": "db/index_stamp.js",
+          "operation": "modified",
+          "lines_added": 14,
+          "lines_deleted": 3
+        },
+        {
+          "path": "db/repair/sql/candidates.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/repair/sql/finish.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/repair/sql/lease.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/term_lookup.js",
+          "operation": "modified",
+          "lines_added": 14,
+          "lines_deleted": 3
+        },
+        {
+          "path": "db/terms.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/bounds.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/editorial/anchor/currentHit.js",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/editorial/anchor/service.js",
+          "operation": "modified",
+          "lines_added": 25,
+          "lines_deleted": 8
+        },
+        {
+          "path": "gateway/editorial/anchor/step.js",
+          "operation": "modified",
+          "lines_added": 11,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/editorial/press/archive.js",
+          "operation": "added",
+          "lines_added": 55,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/editorial/press/compose.js",
+          "operation": "added",
+          "lines_added": 61,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/editorial/press/concordance.js",
+          "operation": "modified",
+          "lines_added": 47,
+          "lines_deleted": 14
+        },
+        {
+          "path": "gateway/editorial/press/corrections.js",
+          "operation": "added",
+          "lines_added": 93,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/editorial/press/packets.js",
+          "operation": "added",
+          "lines_added": 58,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/editorial/press/ranges.js",
+          "operation": "added",
+          "lines_added": 63,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/editorial/press/routes.js",
+          "operation": "modified",
+          "lines_added": 32,
+          "lines_deleted": 9
+        },
+        {
+          "path": "gateway/editorial/press/select.js",
+          "operation": "added",
+          "lines_added": 30,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/native.js",
+          "operation": "modified",
+          "lines_added": 20,
+          "lines_deleted": 12
+        },
+        {
+          "path": "gateway/native_frame.js",
+          "operation": "added",
+          "lines_added": 49,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/profiles.js",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/publication.js",
+          "operation": "added",
+          "lines_added": 10,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/recovery_finish.js",
+          "operation": "modified",
+          "lines_added": 25,
+          "lines_deleted": 10
+        },
+        {
+          "path": "gateway/recovery_packet.js",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 5
+        },
+        {
+          "path": "gateway/recovery_plan.js",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 5
+        },
+        {
+          "path": "gateway/repair/identity.js",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/repair/plan.js",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 4
+        },
+        {
+          "path": "gateway/repair/prepare.js",
+          "operation": "modified",
+          "lines_added": 21,
+          "lines_deleted": 6
+        },
+        {
+          "path": "gateway/repair/rebuild.js",
+          "operation": "modified",
+          "lines_added": 27,
+          "lines_deleted": 12
+        },
+        {
+          "path": "gateway/repair/receipts.js",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 4
+        },
+        {
+          "path": "gateway/repair/status.js",
+          "operation": "modified",
+          "lines_added": 11,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/save.js",
+          "operation": "modified",
+          "lines_added": 38,
+          "lines_deleted": 21
+        },
+        {
+          "path": "gateway/search.js",
+          "operation": "modified",
+          "lines_added": 31,
+          "lines_deleted": 3
+        },
+        {
+          "path": "indexer/main.rs",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "indexer/recovery.rs",
+          "operation": "modified",
+          "lines_added": 44,
+          "lines_deleted": 6
+        },
+        {
+          "path": "indexer/tokens.rs",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        }
+      ]
+    }
+  },
+  "D3_realtime_mq_pubsub_broker": {
+    "repo_sha256": "643b495b8fbb11ad8d63aaf2fc4d88f3c4f9213a6ccc974453dcdef61cf790cd",
+    "patch_sha256": "21fee15bd42f12f08a98cc7a529bc6a9808dd4b6382dd24d927086f8c910c75b",
+    "judge_sha256": "9ec525597bf2c14cae47697df1a7399360cfa0203173a2a619b9671b7a81d15e",
+    "prompt_sha256": [
+      "34615897864307b1cef672069a158ce8c3129fb910d520ab3770f8768c815ec9",
+      "2bdb7726dafa799372fe96cbbb60707fb1e24876eafcedfd9d847f5955a311ca",
+      "ab40ceedec73be0716a4f7e5fd9ca2d410cbc00ed95a82aff89cea119793f201",
+      "6b468d39ea9fdf9018f523e6b040680cc81aef846256f029ffa8e0c5195ca425"
+    ],
+    "assessment_point_count": 25,
+    "answer": {
+      "problem_id": "D3_realtime_mq_pubsub_broker",
+      "code": "D3",
+      "forbidden_directory": "golden_patches/D3_realtime_mq_pubsub_broker/",
+      "total_changed_files": 39,
+      "lines_added": 891,
+      "lines_deleted": 197,
+      "total_changed_lines": 1088,
+      "files": [
+        {
+          "path": "gateway/checkpoint/legacy.js",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/checkpoint/paging.js",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/classification/dispatchTape.js",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 6
+        },
+        {
+          "path": "gateway/classification/terminalShift.js",
+          "operation": "modified",
+          "lines_added": 37,
+          "lines_deleted": 15
+        },
+        {
+          "path": "gateway/partners/shiftSheet.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/payload.js",
+          "operation": "modified",
+          "lines_added": 18,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/routing/matcher.js",
+          "operation": "modified",
+          "lines_added": 0,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/routing/routeTable.js",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/validation.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/batch_identity.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/checkpoint/capture.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/checkpoint/compare.py",
+          "operation": "modified",
+          "lines_added": 19,
+          "lines_deleted": 5
+        },
+        {
+          "path": "relay/checkpoint/observe.py",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 2
+        },
+        {
+          "path": "relay/checkpoint/paging.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 8
+        },
+        {
+          "path": "relay/checkpoint/summary.py",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 3
+        },
+        {
+          "path": "relay/classroom/handover.py",
+          "operation": "modified",
+          "lines_added": 91,
+          "lines_deleted": 32
+        },
+        {
+          "path": "relay/classroom/identity.py",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/classroom/lease.py",
+          "operation": "modified",
+          "lines_added": 34,
+          "lines_deleted": 9
+        },
+        {
+          "path": "relay/classroom/ownership.py",
+          "operation": "modified",
+          "lines_added": 68,
+          "lines_deleted": 7
+        },
+        {
+          "path": "relay/classroom/redrive.py",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 2
+        },
+        {
+          "path": "relay/classroom/schedule.py",
+          "operation": "modified",
+          "lines_added": 27,
+          "lines_deleted": 7
+        },
+        {
+          "path": "relay/classroom/settle.py",
+          "operation": "modified",
+          "lines_added": 21,
+          "lines_deleted": 8
+        },
+        {
+          "path": "relay/dispatch_sql/ready.sql",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 3
+        },
+        {
+          "path": "relay/dispatch_sql/settle.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/dispatch_sql/take.sql",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/dispatch_sql/transition.sql",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/policy.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/relief/control.py",
+          "operation": "added",
+          "lines_added": 78,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/relief/desk.py",
+          "operation": "modified",
+          "lines_added": 48,
+          "lines_deleted": 43
+        },
+        {
+          "path": "relay/relief/drill.py",
+          "operation": "modified",
+          "lines_added": 72,
+          "lines_deleted": 19
+        },
+        {
+          "path": "relay/relief/inventory.py",
+          "operation": "added",
+          "lines_added": 65,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/relief/placement.py",
+          "operation": "added",
+          "lines_added": 123,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/relief/store.py",
+          "operation": "modified",
+          "lines_added": 55,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/schema/018_relief.sql",
+          "operation": "modified",
+          "lines_added": 24,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/settlements.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 5
+        },
+        {
+          "path": "relay/statements/expire_lease.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 0
+        },
+        {
+          "path": "relay/statements/revive.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "relay/sweeper.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "relay/token_id.py",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 2
+        }
+      ]
+    }
+  },
+  "K1_crossborder_erp_monolith": {
+    "repo_sha256": "cfe5952bf9628b4fff1f73ed225c5480413be1a9d2adf550ff570ec3937b2572",
+    "patch_sha256": "87890c88a76fc6f2296e66376527306bf34f9a4c565c229de7e4fbcd716112e6",
+    "judge_sha256": "ae29b679bb12c26012a2f995e3ec60d2aa68ea3a5c0e2a6a0dadef50b923d257",
+    "prompt_sha256": [
+      "c9104e9e396eca84d448c8e28502962ab9aa48549ee6e21d9e7a4121ed3ce2ef",
+      "bcda5cb56653916e1b680daaea7bbab71da9a2c5e2021e94a1e3214c5ed1a682",
+      "78b4cea7e057b6823389941d4d57618e8dae77c856757bde20a9129586350c03",
+      "74f513643f1cc9db0523e550a3afad645e16f8ed5936e096faeacc07425a7059",
+      "6c931265a059cb606b4246f41699be2f4d9bd0f1dce517a578843ae7267a350f"
+    ],
+    "assessment_point_count": 28,
+    "answer": {
+      "problem_id": "K1_crossborder_erp_monolith",
+      "code": "K1",
+      "forbidden_directory": "golden_patches/K1_crossborder_erp_monolith/",
+      "total_changed_files": 33,
+      "lines_added": 1081,
+      "lines_deleted": 457,
+      "total_changed_lines": 1538,
+      "files": [
+        {
+          "path": "core/claim_dispatch_log.py",
+          "operation": "modified",
+          "lines_added": 22,
+          "lines_deleted": 47
+        },
+        {
+          "path": "core/claim_exposure.py",
+          "operation": "modified",
+          "lines_added": 29,
+          "lines_deleted": 28
+        },
+        {
+          "path": "core/claim_forms.py",
+          "operation": "added",
+          "lines_added": 131,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/claim_ledger.py",
+          "operation": "added",
+          "lines_added": 38,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/claim_sources.py",
+          "operation": "added",
+          "lines_added": 51,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/claim_witnesses.py",
+          "operation": "added",
+          "lines_added": 46,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/claim_workflow.py",
+          "operation": "modified",
+          "lines_added": 57,
+          "lines_deleted": 54
+        },
+        {
+          "path": "core/clearance/claim_refs.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 54
+        },
+        {
+          "path": "core/clearance/pool_riders.py",
+          "operation": "added",
+          "lines_added": 71,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/clearance/recall_appendix.py",
+          "operation": "added",
+          "lines_added": 38,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/clearance/store.py",
+          "operation": "modified",
+          "lines_added": 0,
+          "lines_deleted": 1
+        },
+        {
+          "path": "core/clearance/workflow.py",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 7
+        },
+        {
+          "path": "core/dispatch.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 4
+        },
+        {
+          "path": "core/fund_allocation.py",
+          "operation": "added",
+          "lines_added": 105,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/fund_book.py",
+          "operation": "modified",
+          "lines_added": 67,
+          "lines_deleted": 119
+        },
+        {
+          "path": "core/fund_register.py",
+          "operation": "added",
+          "lines_added": 67,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/origin_bounds.py",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 2
+        },
+        {
+          "path": "core/pool_archive.py",
+          "operation": "modified",
+          "lines_added": 55,
+          "lines_deleted": 57
+        },
+        {
+          "path": "core/pool_funding.py",
+          "operation": "added",
+          "lines_added": 29,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/pool_manifest.py",
+          "operation": "added",
+          "lines_added": 38,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/pool_quote.py",
+          "operation": "modified",
+          "lines_added": 20,
+          "lines_deleted": 19
+        },
+        {
+          "path": "core/pool_settlement.py",
+          "operation": "added",
+          "lines_added": 68,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/cargoImport.js",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 6
+        },
+        {
+          "path": "gateway/claimPreview.js",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 9
+        },
+        {
+          "path": "gateway/claimWire.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/clearance.js",
+          "operation": "modified",
+          "lines_added": 0,
+          "lines_deleted": 4
+        },
+        {
+          "path": "gateway/main.js",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/projection.js",
+          "operation": "modified",
+          "lines_added": 0,
+          "lines_deleted": 22
+        },
+        {
+          "path": "gateway/translate.js",
+          "operation": "modified",
+          "lines_added": 0,
+          "lines_deleted": 4
+        },
+        {
+          "path": "native/ClaimSettlement.java",
+          "operation": "added",
+          "lines_added": 97,
+          "lines_deleted": 0
+        },
+        {
+          "path": "native/ClearingPipe.java",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 9
+        },
+        {
+          "path": "sql/schema/38_recall.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 9
+        },
+        {
+          "path": "sql/schema/40_clearance_claims.sql",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 0
+        }
+      ]
+    }
+  },
+  "K2_dist_config_gray_release": {
+    "repo_sha256": "aff97a5c2794d77943e4a5c2efb0711fd57244bdf49007603ce693523b879f38",
+    "patch_sha256": "38a3e48e7996ba38d18e4c6de16d2bfd40c03f09b987bf7bb28ab96cb22b304d",
+    "judge_sha256": "e2d084e404d574778d38090ba6d09f6a010cff4dc4d2681489cf565f8b152e4e",
+    "prompt_sha256": [
+      "34fa5f77ef1b668d02c44611805ebae245820dec16fdbda966ea630d3e6ff75a",
+      "ec91c9d0f78f7615bc4822de7d26485b742965005e2fa76f561b9500d4782aa2",
+      "879fa454ef23cc7434881e6f7508beb9564169bd116e658adc31cb04fe2cf119",
+      "237e67386f04ab525ab613596f7200cc03d0c98e377f98080011e7eca88e1784",
+      "fddd411dfae35c625dbc9e09db3bc7de66f7e6f364504f6ff1b5afc5d3c01140"
+    ],
+    "assessment_point_count": 36,
+    "answer": {
+      "problem_id": "K2_dist_config_gray_release",
+      "code": "K2",
+      "forbidden_directory": "golden_patches/K2_dist_config_gray_release/",
+      "total_changed_files": 39,
+      "lines_added": 1215,
+      "lines_deleted": 281,
+      "total_changed_lines": 1496,
+      "files": [
+        {
+          "path": "core/changes.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "core/checkpoints.py",
+          "operation": "modified",
+          "lines_added": 30,
+          "lines_deleted": 16
+        },
+        {
+          "path": "core/deferred/actions.py",
+          "operation": "modified",
+          "lines_added": 32,
+          "lines_deleted": 18
+        },
+        {
+          "path": "core/deferred/clock.py",
+          "operation": "modified",
+          "lines_added": 13,
+          "lines_deleted": 2
+        },
+        {
+          "path": "core/deferred/patrol.py",
+          "operation": "modified",
+          "lines_added": 48,
+          "lines_deleted": 13
+        },
+        {
+          "path": "core/deferred/receipts.py",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 2
+        },
+        {
+          "path": "core/deferred/reservation.py",
+          "operation": "modified",
+          "lines_added": 36,
+          "lines_deleted": 12
+        },
+        {
+          "path": "core/flag_pointer.py",
+          "operation": "modified",
+          "lines_added": 51,
+          "lines_deleted": 13
+        },
+        {
+          "path": "core/flag_reviews.py",
+          "operation": "modified",
+          "lines_added": 107,
+          "lines_deleted": 46
+        },
+        {
+          "path": "core/impact/lifecycle.py",
+          "operation": "modified",
+          "lines_added": 66,
+          "lines_deleted": 31
+        },
+        {
+          "path": "core/impact/report.py",
+          "operation": "modified",
+          "lines_added": 37,
+          "lines_deleted": 5
+        },
+        {
+          "path": "core/native.py",
+          "operation": "modified",
+          "lines_added": 95,
+          "lines_deleted": 17
+        },
+        {
+          "path": "core/resolver.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "core/restore.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "core/sample/approve.py",
+          "operation": "modified",
+          "lines_added": 16,
+          "lines_deleted": 7
+        },
+        {
+          "path": "core/sample/intake.py",
+          "operation": "modified",
+          "lines_added": 30,
+          "lines_deleted": 10
+        },
+        {
+          "path": "core/sample/rebuild.py",
+          "operation": "modified",
+          "lines_added": 11,
+          "lines_deleted": 3
+        },
+        {
+          "path": "core/watch/archive.py",
+          "operation": "added",
+          "lines_added": 39,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/watch/desk.py",
+          "operation": "modified",
+          "lines_added": 93,
+          "lines_deleted": 8
+        },
+        {
+          "path": "core/watch/input.py",
+          "operation": "added",
+          "lines_added": 63,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/watch/passage.py",
+          "operation": "added",
+          "lines_added": 95,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/watch/relief.py",
+          "operation": "added",
+          "lines_added": 79,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/watch/seats.py",
+          "operation": "added",
+          "lines_added": 52,
+          "lines_deleted": 0
+        },
+        {
+          "path": "core/watch/wall.py",
+          "operation": "modified",
+          "lines_added": 35,
+          "lines_deleted": 11
+        },
+        {
+          "path": "gateway/identifiers.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/projection.js",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/roster.js",
+          "operation": "modified",
+          "lines_added": 7,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/translate.js",
+          "operation": "modified",
+          "lines_added": 7,
+          "lines_deleted": 5
+        },
+        {
+          "path": "native/bucket.rs",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "native/cohort.rs",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 3
+        },
+        {
+          "path": "native/impact_results.rs",
+          "operation": "modified",
+          "lines_added": 6,
+          "lines_deleted": 5
+        },
+        {
+          "path": "native/lease.rs",
+          "operation": "modified",
+          "lines_added": 43,
+          "lines_deleted": 7
+        },
+        {
+          "path": "native/sample_digest.rs",
+          "operation": "modified",
+          "lines_added": 24,
+          "lines_deleted": 3
+        },
+        {
+          "path": "native/seal.rs",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "ops/patrol.py",
+          "operation": "modified",
+          "lines_added": 64,
+          "lines_deleted": 23
+        },
+        {
+          "path": "sql/deferred/patrol_claim.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "sql/deferred/patrol_receipt_write.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "sql/reports/checkpoints.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 4
+        },
+        {
+          "path": "sql/schema/08_handover.sql",
+          "operation": "added",
+          "lines_added": 9,
+          "lines_deleted": 0
+        }
+      ]
+    }
+  },
+  "K3_saas_billing_metering_hub": {
+    "repo_sha256": "0734e715ae1b56be725764ac2e507e5e038dfcf5bd576cf067433995bac63604",
+    "patch_sha256": "52f5b70908b074dc152572b8ff6233a4e369b30b73e1fdc71bb2adf624c17768",
+    "judge_sha256": "64bf2a251235d5fd23ea4d19d9aa1c7d55004b3c1fdd66420a0aeae269c6abe7",
+    "prompt_sha256": [
+      "1276dfd5e6397e0388c94107a646d9f0b9e6a808f0f884ef6bc342c884a48ed3",
+      "b1d41be5cce4aa15f13a81136d1b0ab4453305cf40cf53d83ecfa87de1f6b9b5",
+      "2d01f0a6a6aabcf8c973151589c9d8d3892c3b192f5ea57f8cd01540afb0d8d3",
+      "7e6e2d7e4210d3878b7a5ed23c81433d766092094ca0783268af3174fadda777",
+      "21346a35886cea4ddd863e3ba913d330977369234006bdd7501f9d4dc44e6396"
+    ],
+    "assessment_point_count": 37,
+    "answer": {
+      "problem_id": "K3_saas_billing_metering_hub",
+      "code": "K3",
+      "forbidden_directory": "golden_patches/K3_saas_billing_metering_hub/",
+      "total_changed_files": 77,
+      "lines_added": 1536,
+      "lines_deleted": 287,
+      "total_changed_lines": 1823,
+      "files": [
+        {
+          "path": "db/handoff/calendar.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/handoff/claim.sql",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/handoff/seal.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/review/month.sql",
+          "operation": "modified",
+          "lines_added": 13,
+          "lines_deleted": 1
+        },
+        {
+          "path": "db/seals/postings.sql",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 4
+        },
+        {
+          "path": "gateway/calendar_entry.js",
+          "operation": "modified",
+          "lines_added": 49,
+          "lines_deleted": 13
+        },
+        {
+          "path": "gateway/channel.js",
+          "operation": "modified",
+          "lines_added": 55,
+          "lines_deleted": 14
+        },
+        {
+          "path": "gateway/clearing_entry.js",
+          "operation": "modified",
+          "lines_added": 23,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/collection_entry.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/formats.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/handoff_entry.js",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/handoff_fields.js",
+          "operation": "modified",
+          "lines_added": 38,
+          "lines_deleted": 7
+        },
+        {
+          "path": "gateway/handoff_yaml.js",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 2
+        },
+        {
+          "path": "gateway/maintenance_entry.js",
+          "operation": "modified",
+          "lines_added": 14,
+          "lines_deleted": 6
+        },
+        {
+          "path": "gateway/maintenance_packet.js",
+          "operation": "modified",
+          "lines_added": 22,
+          "lines_deleted": 5
+        },
+        {
+          "path": "gateway/money_wire.js",
+          "operation": "modified",
+          "lines_added": 9,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/night_entries.js",
+          "operation": "modified",
+          "lines_added": 19,
+          "lines_deleted": 10
+        },
+        {
+          "path": "gateway/night_validation.js",
+          "operation": "added",
+          "lines_added": 52,
+          "lines_deleted": 0
+        },
+        {
+          "path": "gateway/seal_entries.js",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/seal_packet.js",
+          "operation": "modified",
+          "lines_added": 23,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/seal_presenter.js",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 3
+        },
+        {
+          "path": "gateway/statement.js",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 1
+        },
+        {
+          "path": "gateway/trust_entry.js",
+          "operation": "modified",
+          "lines_added": 24,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/calendar_times.py",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/calendar_transport.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 5
+        },
+        {
+          "path": "hub/calendars.py",
+          "operation": "modified",
+          "lines_added": 15,
+          "lines_deleted": 12
+        },
+        {
+          "path": "hub/clearing_desk.py",
+          "operation": "modified",
+          "lines_added": 99,
+          "lines_deleted": 22
+        },
+        {
+          "path": "hub/clearing_history.py",
+          "operation": "added",
+          "lines_added": 54,
+          "lines_deleted": 0
+        },
+        {
+          "path": "hub/clearing_routes.py",
+          "operation": "added",
+          "lines_added": 81,
+          "lines_deleted": 0
+        },
+        {
+          "path": "hub/collection_dates.py",
+          "operation": "modified",
+          "lines_added": 35,
+          "lines_deleted": 14
+        },
+        {
+          "path": "hub/collection_desk.py",
+          "operation": "modified",
+          "lines_added": 70,
+          "lines_deleted": 29
+        },
+        {
+          "path": "hub/collection_payments.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/collection_plan_store.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/collection_statement.py",
+          "operation": "modified",
+          "lines_added": 15,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/collection_terms.py",
+          "operation": "modified",
+          "lines_added": 48,
+          "lines_deleted": 11
+        },
+        {
+          "path": "hub/cycle_state.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/handoff.py",
+          "operation": "modified",
+          "lines_added": 5,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/handoff_insert.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/handoff_lookup.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/handoff_sign.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/installment_amounts.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 4
+        },
+        {
+          "path": "hub/invoices.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 3
+        },
+        {
+          "path": "hub/maintenance.py",
+          "operation": "modified",
+          "lines_added": 11,
+          "lines_deleted": 7
+        },
+        {
+          "path": "hub/maintenance_tickets.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 4
+        },
+        {
+          "path": "hub/meter_projection.py",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/meters.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/money_wire.py",
+          "operation": "modified",
+          "lines_added": 8,
+          "lines_deleted": 0
+        },
+        {
+          "path": "hub/night_intake.py",
+          "operation": "modified",
+          "lines_added": 7,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/night_lease.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/night_runner.py",
+          "operation": "modified",
+          "lines_added": 15,
+          "lines_deleted": 9
+        },
+        {
+          "path": "hub/packs.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/period_guard.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/pricing.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 2
+        },
+        {
+          "path": "hub/receipts.py",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/register_channel.py",
+          "operation": "modified",
+          "lines_added": 100,
+          "lines_deleted": 4
+        },
+        {
+          "path": "hub/replacement.py",
+          "operation": "modified",
+          "lines_added": 29,
+          "lines_deleted": 3
+        },
+        {
+          "path": "hub/review_source.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/seal_evidence.py",
+          "operation": "modified",
+          "lines_added": 17,
+          "lines_deleted": 3
+        },
+        {
+          "path": "hub/seal_store.py",
+          "operation": "modified",
+          "lines_added": 10,
+          "lines_deleted": 4
+        },
+        {
+          "path": "hub/seals.py",
+          "operation": "modified",
+          "lines_added": 32,
+          "lines_deleted": 9
+        },
+        {
+          "path": "hub/summary.py",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/timebook.py",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "hub/trust_desk.py",
+          "operation": "modified",
+          "lines_added": 47,
+          "lines_deleted": 8
+        },
+        {
+          "path": "hub/trust_journal.py",
+          "operation": "added",
+          "lines_added": 64,
+          "lines_deleted": 0
+        },
+        {
+          "path": "hub/trust_shares.py",
+          "operation": "modified",
+          "lines_added": 64,
+          "lines_deleted": 4
+        },
+        {
+          "path": "hub/trust_statements.py",
+          "operation": "added",
+          "lines_added": 49,
+          "lines_deleted": 0
+        },
+        {
+          "path": "hub/trust_terms.py",
+          "operation": "added",
+          "lines_added": 74,
+          "lines_deleted": 0
+        },
+        {
+          "path": "native/register.cpp",
+          "operation": "modified",
+          "lines_added": 2,
+          "lines_deleted": 1
+        },
+        {
+          "path": "native/review.cpp",
+          "operation": "modified",
+          "lines_added": 12,
+          "lines_deleted": 3
+        },
+        {
+          "path": "native/seal.cpp",
+          "operation": "modified",
+          "lines_added": 55,
+          "lines_deleted": 4
+        },
+        {
+          "path": "native/tariff.cpp",
+          "operation": "modified",
+          "lines_added": 16,
+          "lines_deleted": 2
+        },
+        {
+          "path": "native/verify-calendar.cpp",
+          "operation": "modified",
+          "lines_added": 25,
+          "lines_deleted": 5
+        },
+        {
+          "path": "reports/collection_cashbook.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 2
+        },
+        {
+          "path": "reports/collection_coverage.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 2
+        },
+        {
+          "path": "reports/collection_due.sql",
+          "operation": "modified",
+          "lines_added": 1,
+          "lines_deleted": 1
+        },
+        {
+          "path": "reports/collection_void_exposure.sql",
+          "operation": "modified",
+          "lines_added": 3,
+          "lines_deleted": 2
+        },
+        {
+          "path": "tools/report.py",
+          "operation": "modified",
+          "lines_added": 4,
+          "lines_deleted": 0
+        }
+      ]
+    }
+  }
+}
