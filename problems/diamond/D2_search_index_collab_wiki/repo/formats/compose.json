@@ -1,0 +1,11 @@
+{
+  "unit": "utf16",
+  "fields": {
+    "id": "leaf",
+    "rev": "issue",
+    "text": "line",
+    "from": "from",
+    "until": "until",
+    "mode": "kind"
+  }
+}

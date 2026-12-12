@@ -1,0 +1,11 @@
+{
+  "unit": "scalar",
+  "fields": {
+    "id": "piece",
+    "rev": "release",
+    "text": "subject",
+    "from": "start",
+    "until": "end",
+    "mode": "method"
+  }
+}

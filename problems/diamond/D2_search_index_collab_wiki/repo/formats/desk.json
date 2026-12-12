@@ -1,0 +1,11 @@
+{
+  "unit": "utf16",
+  "fields": {
+    "id": "doc",
+    "rev": "base",
+    "text": "text",
+    "from": "begin",
+    "until": "end",
+    "mode": "action"
+  }
+}

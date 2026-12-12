@@ -1,0 +1,213 @@
+{
+  "id": "D2_search_index_collab_wiki",
+  "code": "D2",
+  "tier": "diamond",
+  "order_index": 2,
+  "title": "晚版校订与索引交接单",
+  "category": "全文搜索索引与文档协同版本库",
+  "tech_stack": "Node.js Express · SQLite WAL · Rust UTF-8 索引进程",
+  "runtime": "polyglot",
+  "difficulty_tags": [
+    "协作校订",
+    "旧版排印",
+    "文稿归档"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "bartdegoede/python-searchengine",
+      "license": "MIT"
+    },
+    {
+      "repo": "borys25ol/fastapi-realworld-backend",
+      "license": "local snapshot has no license declaration; design reference only"
+    },
+    {
+      "repo": "olivernn/lunr.js",
+      "version": "2.3.9",
+      "license": "MIT"
+    },
+    {
+      "repo": "kpdecker/jsdiff",
+      "version": "5.2.0",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "repo": "ProseMirror/prosemirror-transform",
+      "license": "MIT",
+      "url": "https://github.com/ProseMirror/prosemirror-transform/blob/master/src/map.ts",
+      "usage": "独立实现跨版位置逐步映射和插入时的左右偏向，并核对原生词区间。"
+    }
+  ],
+  "background": "编辑部在同一期里拼接多篇历史稿和外站纸带。发排后，校对员要从印好的字追到原稿，还要找齐同一处引文用了几次。承印厂已经能逐字核回单，缺的是拼版台交给它的冻结原稿和出处。",
+  "symptoms": [
+    "夜班改过稿，次日旧稿的检索命中、批注和维修工单各指不同版。手机端与字节终端也会把同一处标到不同的字上。",
+    "一期里几个栏目引用了同一段话。嵌套版块再裁一次时，字的边缘被切坏了；校对员改好一栏，另一栏的副本仍印旧字。看起来相同的版式字也曾被误当成原稿。"
+  ],
+  "acceptance_criteria": [
+    "恢复各终端的写稿、撤稿、检索、索引交班和历史校样。重印要能找到付印时的版次。把当前稿再编辑一次，不能改变旧刊和原来的工单。",
+    "拼版时，每一层都在被引用的那块成品上按本次声明的单位裁切。例如子块是“甲😀B”，外层用 UTF-16 取 [1,3)，这次只取到“😀”。若前面另印一个竖线，回查时“😀”在新成品占码点 [1,2)，在这篇原稿仍占 UTF-8 字节 [3,7)。",
+    "《编辑部拼版台交接册》给了摘引、拼版、正反查和改签的单据。付印后同一处原稿的完整副本要一起改，部分副本要能说明退单原因。坐标读尺与印厂逐字核对已接好，拼版台负责提供冻结的原稿和出处。"
+  ],
+  "constraints": [
+    "服务离线编译随题 Rust 程序，保留格式目录、磁带回放和各类终端约定。"
+  ],
+  "public_test_cmd": [
+    "node",
+    "--test",
+    "tests/smoke.test.js"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 120,
+  "assessment_points": [
+    {
+      "check": "test_mixed_byte_and_scalar_desks",
+      "criterion": "wire 的码点坐标与 scanner 的 UTF-8 字节坐标按各自规范编辑，截在多字节中间返回 422。替换 emoji 后检索只见新词。"
+    },
+    {
+      "check": "test_seeded_native_concordance",
+      "criterion": "原生词位置来自 UTF-8 字节偏移。混有汉字、重音和 emoji 的前缀只影响字节数，命中仍保留原文大小写。"
+    },
+    {
+      "check": "test_cross_process_parallel_edition",
+      "criterion": "两个进程同基版并发改稿，只允许一个新版本，其余返回 409，不能重复增加历史行。",
+      "challenge": true,
+      "mechanism": "跨进程同版竞争"
+    },
+    {
+      "check": "test_native_process_upgrade_failure_keeps_work_pending",
+      "criterion": "单票重建遇到索引器中断返回 503，错误中保留原票五个字段。跨端重领仍是同一 pending 单，恢复后可完成并查到原文。"
+    },
+    {
+      "check": "test_parallel_repair_window_reclaims_equal_deadline_and_rejects_old_redelivery",
+      "criterion": "两个工位并发领取不会拿到重复行。租约在截止时刻可重领，生成不同 receipt 并增加 attempt；旧回执整批返回 409、error=lease 与首个失效 doc。",
+      "challenge": true,
+      "mechanism": "租约交界重领与旧回执"
+    },
+    {
+      "check": "test_batch_preflight_rolls_back_all_and_keeps_late_editions_searchable",
+      "criterion": "整批重建前要核验每一租约，后续行无效则全批回滚。切到新版的行记 superseded，其余发布成功；迟到重放仍拿原回执。",
+      "challenge": true,
+      "mechanism": "批量预验及旧版隔离"
+    },
+    {
+      "check": "test_proof_modes_reconstruct_both_historical_texts",
+      "criterion": "第三版已发行，按词、行、句、字符的校样都能拼回所选第一版和第二版，表情完整。统一补丁只列这两版的增删行；不存在的版次返回 404。"
+    },
+    {
+      "check": "test_anchor_index_after_splice",
+      "criterion": "跨端改稿后，用源版 scalar 位置映射到新词。搜索命中仍以目标版 UTF-8 字节偏移表达，和步记录的码点单位各自独立。",
+      "challenge": true,
+      "mechanism": "跨坐标定位并核对当前索引"
+    },
+    {
+      "check": "test_press_archived_tape_identity",
+      "criterion": "历史带按码点及版次排序，换序重交回原回单，删一份来源则冲突。",
+      "challenge": true,
+      "mechanism": "来稿存档身份"
+    },
+    {
+      "check": "test_press_quotes_overlap",
+      "criterion": "同一引文的出现位置可重叠，利用紧邻的前后文消除歧义后给出正确原稿位置。",
+      "challenge": true,
+      "mechanism": "有上下文的摘引"
+    },
+    {
+      "check": "test_press_hidden_cycle_is_not_filed",
+      "criterion": "没有进入主版的坏版块也退回整单，改好同号可重新签发。",
+      "challenge": true,
+      "mechanism": "拼版依赖图"
+    },
+    {
+      "check": "test_press_pinned_sources_not_heads",
+      "criterion": "用原文历史拼版，后来改过稿不会改印件，检索依旧跟随有效索引。",
+      "challenge": true,
+      "mechanism": "跨历史与当前版本"
+    },
+    {
+      "check": "test_press_disagreeing_full_witnesses",
+      "criterion": "引出的片段相同而同号原稿余文不同仍应退单；撤稿凭据不能付印。",
+      "challenge": true,
+      "mechanism": "多来源证据一致性"
+    },
+    {
+      "check": "test_press_nested_layout_boundaries",
+      "criterion": "先按码点拼块，再在组合块的 UTF-16 或字节坐标中裁切。",
+      "challenge": true,
+      "mechanism": "嵌套图与字符边界"
+    },
+    {
+      "check": "test_press_map_segments_trimmed",
+      "criterion": "圈出跨多个出处的成品窗口，同时给成品码点、原稿码点和原稿字节位置。",
+      "challenge": true,
+      "mechanism": "来源连续段裁切"
+    },
+    {
+      "check": "test_press_reverse_finds_complete_copies",
+      "criterion": "按原稿字节圈出的词只列完整副本，半个字符不能成区间。",
+      "challenge": true,
+      "mechanism": "逆向逐次追溯"
+    },
+    {
+      "check": "test_press_mirrored_corrections",
+      "criterion": "同一原文圈了两次只办一条改签，所有副本同步改，原刊照旧能重印。",
+      "challenge": true,
+      "mechanism": "原稿归并与副本回放"
+    },
+    {
+      "check": "test_press_clipped_requires_unambiguous_copies",
+      "criterion": "一处改签仅部分进入另一栏时拒绝，改到共同可见部分才可签发。",
+      "challenge": true,
+      "mechanism": "不完整副本防漏改"
+    },
+    {
+      "check": "test_press_seam_and_stale_text",
+      "criterion": "跨版式字和所圈旧文不符要各报成因，两种失败均不占票号。",
+      "challenge": true,
+      "mechanism": "退单后可更正"
+    },
+    {
+      "check": "test_press_overlaps_across_repeats",
+      "criterion": "圈在不同副本里的修改仍按原文判断冲突，不相交的可一起缩短。",
+      "challenge": true,
+      "mechanism": "原稿坐标上的冲突"
+    },
+    {
+      "check": "test_press_racing_edition_and_tickets",
+      "criterion": "不同工位并发拼同一期或签不同更正只能留同一份结果，重启后可查询。",
+      "challenge": true,
+      "mechanism": "版本与票据争用"
+    },
+    {
+      "check": "test_press_impression_folded_pages",
+      "criterion": "印厂换分页、调整交手次序但逐字及出处相同可以重放；改了证据就冲突。",
+      "challenge": true,
+      "mechanism": "物理分页与业务身份"
+    },
+    {
+      "check": "test_press_concordance_uses_frozen_native_boundaries",
+      "criterion": "重取历史原稿原生词界，只认完整引自原稿的词；同词在成品中的多个 UTF-8 位置须齐全。",
+      "challenge": true,
+      "mechanism": "原生索引到印刷出处"
+    }
+  ],
+  "retry_focus": [
+    [
+      "遇到边界报错时先写下出错那次裁切的输入字符串、单位和两端位置。子块里可以同时有引文、版式字和另一个子块；区间落在字符中间要退回，落在边界上才转换。",
+      "同一篇稿在另一个工位已改版时，拿旧稿或外站带先组一期。用重复的引句试一次带上下文的选择，再看成品上两次使用能不能都追回原稿。"
+    ],
+    [
+      "子块取完再加入父块，保留每个成品码点的原稿版次和原稿码点位置。两段外观相邻，只有同一版原文的下一个码点确实接得上，才能合成一个来源段。",
+      "把一次改签映回原稿，再从该段原稿反查所有印次。检查是否有只印了半段的副本，随后用冻结成品去对印厂回单。"
+    ],
+    [
+      "另算一个嵌套块。子块“é🐋Z”后再拼一个“é”，得到“é🐋Zé”，UTF-16 边界依次为 0、1、3、4、5。在这个子块上取 [1,4) 得到“🐋Z”；起点改成 2 会切进鲸鱼，应报 range。",
+      "同一原稿的 abcd 印了两次，原文 bc 改 X 后两次成品都是 aXd，一张改签保留两个印次。如果还有一栏只取了 b，应报 clipped，让校对员知道哪一栏不能跟着改。"
+    ]
+  ]
+}

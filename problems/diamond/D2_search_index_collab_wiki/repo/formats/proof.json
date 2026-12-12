@@ -1,0 +1,11 @@
+{
+  "unit": "utf16",
+  "fields": {
+    "id": "sheet",
+    "rev": "version",
+    "text": "proof",
+    "from": "left",
+    "until": "right",
+    "mode": "mode"
+  }
+}

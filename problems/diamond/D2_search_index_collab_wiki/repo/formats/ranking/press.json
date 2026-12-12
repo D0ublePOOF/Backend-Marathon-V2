@@ -1,0 +1,7 @@
+{
+  "inflection": "surface",
+  "stopWords": "keep",
+  "maxRows": 20,
+  "excerpt": 160,
+  "layout": "line"
+}

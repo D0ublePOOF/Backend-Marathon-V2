@@ -1,0 +1,11 @@
+{
+  "unit": "byte",
+  "fields": {
+    "id": "folio",
+    "rev": "issue",
+    "text": "copy",
+    "from": "offset",
+    "until": "limit",
+    "mode": "job"
+  }
+}

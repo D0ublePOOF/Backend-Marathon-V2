@@ -1,0 +1,11 @@
+{
+  "unit": "scalar",
+  "fields": {
+    "id": "page",
+    "rev": "base",
+    "text": "label",
+    "from": "start",
+    "until": "limit",
+    "mode": "task"
+  }
+}

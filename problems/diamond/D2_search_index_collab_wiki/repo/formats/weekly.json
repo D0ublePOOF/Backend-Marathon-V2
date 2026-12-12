@@ -1,0 +1,11 @@
+{
+  "unit": "scalar",
+  "fields": {
+    "id": "article",
+    "rev": "edition",
+    "text": "body",
+    "from": "begin",
+    "until": "stop",
+    "mode": "act"
+  }
+}

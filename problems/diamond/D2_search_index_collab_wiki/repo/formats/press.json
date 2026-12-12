@@ -1,0 +1,11 @@
+{
+  "unit": "byte",
+  "fields": {
+    "id": "slug",
+    "rev": "generation",
+    "text": "typeset",
+    "from": "offset",
+    "until": "until",
+    "mode": "action"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "unit": "scalar",
+  "fields": {
+    "id": "slug",
+    "rev": "edition",
+    "text": "line",
+    "from": "first",
+    "until": "last",
+    "mode": "op"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "unit": "byte",
+  "fields": {
+    "id": "record",
+    "rev": "revision",
+    "text": "content",
+    "from": "from",
+    "until": "until",
+    "mode": "command"
+  }
+}

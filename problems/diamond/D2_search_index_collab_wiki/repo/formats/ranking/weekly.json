@@ -1,0 +1,7 @@
+{
+  "inflection": "stem",
+  "stopWords": "keep",
+  "maxRows": 20,
+  "excerpt": 132,
+  "layout": "flow"
+}

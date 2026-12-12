@@ -1,0 +1,11 @@
+{
+  "unit": "utf16",
+  "fields": {
+    "id": "paper",
+    "rev": "edition",
+    "text": "text",
+    "from": "anchor",
+    "until": "focus",
+    "mode": "verb"
+  }
+}

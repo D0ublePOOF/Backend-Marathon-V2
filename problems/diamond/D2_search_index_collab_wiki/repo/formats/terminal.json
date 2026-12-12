@@ -1,0 +1,11 @@
+{
+  "unit": "byte",
+  "fields": {
+    "id": "name",
+    "rev": "version",
+    "text": "data",
+    "from": "left",
+    "until": "right",
+    "mode": "kind"
+  }
+}
