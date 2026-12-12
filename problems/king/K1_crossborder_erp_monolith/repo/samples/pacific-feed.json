@@ -1,0 +1,46 @@
+{
+  "title": "pacific-feed",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-pacific-feed",
+        "stock": {
+          "W": 9
+        }
+      }
+    ],
+    [
+      "v1",
+      "sale",
+      {
+        "merchant": "demo-pacific-feed",
+        "number": "PAC-123",
+        "qty": 5,
+        "price": "230",
+        "fx": "1",
+        "service": "pacific"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-pacific-feed",
+        "order": "PAC-123",
+        "return_ref": "pacific-feed-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-pacific-feed",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

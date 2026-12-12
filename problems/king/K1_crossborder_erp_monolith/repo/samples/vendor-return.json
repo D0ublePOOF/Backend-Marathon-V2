@@ -1,0 +1,46 @@
+{
+  "title": "vendor-return",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-vendor-return",
+        "stock": {
+          "D": 2
+        }
+      }
+    ],
+    [
+      "v2",
+      "sale",
+      {
+        "account": "demo-vendor-return",
+        "order_no": "SUP-36",
+        "units_requested": 2,
+        "price_minor": "940",
+        "exchange_rate": "1",
+        "lane": "direct"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-vendor-return",
+        "order": "SUP-36",
+        "return_ref": "vendor-return-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-vendor-return",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

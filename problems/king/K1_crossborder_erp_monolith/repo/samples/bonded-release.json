@@ -1,0 +1,46 @@
+{
+  "title": "bonded-release",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-bonded-release",
+        "stock": {
+          "B": 20
+        }
+      }
+    ],
+    [
+      "v2",
+      "sale",
+      {
+        "account": "demo-bonded-release",
+        "order_no": "BOND-72",
+        "units_requested": 8,
+        "price_minor": "110",
+        "exchange_rate": "1",
+        "lane": "bonded"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-bonded-release",
+        "order": "BOND-72",
+        "return_ref": "bonded-release-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-bonded-release",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

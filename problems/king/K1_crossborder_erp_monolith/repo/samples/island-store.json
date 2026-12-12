@@ -1,0 +1,46 @@
+{
+  "title": "island-store",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-island-store",
+        "stock": {
+          "S": 8
+        }
+      }
+    ],
+    [
+      "v3",
+      "sale",
+      {
+        "tenant": "demo-island-store",
+        "order": "IS-44",
+        "units": 4,
+        "unit_minor": "42",
+        "rate": "1",
+        "lane": "island"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-island-store",
+        "order": "IS-44",
+        "return_ref": "island-store-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-island-store",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

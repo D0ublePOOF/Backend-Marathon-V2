@@ -1,0 +1,1 @@
+INSERT INTO settlements VALUES(?,?,?,?,?,?);

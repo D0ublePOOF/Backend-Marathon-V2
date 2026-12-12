@@ -1,0 +1,46 @@
+{
+  "title": "domestic",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-domestic",
+        "stock": {
+          "E": 4
+        }
+      }
+    ],
+    [
+      "v3",
+      "sale",
+      {
+        "tenant": "demo-domestic",
+        "order": "WH-771",
+        "units": 2,
+        "unit_minor": "3900",
+        "rate": "1",
+        "lane": "standard"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-domestic",
+        "order": "WH-771",
+        "return_ref": "domestic-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-domestic",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

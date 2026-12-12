@@ -1,0 +1,46 @@
+{
+  "title": "night-route",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-night-route",
+        "stock": {
+          "E": 6
+        }
+      }
+    ],
+    [
+      "v3",
+      "sale",
+      {
+        "tenant": "demo-night-route",
+        "order": "EXP-85",
+        "units": 5,
+        "unit_minor": "75",
+        "rate": "1",
+        "lane": "overnight"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-night-route",
+        "order": "EXP-85",
+        "return_ref": "night-route-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-night-route",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

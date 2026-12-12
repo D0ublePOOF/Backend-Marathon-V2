@@ -1,0 +1,46 @@
+{
+  "title": "rail-inbound",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-rail-inbound",
+        "stock": {
+          "N": 15
+        }
+      }
+    ],
+    [
+      "v1",
+      "sale",
+      {
+        "merchant": "demo-rail-inbound",
+        "number": "RAIL-18",
+        "qty": 6,
+        "price": "380",
+        "fx": "1",
+        "service": "rail"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-rail-inbound",
+        "order": "RAIL-18",
+        "return_ref": "rail-inbound-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-rail-inbound",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}

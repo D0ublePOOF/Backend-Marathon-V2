@@ -1,0 +1,46 @@
+{
+  "title": "refurbished",
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "demo-refurbished",
+        "stock": {
+          "R": 12
+        }
+      }
+    ],
+    [
+      "v3",
+      "sale",
+      {
+        "tenant": "demo-refurbished",
+        "order": "RL-50",
+        "units": 3,
+        "unit_minor": "34",
+        "rate": "1",
+        "lane": "returns"
+      }
+    ],
+    [
+      "v3",
+      "refund",
+      {
+        "tenant": "demo-refurbished",
+        "order": "RL-50",
+        "return_ref": "refurbished-R",
+        "units": 1
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "demo-refurbished",
+        "report": "journal"
+      }
+    ]
+  ],
+  "expected_postings": 2
+}
