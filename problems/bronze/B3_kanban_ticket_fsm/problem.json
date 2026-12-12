@@ -1,0 +1,115 @@
+{
+  "id": "B3_kanban_ticket_fsm",
+  "code": "B3",
+  "tier": "bronze",
+  "order_index": 3,
+  "title": "看板已经排满，手持机还能把工单移进去",
+  "category": "任务工单 / Kanban 看板后端",
+  "tech_stack": "Java 21 · HttpServer · 内存看板",
+  "runtime": "java",
+  "difficulty_tags": [
+    "班组编排",
+    "历史终端",
+    "依赖交接"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "pgmorgan/task-manager-api",
+      "license": "ISC"
+    },
+    {
+      "repo": "expressjs/express (examples/multi-router)",
+      "license": "MIT"
+    },
+    {
+      "repo": "kanboard/kanboard",
+      "license": "MIT",
+      "url": "https://github.com/kanboard/kanboard/blob/main/app/Model/ColumnModel.php",
+      "use": "借鉴看板列的在制数量限制，组合泳道号码、跨端移栏与整批验收。"
+    }
+  ],
+  "background": "制作部按永久工单号交接任务。班长在一张交接单上同时签掉本班的一张在制卡，再由下班领一张待办卡；两张卡可能在不同泳道。",
+  "symptoms": [
+    "排版限额 1，甲完工换乙接班，本来够用。有次乙所在泳道已经满了，班长收到退单，甲却仍被记作完工。 旧手持机若先扫接班卡，还会把接卡当成出卡。",
+    "有前置工单未结束、纸面号码被补给新卡和手持机重新打印旧单时，班报与审计也曾对不上。"
+  ],
+  "acceptance_criteria": [
+    "POST /board/relay 收 out、in 两个永久 ID。一次将 out 从 active 改 done，将 in 从 open 改 active，返回两张卡面。排版限额 1，甲出乙进后仍占一个名额。跨泳道分别看交接后的在制数。",
+    "前置未完、接班满额或卡已归档时，保留两端现状和审计。已经是 done、active 的原样重印。开卡排号、前置、普通批次、手持机和审计使用现有工单规则。 旧手持机 POST /v1/relay-slip 的 first、second 各放一个扫描标签，例如 IN:22、OUT:17。先扫哪张都能办，重印和桌面共用原交接。"
+  ],
+  "constraints": [
+    "使用 Java 21 离线编译。HTTP 表单及 JSON 格式以 docs 为准。"
+  ],
+  "public_test_cmd": [
+    "java",
+    "tools/Launch.java",
+    "board.Smoke"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 60,
+  "assessment_points": [
+    {
+      "check": "test_vacant_numbers_are_reused_in_each_interleaved_lane",
+      "criterion": "多条泳道交替建卡、逆序归档号码后，补开的卡按本泳道最小空号依次填补，每张仍有新的永久 ID。"
+    },
+    {
+      "check": "test_dependency_across_shifts",
+      "criterion": "新增前置会引出任意长度的依赖环时返回 409。失败的那条边不写入依赖图。"
+    },
+    {
+      "check": "test_reuse_never_reactivates_archived_id_or_dependency",
+      "criterion": "归档释放的是泳道号码。新卡复用这个号码时仍有新 ID，旧 ID 查询或操作返回 404，已归档的前置也不再阻碍原工单完成。"
+    },
+    {
+      "check": "test_zero_then_one_seat_is_shared_by_desktop_and_handheld",
+      "criterion": "上限为零仍能新建待办，桌面移入受拒且保留原栏。上限调为一后桌面占用最后名额，手持受拒；桌面完成后，原手持请求才可成功。"
+    },
+    {
+      "check": "test_batch_cannot_use_a_prerequisite_that_would_close_later_in_that_commit",
+      "criterion": "父、子工单都在制时，把两张放同一批结办，无论行序都按批前状态拒绝，两张卡与审计不变。手持先结前置后再递交原子单，重复 ID 只留一次实际移栏。",
+      "challenge": true,
+      "mechanism": "同批依赖取提交前状态，拒收后单办前置再重试"
+    },
+    {
+      "check": "test_competing_admissions_never_exceed_one_remaining_slot",
+      "criterion": "并行申请同一泳道最后一个名额，只能放行一笔。其他申请返回 409，不能留下多占的名额。"
+    },
+    {
+      "check": "test_relay_switches_one_occupied_seat_and_reprints_its_receipt",
+      "criterion": "在满额泳道完成一张卡并接走下一张，成功按序入账，同一对已交接卡重印不增审计。"
+    },
+    {
+      "check": "test_relay_rejection_across_two_lanes_keeps_the_outgoing_seat",
+      "criterion": "跨泳道交接时，另一条满员泳道拒收应保留原卡与审计。调整接班名额后，原单能重新办理。"
+    },
+    {
+      "check": "test_relay_obeys_an_unfinished_predecessor_before_admitting_the_next_card",
+      "criterion": "前置工单未完时交接整单等候，前置结清后才同时完工和接卡。"
+    },
+    {
+      "check": "test_half_finished_handover_and_reused_paper_number_are_not_replays",
+      "criterion": "同卡交接、半完工状态和已归档的永久号都得对应退单，重用印号的新卡不能代签。"
+    },
+    {
+      "check": "test_handheld_labels_control_relay_roles_and_reprint_on_either_station",
+      "criterion": "旧手持机先扫接卡也可签交接。缺少出卡标签应整单退回，两种扫描顺序和桌面重印都只留一对审计。"
+    }
+  ],
+  "retry_focus": [
+    [
+      "把一张在制卡和一张待办卡放在同一条已满泳道，再把待办卡换到另一条零名额泳道。查看两次请求后的出卡、接卡、剩余名额和审计。",
+      "接班前仍需把出卡的前置做完。旧手持移动和新交接单看到的是同一张卡。",
+      "先扫 IN 再扫 OUT 办交接，随后在桌面和手持机分别重印。票上的角色和审计都应保持首次交接的结果。"
+    ],
+    [
+      "分别准备已全部交接、只有出卡结清和出卡已经归档的三张单。就算号码被新卡补上，原票据仍持有旧的永久 ID。",
+      "退单后释放接班名额再提交。审计中只该有一次出卡完工和一次接卡，按票据行序排列。"
+    ]
+  ]
+}
