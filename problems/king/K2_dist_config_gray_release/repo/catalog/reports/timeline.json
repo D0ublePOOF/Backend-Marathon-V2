@@ -1,0 +1,10 @@
+{
+  "title": "发布进度表",
+  "columns": [
+    "generation",
+    "stable",
+    "candidate",
+    "weight"
+  ],
+  "audience": "release-office"
+}

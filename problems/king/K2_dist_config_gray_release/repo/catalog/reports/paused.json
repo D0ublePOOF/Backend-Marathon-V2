@@ -1,0 +1,8 @@
+{
+  "title": "零流量暂停单",
+  "columns": [
+    "generation",
+    "candidate"
+  ],
+  "audience": "archive"
+}

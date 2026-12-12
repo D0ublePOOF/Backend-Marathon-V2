@@ -1,0 +1,341 @@
+{
+  "open": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "publish": {
+    "required": [
+      "tenant",
+      "request",
+      "expect",
+      "config",
+      "weight",
+      "salt"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "rollout": {
+    "required": [
+      "tenant",
+      "request",
+      "expect",
+      "release",
+      "weight"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "rollback": {
+    "required": [
+      "tenant",
+      "request",
+      "expect",
+      "target"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "resolve": {
+    "required": [
+      "tenant",
+      "subject",
+      "environment",
+      "application"
+    ],
+    "identifiers": [
+      "subject"
+    ]
+  },
+  "plan": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "history": {
+    "required": [
+      "tenant",
+      "target"
+    ],
+    "identifiers": []
+  },
+  "report": {
+    "required": [
+      "tenant",
+      "report"
+    ],
+    "identifiers": []
+  },
+  "checkpoint": {
+    "required": [
+      "tenant",
+      "request",
+      "target"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "reconcile": {
+    "required": [
+      "tenant",
+      "request",
+      "expect",
+      "witness"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "sampleStage": {
+    "required": [
+      "tenant",
+      "request",
+      "target",
+      "weight",
+      "roster"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "sampleView": {
+    "required": [
+      "tenant",
+      "sample"
+    ],
+    "identifiers": [
+      "sample"
+    ]
+  },
+  "sampleApprove": {
+    "required": [
+      "tenant",
+      "request",
+      "sample",
+      "expect",
+      "witness"
+    ],
+    "identifiers": [
+      "request",
+      "sample"
+    ]
+  },
+  "sampleRebuild": {
+    "required": [
+      "tenant",
+      "sample",
+      "witness"
+    ],
+    "identifiers": [
+      "sample"
+    ]
+  },
+  "sampleReport": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "impactReview": {
+    "required": [
+      "tenant",
+      "request",
+      "sample",
+      "checkpoint",
+      "source",
+      "witness",
+      "environment",
+      "application"
+    ],
+    "identifiers": [
+      "request",
+      "sample",
+      "checkpoint"
+    ]
+  },
+  "impactView": {
+    "required": [
+      "tenant",
+      "request"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "impactRepair": {
+    "required": [
+      "tenant",
+      "request",
+      "stamp"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "impactApply": {
+    "required": [
+      "tenant",
+      "request",
+      "stamp",
+      "expect"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "scheduleOpen": {
+    "required": [
+      "tenant",
+      "request",
+      "review",
+      "stamp",
+      "due"
+    ],
+    "identifiers": [
+      "request",
+      "review"
+    ]
+  },
+  "scheduleClaim": {
+    "required": [
+      "tenant",
+      "request",
+      "message",
+      "owner",
+      "now",
+      "duration"
+    ],
+    "identifiers": [
+      "request",
+      "message",
+      "owner"
+    ]
+  },
+  "scheduleReturn": {
+    "required": [
+      "tenant",
+      "request",
+      "message",
+      "owner",
+      "now",
+      "lease",
+      "reason"
+    ],
+    "identifiers": [
+      "request",
+      "message",
+      "owner"
+    ]
+  },
+  "scheduleCommit": {
+    "required": [
+      "tenant",
+      "request",
+      "message",
+      "owner",
+      "now",
+      "lease",
+      "expect"
+    ],
+    "identifiers": [
+      "request",
+      "message",
+      "owner"
+    ]
+  },
+  "scheduleSweep": {
+    "required": [
+      "tenant",
+      "now"
+    ],
+    "identifiers": []
+  },
+  "scheduleView": {
+    "required": [
+      "tenant",
+      "request"
+    ],
+    "identifiers": [
+      "request"
+    ]
+  },
+  "schedulePatrol": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "flagReview": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "flagCompare": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "flagFreeze": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "flagReceipt": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchNotice": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchPreview": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchSeal": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchPrint": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchTransfer": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchRelief": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "watchPassage": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  }
+}

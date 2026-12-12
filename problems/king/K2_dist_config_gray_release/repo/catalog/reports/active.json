@@ -1,0 +1,11 @@
+{
+  "title": "柜台当前指针",
+  "columns": [
+    "generation",
+    "stable",
+    "candidate",
+    "weight",
+    "salt"
+  ],
+  "audience": "product-ops"
+}

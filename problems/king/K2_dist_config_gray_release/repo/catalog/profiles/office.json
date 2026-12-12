@@ -1,0 +1,21 @@
+{
+  "profile": "office",
+  "defaults": {
+    "worker": {
+      "queue": "forms",
+      "deadline_ms": 150,
+      "parallel": 2
+    },
+    "audit": {
+      "rollup": "weekly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

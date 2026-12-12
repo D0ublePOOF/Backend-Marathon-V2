@@ -1,0 +1,9 @@
+{
+  "title": "分流种子清册",
+  "columns": [
+    "salt",
+    "first_generation",
+    "last_generation"
+  ],
+  "audience": "release-office"
+}

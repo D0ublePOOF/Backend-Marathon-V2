@@ -1,0 +1,21 @@
+{
+  "profile": "helpdesk",
+  "defaults": {
+    "worker": {
+      "queue": "ticket",
+      "deadline_ms": 300,
+      "parallel": 1
+    },
+    "audit": {
+      "rollup": "daily",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

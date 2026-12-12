@@ -1,0 +1,8 @@
+{
+  "title": "发布标签频次",
+  "columns": [
+    "label",
+    "occurrences"
+  ],
+  "audience": "archive"
+}

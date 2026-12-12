@@ -1,0 +1,21 @@
+{
+  "profile": "retail",
+  "defaults": {
+    "worker": {
+      "queue": "checkout",
+      "deadline_ms": 120,
+      "parallel": 2
+    },
+    "audit": {
+      "rollup": "weekly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

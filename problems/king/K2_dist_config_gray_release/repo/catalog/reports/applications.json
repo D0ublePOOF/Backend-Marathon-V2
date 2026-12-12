@@ -1,0 +1,8 @@
+{
+  "title": "应用覆盖清单",
+  "columns": [
+    "release",
+    "target"
+  ],
+  "audience": "product-ops"
+}

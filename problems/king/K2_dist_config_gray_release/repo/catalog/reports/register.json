@@ -1,0 +1,8 @@
+{
+  "title": "版本登记簿",
+  "columns": [
+    "release",
+    "label"
+  ],
+  "audience": "product-ops"
+}

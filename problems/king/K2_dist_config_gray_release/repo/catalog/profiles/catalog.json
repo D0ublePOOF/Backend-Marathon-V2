@@ -1,0 +1,21 @@
+{
+  "profile": "catalog",
+  "defaults": {
+    "worker": {
+      "queue": "product",
+      "deadline_ms": 210,
+      "parallel": 2
+    },
+    "audit": {
+      "rollup": "daily",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

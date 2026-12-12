@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.release-desk.invalid/release-package",
+  "type": "object",
+  "required": ["tenant", "request", "expect", "config", "weight", "salt"],
+  "properties": {
+    "tenant": {"$ref": "#/$defs/identifier"},
+    "request": {"$ref": "#/$defs/identifier"},
+    "expect": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "config": {"$ref": "#/$defs/configuration"},
+    "weight": {"type": "integer", "minimum": 0, "maximum": 10000},
+    "salt": {"type": "string", "maxLength": 240},
+    "label": {"type": "string", "maxLength": 240}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "identifier": {"type": "string", "minLength": 1, "maxLength": 240},
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "global": {"type": "object"},
+        "environments": {"$ref": "#/$defs/sections"},
+        "applications": {"$ref": "#/$defs/sections"}
+      }
+    },
+    "sections": {"type": "object", "additionalProperties": {"type": "object"}}
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "profile": "billing",
+  "defaults": {
+    "worker": {
+      "queue": "invoice",
+      "deadline_ms": 390,
+      "parallel": 3
+    },
+    "audit": {
+      "rollup": "monthly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "恢复点操作",
+  "columns": [
+    "generation",
+    "stable",
+    "candidate",
+    "weight",
+    "salt"
+  ],
+  "audience": "release-office"
+}

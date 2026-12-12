@@ -1,0 +1,282 @@
+{
+  "id": "K2_dist_config_gray_release",
+  "code": "K2",
+  "tier": "king",
+  "order_index": 2,
+  "title": "栖霞发布台的观察席与夜班交接",
+  "category": "分布式配置中心与灰度发布管控平台",
+  "tech_stack": "Node.js 24 / Express、Python 3.11 / SQLite WAL、Rust",
+  "runtime": "polyglot",
+  "timeout_seconds": 150,
+  "difficulty_tags": [
+    "历史分流",
+    "跨班排席",
+    "整组换席",
+    "应急调度"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "open-feature/flagd",
+      "license": "Apache-2.0",
+      "url": "https://github.com/open-feature/flagd",
+      "usage": "历史复核组合了带类型及原因的开关解析和本题已有灰度决策。独立实现。"
+    },
+    {
+      "repo": "qri-io/jsonpointer",
+      "license": "MIT",
+      "url": "https://github.com/qri-io/jsonpointer",
+      "usage": "设计参考 RFC 6901 路径解析，用于复核路径与上下文条件。独立实现。"
+    },
+    {
+      "repo": "google/or-tools",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google/or-tools",
+      "usage": "参考跨班共同排班问题的建模语境，现场观察席、原件和应急判例独立编写。"
+    }
+  ],
+  "background": "门店和平板客户端共用发布中心。值班人员按受众逐步开放新配置，小流量窗口也可能被选为次日的紧急恢复点。",
+  "symptoms": [
+    "上周按一成流量发布，随后升了全量。今天重打那班观察单，客户名单变了。减席电报有改报，几张票分开看都有座，值班长却不能同时兑现。",
+    "新柜机办过对调，旧柜机仍要印出原件。又有房间停用，班组要求尽量让人留在原位，并说明哪几张固定席使整班无解。夜间回滚、灰度开关和档案回执也有老客诉。"
+  ],
+  "acceptance_criteria": [
+    "修好两台柜机共用的发布台，让值班员能从当年的发布记录签观察席、整组换席和做应急排班。旧客户、原签、历次交接和当前预排都要能对账。柜台收不下的单应给出能核对的理由。"
+  ],
+  "constraints": [
+    "保留公开三代接口和报表。所有运行时本机离线。"
+  ],
+  "public_test_cmd": [
+    "python",
+    "-B",
+    "tests/smoke_service.py"
+  ],
+  "hidden_test_cmd": [
+    "python",
+    "-B",
+    "__hidden_judge__/verify_service.py"
+  ],
+  "entry_files_hint": [],
+  "assessment_points": [
+    {
+      "check": "package_receipt_across_ingress",
+      "criterion": "用旧柜台发包，再从另外两版及普通发布接口提交同一业务内容，四次都得到同一张回执。"
+    },
+    {
+      "check": "package_changes_overlay_and_rollback",
+      "criterion": "另一柜台读到发包后的颜色与站点版式；回滚到初始代后，旧柜台须读到原颜色。"
+    },
+    {
+      "check": "sample_rebuild_historical_projection",
+      "criterion": "新版本已经发布，旧名单的索引被清空后重启。错误签章拒修，正确签章重建旧名单且重复修复不增计数，也不改当前发布代。",
+      "challenge": true,
+      "mechanism": "当前代已变与旧样本投影修复"
+    },
+    {
+      "check": "impact_compares_two_archives",
+      "criterion": "从第三代往第一代的检查点做影响评审，比对每个历史访客的分桶、发布版和配置路径差异，并保持原始字节排序。",
+      "challenge": true,
+      "mechanism": "两版分桶、发布版与嵌套配置差异"
+    },
+    {
+      "check": "impact_repairs_once",
+      "criterion": "同一已损坏评审从不同柜台凭正确摘要修复两次，只重建一份报告、增加一次 repairs。"
+    },
+    {
+      "check": "sample_approval_two_desks",
+      "criterion": "同一份抽样经新版和桌面版并发批准，两边只得到一代新计划，权重来自冻结样本。",
+      "challenge": true,
+      "mechanism": "两代字段同时批准唯一新代"
+    },
+    {
+      "check": "schedule_return_fences_clock",
+      "criterion": "交回时旧签章返回 lease_stale；正确交回后状态为 waiting，随后更早的领取时刻被拒绝。"
+    },
+    {
+      "check": "schedule_old_delivery_replay",
+      "criterion": "新班次领取后重放前一轮交回仍回原答，不会释放新租约；用原消息号修改交回备注报 delivery_conflict。",
+      "challenge": true,
+      "mechanism": "交回重放与后继持有人的围栏"
+    },
+    {
+      "check": "schedule_commit_checks_persisted_lease",
+      "criterion": "清理后再领的预约，旧围栏或旧发布代都不能提交；持久化租约被写坏时，即使客户端回送该值也返回 inconsistent_lease。",
+      "challenge": true,
+      "mechanism": "持久化伪租约与实际代号校验"
+    },
+    {
+      "check": "patrol_takeover_fences_former_owner",
+      "criterion": "在租约到期这一毫秒接班，接班人取得下一 epoch 并沿用最初的扫描截止，原持有人再交卷会被拒绝。",
+      "challenge": true,
+      "mechanism": "租约边界接棒与扫描截止冻结"
+    },
+    {
+      "check": "replay_restore_book",
+      "criterion": "多次部分发布、全量发布、回滚及重启后，按任一历史窗口复算客户命中结果，仍用该代的候选、稳定、比率和盐。",
+      "challenge": true,
+      "mechanism": "多轮回滚后重启与冻结分流"
+    },
+    {
+      "check": "frozen_scopes",
+      "criterion": "回滚恢复旧版嵌套配置，包括 null 删除和显式 false，不能改变其他租户同名工单的结果。",
+      "challenge": true,
+      "mechanism": "多层覆盖删除和租户隔离"
+    },
+    {
+      "check": "receipt_partitions",
+      "criterion": "普通 rollout 票号与封存回放分开记账，文本碰巧带 reconcile: 前缀也互不覆盖；回放使用错误的 witness 返回 409 checkpoint_conflict。",
+      "challenge": true,
+      "mechanism": "业务回执分区与重启重放顺序"
+    },
+    {
+      "check": "flag_app_overlay",
+      "criterion": "按系统默认、全局、环境、应用的顺序解析；同键同时有环境值与应用值时读取应用层。"
+    },
+    {
+      "check": "flag_compare_reason",
+      "criterion": "默认值与原值相等也要比较原因；从 VALUE 变为 MISSING 时该查询进入 changed。"
+    },
+    {
+      "check": "flag_pointer_escape",
+      "criterion": "JSON Pointer 只解码一遍 ~0 和 ~1；同键可以同时含斜杠和波浪号，~01 对应原样的 ~1。"
+    },
+    {
+      "check": "watch_path_requires_future_seat",
+      "criterion": "整班排席时先照顾将来只能去同一房的人，两段交接用到同一房号。",
+      "challenge": true,
+      "mechanism": "跨班容量、组约束和可行见证"
+    },
+    {
+      "check": "watch_seam_and_priority",
+      "criterion": "相邻班不抢最后一个座，票号不按界面行序排。",
+      "challenge": true,
+      "mechanism": "跨班容量、组约束和可行见证"
+    },
+    {
+      "check": "watch_archived_cohort",
+      "criterion": "晋级后按旧发布代筛客户，同组未命中人员不占座。",
+      "challenge": true,
+      "mechanism": "历史灰度与观察名单"
+    },
+    {
+      "check": "watch_irreducible_block",
+      "criterion": "两组人同时缺座时，退回能解释同一处冲突的一组票。",
+      "challenge": true,
+      "mechanism": "跨班容量、组约束和可行见证"
+    },
+    {
+      "check": "watch_interval_without_common_room",
+      "criterion": "逐班看都有空座，但跨班的观察人须坐同一间。",
+      "challenge": true,
+      "mechanism": "跨班容量、组约束和可行见证"
+    },
+    {
+      "check": "watch_notice_effective_cut",
+      "criterion": "事故改报移到另一席室后，老收件号仍能重算当班底数。",
+      "challenge": true,
+      "mechanism": "报修有效区间和收件修订"
+    },
+    {
+      "check": "watch_notice_race_and_revision",
+      "criterion": "两台柜机改报同一事故，失败的那张通知不会占下一个收件序号。",
+      "challenge": true,
+      "mechanism": "报修有效区间和收件修订"
+    },
+    {
+      "check": "watch_reordered_seal",
+      "criterion": "纸单换行重送先取原签回执，另一次调席不影响原件。",
+      "challenge": true,
+      "mechanism": "旧签与语义重放"
+    },
+    {
+      "check": "watch_swap_across_prints",
+      "criterion": "两席已满时允许整组互换。两柜和重连后的原印、副印各有自己的版。",
+      "challenge": true,
+      "mechanism": "整组换席与原回执"
+    },
+    {
+      "check": "watch_failed_transfer_retry",
+      "criterion": "一半能办的换席整张退回，可以沿用原号交一张完整的新单。",
+      "challenge": true,
+      "mechanism": "跨班容量、组约束和可行见证"
+    },
+    {
+      "check": "watch_transfer_receipt_first",
+      "criterion": "重复调席即使修订过期也取得原先回执；同号不能换内容。",
+      "challenge": true,
+      "mechanism": "整组换席与原回执"
+    },
+    {
+      "check": "watch_transfer_protects_line",
+      "criterion": "分两班同组交接时，即使席数足够也不可只搬后一人。",
+      "challenge": true,
+      "mechanism": "整组换席与原回执"
+    },
+    {
+      "check": "watch_relief_keeps_posted_positions",
+      "criterion": "临时排班以指定版为起点，保留已经换过的座位。",
+      "challenge": true,
+      "mechanism": "原签约束下的最小扰动调度"
+    },
+    {
+      "check": "watch_relief_occupancy_cost",
+      "criterion": "同样要动一人时先挪占班少的那张，副本保持已签原位。",
+      "challenge": true,
+      "mechanism": "原签约束下的最小扰动调度"
+    },
+    {
+      "check": "watch_relief_pinned_evidence",
+      "criterion": "固定席打破可行性时，冲突单仍能指出究竟哪几张旧票无法挪动。",
+      "challenge": true,
+      "mechanism": "原签约束下的最小扰动调度"
+    },
+    {
+      "check": "watch_legacy_shift_end_to_end",
+      "criterion": "三代柜台从减席、签排、回放到应急打印，查的是同一张单。",
+      "challenge": true,
+      "mechanism": "跨班容量、组约束和可行见证"
+    },
+    {
+      "check": "watch_passage_needs_temporary_room",
+      "criterion": "同一份已签对调分步搬时，两间满房之间需要用到原单允许的过渡席。",
+      "challenge": true,
+      "mechanism": "实际搬席的可达性和最短路线"
+    },
+    {
+      "check": "watch_passage_sealed_but_unreachable",
+      "criterion": "起终两版都签得下，同一刻只能搬一组时可能没有通路。",
+      "challenge": true,
+      "mechanism": "实际搬席的可达性和最短路线"
+    },
+    {
+      "check": "watch_passage_moves_whole_line",
+      "criterion": "同组分属两个班时也要一同搬，腾座要按每班人数核算。",
+      "challenge": true,
+      "mechanism": "实际搬席的可达性和最短路线"
+    },
+    {
+      "check": "watch_passage_tied_routes",
+      "criterion": "等长的临时路线按班序和房号出单，来回查询不产生新版。",
+      "challenge": true,
+      "mechanism": "实际搬席的可达性和最短路线"
+    }
+  ],
+  "retry_focus": [
+    [
+      "从签单前后各取一次客户分流记录，再看当时收到了哪一版减席电报。",
+      "旧纸单的签房和今天的临时推荐各有来源；先拿两张都要坐满一班的票核对。"
+    ],
+    [
+      "同组有一人没进入该代候选名单。留下的人真的能在所选房间从头坐到尾吗？把那间房让给只有一种选择的人再排一次。",
+      "减席改报会替换这起事故整张通知。两个事故仍同时有效时才合计损失。"
+    ],
+    [
+      "两张已坐满的票一起换房，先看换完的整组，再决定是否落版。旧请求过了下一班重交，先找它的原回执。",
+      "应急单从指定的调席版出发，房间底数却要用新收件号。固定人不能挪，其他人先比要动几人，再比占几班。",
+      "值班长纸面允许一组对调，现场搬人却一次只能搬一组。看看两份已签排班之间有没有始终坐得下的路线。"
+    ],
+    [
+      "例如 A、B 各一席，早票可去 A 或 B，晚票只去 A，且同班。整单应签早票 B、晚票 A。遇到两处独立缺座，按规程从末张试撤，才能打印稳定的冲突证据。",
+      "查一张即使调席也能原地工作的旧票。固定和应急预排不能改原印，旧收件号、旧发布代和旧单版须能各自重打。"
+    ]
+  ]
+}

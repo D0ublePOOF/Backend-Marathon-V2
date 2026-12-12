@@ -1,0 +1,21 @@
+{
+  "profile": "events",
+  "defaults": {
+    "worker": {
+      "queue": "stream",
+      "deadline_ms": 180,
+      "parallel": 3
+    },
+    "audit": {
+      "rollup": "daily",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

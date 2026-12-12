@@ -1,0 +1,9 @@
+{
+  "title": "候选版本窗口",
+  "columns": [
+    "candidate",
+    "opened",
+    "latest_touch"
+  ],
+  "audience": "product-ops"
+}

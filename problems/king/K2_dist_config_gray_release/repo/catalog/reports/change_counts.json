@@ -1,0 +1,8 @@
+{
+  "title": "发布工序统计",
+  "columns": [
+    "action",
+    "total"
+  ],
+  "audience": "capacity-planning"
+}

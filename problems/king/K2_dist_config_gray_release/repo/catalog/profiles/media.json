@@ -1,0 +1,21 @@
+{
+  "profile": "media",
+  "defaults": {
+    "worker": {
+      "queue": "transcode",
+      "deadline_ms": 800,
+      "parallel": 2
+    },
+    "audit": {
+      "rollup": "weekly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

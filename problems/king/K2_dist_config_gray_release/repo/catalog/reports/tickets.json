@@ -1,0 +1,9 @@
+{
+  "title": "变更回执单",
+  "columns": [
+    "request",
+    "action",
+    "generation"
+  ],
+  "audience": "capacity-planning"
+}

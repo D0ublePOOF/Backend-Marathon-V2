@@ -1,0 +1,10 @@
+{
+  "title": "版本片段清单",
+  "columns": [
+    "release",
+    "scope",
+    "target",
+    "fragment"
+  ],
+  "audience": "product-ops"
+}

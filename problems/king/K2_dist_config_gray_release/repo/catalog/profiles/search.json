@@ -1,0 +1,21 @@
+{
+  "profile": "search",
+  "defaults": {
+    "worker": {
+      "queue": "index",
+      "deadline_ms": 80,
+      "parallel": 4
+    },
+    "audit": {
+      "rollup": "hourly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

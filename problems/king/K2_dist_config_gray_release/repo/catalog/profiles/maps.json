@@ -1,0 +1,21 @@
+{
+  "profile": "maps",
+  "defaults": {
+    "worker": {
+      "queue": "tiles",
+      "deadline_ms": 90,
+      "parallel": 3
+    },
+    "audit": {
+      "rollup": "hourly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

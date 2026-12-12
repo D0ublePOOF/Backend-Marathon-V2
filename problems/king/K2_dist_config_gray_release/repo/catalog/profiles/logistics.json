@@ -1,0 +1,21 @@
+{
+  "profile": "logistics",
+  "defaults": {
+    "worker": {
+      "queue": "parcel",
+      "deadline_ms": 420,
+      "parallel": 1
+    },
+    "audit": {
+      "rollup": "weekly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}

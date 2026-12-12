@@ -1,0 +1,9 @@
+{
+  "title": "使用过的发布目标",
+  "columns": [
+    "scope",
+    "target",
+    "versions"
+  ],
+  "audience": "release-office"
+}

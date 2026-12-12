@@ -1,0 +1,8 @@
+{
+  "title": "环境覆盖清单",
+  "columns": [
+    "release",
+    "target"
+  ],
+  "audience": "capacity-planning"
+}

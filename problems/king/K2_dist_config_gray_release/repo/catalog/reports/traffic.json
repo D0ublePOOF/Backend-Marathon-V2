@@ -1,0 +1,9 @@
+{
+  "title": "候选集配额",
+  "columns": [
+    "candidate",
+    "weight",
+    "generation"
+  ],
+  "audience": "archive"
+}

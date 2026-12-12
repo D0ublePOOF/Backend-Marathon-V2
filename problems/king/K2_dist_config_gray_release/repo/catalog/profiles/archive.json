@@ -1,0 +1,21 @@
+{
+  "profile": "archive",
+  "defaults": {
+    "worker": {
+      "queue": "record",
+      "deadline_ms": 600,
+      "parallel": 5
+    },
+    "audit": {
+      "rollup": "monthly",
+      "emit": true
+    },
+    "regions": [
+      "east",
+      "west"
+    ],
+    "feature": {
+      "read_only": false
+    }
+  }
+}
