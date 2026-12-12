@@ -1,0 +1,11 @@
+{
+  "lane": "overnight",
+  "priority": [
+    "E",
+    "N",
+    "S",
+    "W"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "express allocation"
+}

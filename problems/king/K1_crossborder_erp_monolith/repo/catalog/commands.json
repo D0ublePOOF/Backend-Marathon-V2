@@ -1,0 +1,409 @@
+{
+  "offline-segment": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "offline-seal": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "open": {
+    "required": [
+      "tenant",
+      "stock"
+    ],
+    "identifiers": []
+  },
+  "sale": {
+    "required": [
+      "tenant",
+      "order",
+      "units",
+      "unit_minor",
+      "rate"
+    ],
+    "identifiers": [
+      "order"
+    ]
+  },
+  "refund": {
+    "required": [
+      "tenant",
+      "return_ref",
+      "order",
+      "units"
+    ],
+    "identifiers": [
+      "return_ref",
+      "order"
+    ]
+  },
+  "snapshot": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "invoice": {
+    "required": [
+      "tenant",
+      "order"
+    ],
+    "identifiers": [
+      "order"
+    ]
+  },
+  "report": {
+    "required": [
+      "tenant",
+      "report"
+    ],
+    "identifiers": []
+  },
+  "settle": {
+    "required": [
+      "tenant",
+      "return_ref",
+      "destination",
+      "rate",
+      "revision"
+    ],
+    "identifiers": [
+      "return_ref"
+    ]
+  },
+  "clearance-draft": {
+    "required": [
+      "tenant",
+      "packet",
+      "revision"
+    ],
+    "identifiers": [
+      "packet"
+    ]
+  },
+  "clearance-view": {
+    "required": [
+      "tenant",
+      "packet"
+    ],
+    "identifiers": [
+      "packet"
+    ]
+  },
+  "clearance-audit": {
+    "required": [
+      "tenant",
+      "packet"
+    ],
+    "identifiers": [
+      "packet"
+    ]
+  },
+  "clearance-seal": {
+    "required": [
+      "tenant",
+      "packet",
+      "revision",
+      "digest"
+    ],
+    "identifiers": [
+      "packet"
+    ]
+  },
+  "clearance-evidence": {
+    "required": [
+      "tenant",
+      "packet"
+    ],
+    "identifiers": [
+      "packet"
+    ]
+  },
+  "closeout-view": {
+    "required": [
+      "tenant",
+      "closeout"
+    ],
+    "identifiers": [
+      "closeout"
+    ]
+  },
+  "closeout-commit": {
+    "required": [
+      "tenant",
+      "closeout",
+      "revision",
+      "dispatches"
+    ],
+    "identifiers": [
+      "closeout"
+    ]
+  },
+  "closeout-recovery-view": {
+    "required": [
+      "tenant",
+      "closeout",
+      "recovery"
+    ],
+    "identifiers": [
+      "closeout",
+      "recovery"
+    ]
+  },
+  "closeout-recovery-commit": {
+    "required": [
+      "tenant",
+      "closeout",
+      "recovery",
+      "revision",
+      "reason"
+    ],
+    "identifiers": [
+      "closeout",
+      "recovery"
+    ]
+  },
+  "recount-stage": {
+    "required": [
+      "tenant",
+      "packet",
+      "recount",
+      "revision",
+      "lines"
+    ],
+    "identifiers": [
+      "packet",
+      "recount"
+    ]
+  },
+  "recount-view": {
+    "required": [
+      "tenant",
+      "packet",
+      "recount"
+    ],
+    "identifiers": [
+      "packet",
+      "recount"
+    ]
+  },
+  "recount-audit": {
+    "required": [
+      "tenant",
+      "packet",
+      "recount"
+    ],
+    "identifiers": [
+      "packet",
+      "recount"
+    ]
+  },
+  "recount-approve": {
+    "required": [
+      "tenant",
+      "packet",
+      "recount",
+      "revision",
+      "digest"
+    ],
+    "identifiers": [
+      "packet",
+      "recount"
+    ]
+  },
+  "handoff-freeze": {
+    "required": [
+      "tenant",
+      "handoff",
+      "packet",
+      "recount",
+      "revision"
+    ],
+    "identifiers": [
+      "handoff"
+    ]
+  },
+  "handoff-ack": {
+    "required": [
+      "tenant",
+      "handoff",
+      "revision",
+      "digest"
+    ],
+    "identifiers": [
+      "handoff"
+    ]
+  },
+  "handoff-view": {
+    "required": [
+      "tenant",
+      "handoff"
+    ],
+    "identifiers": [
+      "handoff"
+    ]
+  },
+  "freight-quote": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "freight-file": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "freight-view": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "freight-withdraw": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "freight-ledger": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "lot-post": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "lot-view": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "lot-book": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "bank-open": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "bank-review": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "bank-claim": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "bank-release": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "bank-refresh": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "bank-close": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "origin-record": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "origin-range": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "origin-file": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "origin-copy": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "recall-file": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "recall-seal": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "recall-copy": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "recall-apply": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "recall-ack": {
+    "required": [
+      "tenant"
+    ],
+    "identifiers": []
+  },
+  "pool-quote": {
+    "required": [],
+    "identifiers": []
+  },
+  "fund-note": {
+    "required": [],
+    "identifiers": []
+  },
+  "fund-statement": {
+    "required": [],
+    "identifiers": []
+  },
+  "pool-close": {
+    "required": [],
+    "identifiers": []
+  },
+  "pool-copy": {
+    "required": [],
+    "identifiers": []
+  }
+}

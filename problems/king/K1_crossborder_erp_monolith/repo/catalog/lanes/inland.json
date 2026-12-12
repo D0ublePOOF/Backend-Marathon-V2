@@ -1,0 +1,11 @@
+{
+  "lane": "inland",
+  "priority": [
+    "W",
+    "S",
+    "N",
+    "E"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "inland handoff"
+}

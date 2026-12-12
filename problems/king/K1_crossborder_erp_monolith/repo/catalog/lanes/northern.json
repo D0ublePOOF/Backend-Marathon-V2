@@ -1,0 +1,11 @@
+{
+  "lane": "northern",
+  "priority": [
+    "N",
+    "E",
+    "W",
+    "S"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "northern zone stock"
+}

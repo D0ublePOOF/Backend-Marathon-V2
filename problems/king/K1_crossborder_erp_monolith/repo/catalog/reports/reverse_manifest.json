@@ -1,0 +1,9 @@
+{
+  "title": "退仓验货单",
+  "columns": [
+    "doc",
+    "warehouse",
+    "credited"
+  ],
+  "audience": "order-desk"
+}

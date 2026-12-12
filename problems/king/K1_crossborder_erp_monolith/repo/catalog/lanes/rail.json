@@ -1,0 +1,11 @@
+{
+  "lane": "rail",
+  "priority": [
+    "N",
+    "W",
+    "S",
+    "E"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "intermodal stock"
+}

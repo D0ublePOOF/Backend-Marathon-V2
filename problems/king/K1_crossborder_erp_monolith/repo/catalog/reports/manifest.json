@@ -1,0 +1,9 @@
+{
+  "title": "销售舱单",
+  "columns": [
+    "doc",
+    "units",
+    "lane"
+  ],
+  "audience": "order-desk"
+}

@@ -1,0 +1,11 @@
+{
+  "lane": "pacific",
+  "priority": [
+    "W",
+    "N",
+    "E",
+    "S"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "west coast consolidation"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "多仓发货交接",
+  "columns": [
+    "doc",
+    "warehouses"
+  ],
+  "audience": "accounting"
+}

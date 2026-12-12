@@ -1,0 +1,8 @@
+{
+  "title": "低库存交接单",
+  "columns": [
+    "warehouse",
+    "on_hand"
+  ],
+  "audience": "accounting"
+}

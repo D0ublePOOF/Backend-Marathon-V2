@@ -1,0 +1,11 @@
+{
+  "lane": "standard",
+  "priority": [
+    "E",
+    "W",
+    "N",
+    "S"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "contract order"
+}

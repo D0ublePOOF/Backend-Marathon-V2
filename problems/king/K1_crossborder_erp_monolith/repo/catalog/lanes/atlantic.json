@@ -1,0 +1,11 @@
+{
+  "lane": "atlantic",
+  "priority": [
+    "E",
+    "S",
+    "W",
+    "N"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "transatlantic cutoff"
+}

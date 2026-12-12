@@ -1,0 +1,10 @@
+{
+  "account": "tenant",
+  "order_no": "order",
+  "credit_no": "return_ref",
+  "units_requested": "units",
+  "price_minor": "unit_minor",
+  "exchange_rate": "rate",
+  "receiving_depot": "destination",
+  "book_revision": "revision"
+}

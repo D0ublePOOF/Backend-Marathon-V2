@@ -1,0 +1,10 @@
+{
+  "title": "仓库拣货单",
+  "columns": [
+    "doc",
+    "seq",
+    "warehouse",
+    "units"
+  ],
+  "audience": "accounting"
+}

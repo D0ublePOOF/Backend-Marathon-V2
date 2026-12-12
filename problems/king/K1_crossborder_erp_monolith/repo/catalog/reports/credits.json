@@ -1,0 +1,10 @@
+{
+  "title": "贷项登记",
+  "columns": [
+    "ref",
+    "doc",
+    "units",
+    "amount"
+  ],
+  "audience": "warehouse"
+}

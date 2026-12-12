@@ -1,0 +1,9 @@
+{
+  "title": "按销售单归集退货",
+  "columns": [
+    "doc",
+    "receipts",
+    "units"
+  ],
+  "audience": "warehouse"
+}

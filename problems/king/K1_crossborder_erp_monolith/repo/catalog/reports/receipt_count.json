@@ -1,0 +1,8 @@
+{
+  "title": "重放登记计数",
+  "columns": [
+    "kind",
+    "documents"
+  ],
+  "audience": "accounting"
+}

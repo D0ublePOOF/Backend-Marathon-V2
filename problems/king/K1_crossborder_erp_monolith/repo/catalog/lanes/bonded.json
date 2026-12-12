@@ -1,0 +1,11 @@
+{
+  "lane": "bonded",
+  "priority": [
+    "B",
+    "E",
+    "W",
+    "N"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "customs clearance"
+}

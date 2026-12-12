@@ -1,0 +1,8 @@
+{
+  "title": "开账库位",
+  "columns": [
+    "warehouse",
+    "units"
+  ],
+  "audience": "accounting"
+}

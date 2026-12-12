@@ -1,0 +1,11 @@
+{
+  "lane": "island",
+  "priority": [
+    "S",
+    "E",
+    "N",
+    "W"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "island cutoff"
+}

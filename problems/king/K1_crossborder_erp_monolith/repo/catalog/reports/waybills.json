@@ -1,0 +1,9 @@
+{
+  "title": "承运线路件数",
+  "columns": [
+    "lane",
+    "orders",
+    "units"
+  ],
+  "audience": "order-desk"
+}

@@ -1,0 +1,10 @@
+{
+  "title": "外汇销售凭证",
+  "columns": [
+    "doc",
+    "rate",
+    "unit_minor",
+    "total"
+  ],
+  "audience": "warehouse"
+}

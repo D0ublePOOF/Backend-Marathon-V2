@@ -1,0 +1,11 @@
+{
+  "lane": "direct",
+  "priority": [
+    "D",
+    "E",
+    "S",
+    "W"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "vendor transfer"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "总账流水",
+  "columns": [
+    "doc",
+    "kind",
+    "amount"
+  ],
+  "audience": "accounting"
+}

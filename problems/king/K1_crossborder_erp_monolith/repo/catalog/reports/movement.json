@@ -1,0 +1,10 @@
+{
+  "title": "仓库进销存流水",
+  "columns": [
+    "warehouse",
+    "ref",
+    "units",
+    "reason"
+  ],
+  "audience": "order-desk"
+}

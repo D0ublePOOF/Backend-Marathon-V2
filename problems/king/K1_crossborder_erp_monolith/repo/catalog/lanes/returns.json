@@ -1,0 +1,11 @@
+{
+  "lane": "returns",
+  "priority": [
+    "R",
+    "W",
+    "N",
+    "S"
+  ],
+  "unlisted": "after-priority-ascii",
+  "dispatch_note": "refurbished pool"
+}

@@ -1,0 +1,8 @@
+{
+  "title": "库位可用量",
+  "columns": [
+    "warehouse",
+    "on_hand"
+  ],
+  "audience": "warehouse"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "待退资格清单",
+  "columns": [
+    "doc",
+    "units",
+    "returned"
+  ],
+  "audience": "warehouse"
+}

@@ -1,0 +1,247 @@
+{
+  "id": "K1_crossborder_erp_monolith",
+  "code": "K1",
+  "tier": "king",
+  "order_index": 1,
+  "title": "海桐跨境仓的联保追偿卷",
+  "category": "跨境多仓供应链 ERP（订单+仓储+物流+财务四合一）",
+  "tech_stack": "Node.js 24 / Express、Python 3.11 / SQLite WAL、Java 21",
+  "runtime": "polyglot",
+  "timeout_seconds": 150,
+  "difficulty_tags": [
+    "共有货损",
+    "赔款票跨案分配",
+    "双时点基金账",
+    "追溯换签",
+    "口岸原件"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "jshttp/etag",
+      "license": "MIT"
+    },
+    {
+      "repo": "brick/money",
+      "license": "MIT",
+      "url": "https://github.com/brick/money/blob/main/src/Money.php",
+      "usage": "设计借鉴。按比例分摊整分及余数的做法接入 Java 清分和原销售出货记录，本题自行实现。"
+    }
+  ],
+  "background": "海桐要把几家货主的同一宗召回事故合在一卷办。仓库交货流记录，财务交采购票和实际到账的赔款，互助基金补上未赔的部分。三代柜台共用这套账，口岸会留存当时的纸件。",
+  "symptoms": [
+    "同一炉混装货有几家货主报了案。各案单看都说得通，合卷后有时多出一箱货，有时一张银行回款赔了两家。",
+    "互助金有几笔不同到期日的钱。补来的旧日更正改变了一笔支出的来处，后来已经退过的钱和当天可用的余额就对不上了。",
+    "早班换签了联保卷，晚班重印老回执和口岸附页，拿到的金额却随今天的账变了。还有一份被退回的卷，在基金里留下了支出。"
+  ],
+  "acceptance_criteria": [
+    "让单案和联案都能办理。联案的最低、最高未赔额各要有一份仓库能认、银行和每个货主都能对回原票的逐行清单。",
+    "基金出纳要能按收文时点和作业日查账，看清每笔钱还剩多少、哪笔支出用了它、退回的钱去了哪里。",
+    "同一份联保封卷从报价到入账要一起办成。旧卷重印、换签、收文号重送以及两柜同时办理，都要有可核对的原始凭证。口岸也要能重印自己收件那天看到的两套数字。",
+    "联保约款在 docs/pool_policy.md，互助金章程在 docs/fund_charter.md，签卷规程在 docs/pool_filing.md。口岸附页见 docs/clearance.md。核对旧单案、仓库、采购和银行时，可以在同目录查各自的凭证口径。"
+  ],
+  "constraints": [
+    "保留 v1/v2/v3 和报表接口。单机离线，所有端口由系统分配。"
+  ],
+  "public_test_cmd": [
+    "python",
+    "-B",
+    "tests/smoke_service.py"
+  ],
+  "hidden_test_cmd": [
+    "python",
+    "-B",
+    "__hidden_judge__/verify_service.py"
+  ],
+  "entry_files_hint": [],
+  "assessment_points": [
+    {
+      "check": "claim_end_to_end_handover_keeps_the_trading_ledger_intact",
+      "criterion": "从正常营业、到货和银行单开始，两个柜台能递交、核价、封卷、重印、过账并签收同一案。营业账继续保持自己的库存、净额和修订。",
+      "mechanism": "贯通普通 HTTP 交接链并逐项核对原营业账",
+      "challenge": true
+    },
+    {
+      "check": "claim_restart_between_payment_and_signature_reuses_first_receipt",
+      "criterion": "汇款成功、签收前换柜重送时，返回原汇号和首次余额。未占用的重送号可用于下一版，已被别版占用的号须报冲突。",
+      "mechanism": "重启后复原首次过账，区分真实投递号和重送携带的号码",
+      "challenge": true
+    },
+    {
+      "check": "claim_import_distinguishes_line_order_from_cover_priority",
+      "criterion": "进口单的货行可以换序，合同的分票和行优先级必须保留；重复表头相矛盾时可以改好原号重交。",
+      "mechanism": "识别等价报文、合同变更和同包冲突",
+      "challenge": true
+    },
+    {
+      "check": "pool_cross_filed_goods_have_one_real_purchase_interval",
+      "criterion": "各案单独有原件还须能一起承保。共报的一箱认同一采购位置，邻箱可以接着占票，串册、重复占位或指向未登记版时柜台须说明原因。",
+      "mechanism": "跨案物理身份、精确登记版和共用采购区段",
+      "challenge": true
+    },
+    {
+      "check": "pool_one_physical_cent_is_divided_once_at_its_ticket_position",
+      "criterion": "一张大额采购票拆到几箱，又由不同货主共保时，各箱先认原票货位，再按持份分足整分。并列尾分应归合同约定的那一行。",
+      "mechanism": "原票累计取整、共享货权精确余数与尾分归属",
+      "challenge": true
+    },
+    {
+      "check": "pool_shared_vouchers_follow_the_endorsement_chain",
+      "criterion": "同一张到账票沿签约次序跨案使用。每家按自己的合同先后领款，两家分别重排合同时要能核出余额和逐行实抵。",
+      "mechanism": "多成员与多级背书次序下的单票余额",
+      "challenge": true
+    },
+    {
+      "check": "pool_extremes_follow_one_packing_through_all_insured_interests",
+      "criterion": "箱内点数未知时，两端的赔付都须给出一份实际装得出的货。拆箱、报损、再次合箱和多家同时持货仍须用同一份去向。",
+      "mechanism": "跨案可行的物理向量和非线性赔款端点",
+      "challenge": true
+    },
+    {
+      "check": "pool_witness_ties_are_decided_by_physical_marks",
+      "criterion": "相同未赔额能由几种分货实现时，按仓批先后确定损失两端的实物明细。改行名和换签约顺序后，实物依据仍可核对。",
+      "mechanism": "仓批向量的码点次序与归档打印顺序各自独立",
+      "challenge": true
+    },
+    {
+      "check": "pool_registered_parties_and_three_old_cuts_select_their_own_evidence",
+      "criterion": "持旧版与新版的几个案可在同一册里合办。迟到的点数、调价、银行回单须在各自截止生效，未到的原件须能定位。",
+      "mechanism": "混合合同版本、历史收文切片与追溯重报",
+      "challenge": true
+    },
+    {
+      "check": "pool_bulk_release_leaves_one_limited_stock_for_many_parties",
+      "criterion": "整柜放行和报损之后，多家只能共报仍在手的少量实物。限额按不同仓批与真实件数核定，各家重复出现的货位可依实分赔。",
+      "mechanism": "大批量守恒、去重后的物理容量及逐箱持份",
+      "challenge": true
+    },
+    {
+      "check": "fund_two_clocks_keep_the_effective_leaf_for_every_root",
+      "criterion": "补交的更正把到账或用款移到查账日以外，再改回以前。每张对账单都要按当时已经收下的纸本还原原号、日期和余额。",
+      "mechanism": "先按收文位置选整条更正链，再按工作日重放",
+      "challenge": true
+    },
+    {
+      "check": "fund_tranches_keep_expiration_and_first_filing_priority",
+      "criterion": "多层钱同时能垫款时，先到期的先动用。同到期的旧单经更正后保留原先队位，到期当天和次日的分层金额各自对账。",
+      "mechanism": "到期日边界、初次收件次序和大额整分的联合分配",
+      "challenge": true
+    },
+    {
+      "check": "fund_each_partial_return_unwinds_its_own_spending_layers",
+      "criterion": "同一用款单分次退回时，先减未垫付的金额，再把已垫付的钱退回原层。期间其他用款占了部分余额，过期层的退回仍须单列。",
+      "mechanism": "跨用款持有的实际分摊和部分逆冲",
+      "challenge": true
+    },
+    {
+      "check": "fund_return_and_new_loss_on_one_day_keep_separate_owners",
+      "criterion": "两本基金累计来款和损失相同，当日先退还是先垫会改变谁拿到快到期的钱。后收款和退回余额都要留在当时可以承接的单上。",
+      "mechanism": "同日原件顺序、后收资金与无追补缺口",
+      "challenge": true
+    },
+    {
+      "check": "fund_correction_cannot_leave_later_returns_unfunded",
+      "criterion": "改动旧用款日期、面额或初次退款，须对得上所有已经收下的后续退款。退件整笔撤回，改妥后原号仍能办，原用款也能继续退款。",
+      "mechanism": "未来已知退款约束当前更正的原子受理",
+      "challenge": true
+    },
+    {
+      "check": "fund_receipt_replays_its_semantics_even_after_being_corrected",
+      "criterion": "旧纸本被更正后，换柜复送仍领首次收条。改内容、接错前件、换退款对象或拿错基础收文位时，按来件性质说明原因。",
+      "mechanism": "跨代历史 JSON 的业务等价、更正链和退件先后",
+      "challenge": true
+    },
+    {
+      "check": "fund_competing_amendments_preserve_one_lineage_per_book",
+      "criterion": "两柜同时更正同一基金的前件，只有一份能接上；同一份退款同时到柜只记一次。换柜重启后，各商户、各基金都能按自己的收文位重印。",
+      "mechanism": "同基金并发收文与跨商户独立历史序列",
+      "challenge": true
+    },
+    {
+      "check": "pool_signed_quote_and_first_fund_draw_form_one_receipt",
+      "criterion": "共保签卷按同一批货的最高未赔额记入基金，保留当日资金分摊。多张合法采购票合起来的全部整分也须对回原扣款。",
+      "mechanism": "联合分货、跨案赔款与初次过账的精确交接",
+      "challenge": true
+    },
+    {
+      "check": "pool_replacement_redates_the_original_debit_and_other_files",
+      "criterion": "补卷提前或推迟作业日时，重新核对同基金其他案件的分摊、后续退款与旧收文截止。第三次换期仍接在同一笔原扣款上。",
+      "mechanism": "回溯替代受控本金及跨案的到期层次",
+      "challenge": true
+    },
+    {
+      "check": "pool_failed_replacement_releases_both_registers_for_resubmission",
+      "criterion": "更正造成已办退款超额、或把扣款移到退款之后时，卷和基金都应退回。订正退款后，用原来的版号和收文号能继续办理。",
+      "mechanism": "跨作业日约束的全卷原子回退",
+      "challenge": true
+    },
+    {
+      "check": "pool_archived_agreement_replays_by_signed_identity_before_any_live_check",
+      "criterion": "新资料改变了实时基金和登记版后，重印或同意重送仍回原封。经办人调换成员、改签署份额或版号内容时须指出冲突。",
+      "mechanism": "物理签件与当前台账分离，按签办内容认定重送",
+      "challenge": true
+    },
+    {
+      "check": "pool_owned_posting_numbers_survive_replacement_and_keep_their_scope",
+      "criterion": "接替后原收文和新收文仍有归属，普通来单可以对原扣款退款。另一份卷不能借走旧号，各基金可独立使用相同号。",
+      "mechanism": "受控扣款替代链和普通收文在基金内的唯一归属",
+      "challenge": true
+    },
+    {
+      "check": "pool_competing_editions_and_ordinary_receipts_share_one_fund_position",
+      "criterion": "两柜同时接卷、重送相同申请，或遇到普通基金来单时，签收次序和实际入账位置必须一致。另一柜补齐前卷和基金基础后能重提。",
+      "mechanism": "同一写入边界上的签卷序、基金序和幂等归档",
+      "challenge": true
+    },
+    {
+      "check": "pool_rejections_observe_source_head_before_number_and_number_before_appraisal",
+      "criterion": "基金或上游时点过时、收文号已有人使用、采购票在途须分别指出。补齐原件后能用之前退回的卷号和空闲收文号办妥。",
+      "mechanism": "跨柜收单先后、号位核对与迟到凭证恢复",
+      "challenge": true
+    },
+    {
+      "check": "joint_customs_original_and_revised_funding_have_different_dates",
+      "criterion": "一份附页要同时印出原签金额和核账日可见的有效扣款。更正将扣款移到别日后，两个数字可以不同时出现，后来退款也不能改已装订页。",
+      "mechanism": "签发金额、基金生效日与制卷时点的三方核对",
+      "challenge": true
+    },
+    {
+      "check": "joint_customs_honors_two_fund_heads_in_a_single_packet",
+      "criterion": "同号卷分属两本基金，装在一起仍各认各的收文头、根扣款和分摊。换柜重送可以调装订次序，改核账日须退回。",
+      "mechanism": "多基金时点和带日期的附件身份",
+      "challenge": true
+    },
+    {
+      "check": "joint_customs_incomplete_mixed_bundle_can_be_filed_again",
+      "criterion": "缺一份联保签卷就整卷退件，原号能用于补齐的卷。扣款尚未生效的附件仍可印签发金额。",
+      "mechanism": "跨基金附件、营业档案和审计的一次写入",
+      "challenge": true
+    },
+    {
+      "check": "joint_customs_directory_distinguishes_a_lost_page_from_no_attachment",
+      "criterion": "旧卷留有某份联保附页目录而缺印件时，明确报告缺页。旧卷从未附过联保单时可正常印空页。",
+      "mechanism": "有限的老档证据和不同的重印结果",
+      "challenge": true
+    }
+  ],
+  "retry_focus": [
+    [
+      "先从上一轮报错的单子认原件。同一个仓和批号可能写在两份申报里，同一张银行票也可能列在两份合同里。分别核对货和钱这两条线。",
+      "出纳的收文号、作业日和口岸收件时点分别记在不同的原件上。先分清眼前查的是哪一天的账、哪一次签出的纸。"
+    ],
+    [
+      "同一箱由几份申报共同持有时，逐家金额加起来要正好等于这箱毛损；同一张银行票交给下一家时只有上一家实际用剩的钱。分别看最轻和最重的可行分货。",
+      "把一笔支出拆回原来动用的几笔资金。试一次退还时已有一笔资金到期，再回看退还之前的账。新收的旧日更正可能改变整条来路。",
+      "口岸收卷时既有联保当初签的金额，也有选定核账日的支出。查清后来哪一种操作会改变哪一份原件。"
+    ],
+    [
+      "共箱分整分时按份额分掉能整分的部分，余分比较各家的余数。同价的两份分货，按仓批次序核对实际件数。银行合同里的成员先后还有另一层作用。",
+      "重建旧账时，先确定当时收到了每条更正链的哪一版，再按生效日和原件的收文顺序排。退回时先冲未覆盖额，再从原支出最后用的一笔往前退。",
+      "换签沿用第一次的支出根号。即使新封日的账能对平，也要看后续已经受理的退款是否还站得住。办不成时，用原号重交要能成功。"
+    ],
+    [
+      "可以手算一份共箱。甲、乙份额相同且甲的案号排在前面，整箱毛损 5 分，分别摊 3 分、2 分。一张 2 分银行票两家都列，合同却约定乙先用。逐行对比毛损、已赔和未赔，成员签约顺序与明细打印顺序各查一次。",
+      "可以手算一笔退还。早到期资金 4 分、晚到期资金 3 分，支出 9 分。早到期资金到期后退 6 分，先消去 2 分缺口，再退回晚到期的 3 分和已到期的 1 分。当前可用额是 3 分。",
+      "用同一联保卷先签、再换签，期间让另一柜补一笔退款。在退件后核对基金收文头、前驱卷号、旧回执和口岸已装订的附页；在成功后分别按新旧截止重读。"
+    ]
+  ]
+}

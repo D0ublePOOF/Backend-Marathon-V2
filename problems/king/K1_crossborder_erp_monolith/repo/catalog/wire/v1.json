@@ -1,0 +1,12 @@
+{
+  "merchant": "tenant",
+  "number": "order",
+  "rma": "return_ref",
+  "qty": "units",
+  "price": "unit_minor",
+  "fx": "rate",
+  "depots": "stock",
+  "service": "lane",
+  "dock": "destination",
+  "cutoff": "revision"
+}

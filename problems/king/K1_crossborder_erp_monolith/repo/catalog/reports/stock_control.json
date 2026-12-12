@@ -1,0 +1,8 @@
+{
+  "title": "库位数量核对",
+  "columns": [
+    "warehouse",
+    "balance"
+  ],
+  "audience": "order-desk"
+}
