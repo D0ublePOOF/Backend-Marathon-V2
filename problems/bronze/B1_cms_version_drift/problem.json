@@ -1,0 +1,103 @@
+{
+  "id": "B1_cms_version_drift",
+  "code": "B1",
+  "tier": "bronze",
+  "order_index": 1,
+  "title": "纸刊拿着旧签发单，网页已经改了稿",
+  "category": "内容管理 / 博客 CMS API",
+  "tech_stack": "Python 3.11 · Flask · SQLite",
+  "runtime": "python",
+  "difficulty_tags": [
+    "采编交接",
+    "历史刊次",
+    "旧版导出"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "pallets/flask (examples/tutorial/flaskr)",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "repo": "gothinkster/flask-realworld-example-app",
+      "license": "MIT"
+    },
+    {
+      "repo": "wagtail/wagtail",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/wagtail/wagtail/blob/main/docs/reference/settings.md",
+      "use": "借鉴审批绑定具体修订的设置，设计纸刊带版号的签发单。"
+    }
+  ],
+  "background": "值班编辑用网页签稿，印厂从栏目拿当期稿，也会按纸报上印的稿号和版号重印旧刊。",
+  "symptoms": [
+    "一篇稿第 2 版刊出，撤下来改了标题和正文，再签发成第 5 版。印厂拿第 2 版票据重印，系统却给了今天的正文。",
+    "采编台还遇到了空白稿被签发、旧批准单误签新稿、批次回单和实际栏目不一致。"
+  ],
+  "acceptance_criteria": [
+    "按建稿、签发、撤回、编辑、再签发的顺序，会留下第 1 到第 5 版。用 GET /press/v1/copy/{story}/{version} 查第 2 版和第 5 版，应分别给出两次刊出的 story、version、title、body。",
+    "草稿版不能重印，返回 409 not_printed。按稿号找不到该版，返回 404 no_copy。查阅不增加版号。单篇和批量签发、空白稿、重复地址和栏目导出沿用采编台的约定。"
+  ],
+  "constraints": [
+    "既有 API 和纸刊交接报文均有在用客户端。"
+  ],
+  "public_test_cmd": [
+    "pytest",
+    "-q",
+    "tests/test_smoke.py"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [
+    "app/"
+  ],
+  "timeout_seconds": 60,
+  "assessment_points": [
+    {
+      "check": "test_evening_edit_to_press",
+      "criterion": "建稿、编辑一次再刊发，修订查询按早到晚列出 draft 第 1 版、draft 第 2 版、published 第 3 版。"
+    },
+    {
+      "check": "test_blank_handover_keeps_draft",
+      "criterion": "标题和正文去掉首尾空白后都应有内容。正文为空或全是空白（包括 Unicode 空白）时，刊发返回 400，原稿仍可编辑，历史中只有原有快照。"
+    },
+    {
+      "check": "test_corrected_held_copy_reenters_the_same_cross_desk_packet",
+      "criterion": "同一批名单含重复、空稿和缺稿，管理台按首现顺序接收有效稿并分别说明原因。编辑只补空稿，再从纸刊台重送原名单，仅补好的稿新增一次刊发记录。",
+      "challenge": true,
+      "mechanism": "跨入口重送混合批次，分辨已刊、被扣与不存在的稿件"
+    },
+    {
+      "check": "test_press_section_refreshes_after_withdrawal_without_leaking_the_other_section",
+      "criterion": "纸刊栏目去掉首尾空格后取当前已刊稿。撤稿时旧栏目立即移除；改栏目后再签发，新栏目按永久 ID 排序，其他稿件不受影响。"
+    },
+    {
+      "check": "test_reader_address_reuse_keeps_the_published_owner",
+      "criterion": "相同中英文标题按首次空闲后缀编号；改名后旧地址可让给另一稿，本稿改写标题时不与自身冲突。按这几个读者地址查询，分别返回现在的持有人。"
+    },
+    {
+      "check": "test_revision_approval_survives_edit_before_release",
+      "criterion": "签发单上的版号须是正的 JSON 整数。非法值返回 400 invalid_approval，类型有效但版号落后则返回 409 stale_approval 和当前版号；两者均不改历史，用现版才可签发。"
+    },
+    {
+      "check": "test_reprint_reproduces_the_selected_body_after_two_editions",
+      "criterion": "撤稿期间和再次刊出后，印厂按原稿号、原刊次都能重印当时的标题与正文。"
+    },
+    {
+      "check": "test_desk_distinguishes_a_draft_from_an_unknown_issue",
+      "criterion": "两个稿号各自排版号。草稿不能重印，未出现的版号应报缺版，失败查询也不写修订。"
+    }
+  ],
+  "retry_focus": [
+    [
+      "拿着第 2 版票据，在稿件刚撤下和更正稿已经刊出时各查一次。核对标题、正文和返回版号。",
+      "在同一个待签批次放入空白稿、好稿和未知稿，查回单后再看栏目。"
+    ],
+    [
+      "同样是查第 2 版，用只建过初稿的稿号再查一次。拿另一篇稿的第 2 版对照，区分本稿无此版和本稿的草稿版。",
+      "用旧批准单签已有新修订的稿，再用最新批准单签一次。检查历史是否只记实际发生的操作。"
+    ]
+  ]
+}
