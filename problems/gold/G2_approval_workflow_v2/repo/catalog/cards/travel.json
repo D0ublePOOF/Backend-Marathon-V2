@@ -1,0 +1,24 @@
+{
+  "fields": [
+    "city",
+    "days",
+    "cost"
+  ],
+  "flow": [
+    {
+      "caption": "line",
+      "threshold": "one",
+      "reviewers": [
+        "lead"
+      ]
+    },
+    {
+      "caption": "safety",
+      "threshold": "everyone",
+      "reviewers": [
+        "coord",
+        "host"
+      ]
+    }
+  ]
+}

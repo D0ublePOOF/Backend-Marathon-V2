@@ -1,0 +1,24 @@
+{
+  "fields": [
+    "supplier",
+    "amount",
+    "currency"
+  ],
+  "flow": [
+    {
+      "caption": "budget",
+      "threshold": "everyone",
+      "reviewers": [
+        "owner",
+        "finance"
+      ]
+    },
+    {
+      "caption": "buyer",
+      "threshold": "one",
+      "reviewers": [
+        "purchasing"
+      ]
+    }
+  ]
+}

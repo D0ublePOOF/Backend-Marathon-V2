@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "asset_tag",
+    "hours"
+  ],
+  "flow": [
+    {
+      "caption": "workshop",
+      "threshold": "one",
+      "reviewers": [
+        "mechanic",
+        "foreman"
+      ]
+    },
+    {
+      "caption": "sign-out",
+      "threshold": "one",
+      "reviewers": [
+        "keeper"
+      ]
+    }
+  ]
+}

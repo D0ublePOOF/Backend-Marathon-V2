@@ -1,0 +1,16 @@
+{
+  "fields": [
+    "from",
+    "until"
+  ],
+  "flow": [
+    {
+      "caption": "manager",
+      "threshold": "one",
+      "reviewers": [
+        "line-manager",
+        "deputy"
+      ]
+    }
+  ]
+}

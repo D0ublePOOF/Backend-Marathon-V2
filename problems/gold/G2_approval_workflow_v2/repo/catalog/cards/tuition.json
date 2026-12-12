@@ -1,0 +1,23 @@
+{
+  "fields": [
+    "course",
+    "total"
+  ],
+  "flow": [
+    {
+      "caption": "manager",
+      "threshold": "one",
+      "reviewers": [
+        "lead"
+      ]
+    },
+    {
+      "caption": "budget",
+      "threshold": "everyone",
+      "reviewers": [
+        "learning",
+        "ap"
+      ]
+    }
+  ]
+}

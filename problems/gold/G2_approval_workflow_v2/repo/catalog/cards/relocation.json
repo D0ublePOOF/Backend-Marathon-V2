@@ -1,0 +1,16 @@
+{
+  "fields": [
+    "office",
+    "assignee"
+  ],
+  "flow": [
+    {
+      "caption": "handover",
+      "threshold": "everyone",
+      "reviewers": [
+        "facilities",
+        "desk"
+      ]
+    }
+  ]
+}

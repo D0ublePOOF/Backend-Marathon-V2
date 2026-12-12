@@ -1,0 +1,24 @@
+{
+  "fields": [
+    "supplier_no",
+    "region",
+    "risk"
+  ],
+  "flow": [
+    {
+      "caption": "registration",
+      "threshold": "everyone",
+      "reviewers": [
+        "buyer",
+        "accounts"
+      ]
+    },
+    {
+      "caption": "activation",
+      "threshold": "one",
+      "reviewers": [
+        "owner"
+      ]
+    }
+  ]
+}

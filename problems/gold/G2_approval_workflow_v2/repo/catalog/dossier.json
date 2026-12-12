@@ -1,0 +1,4 @@
+{
+  "format": "archive-v2",
+  "sections": ["edition", "desk", "form", "mail", "ballots", "dispatch", "timeline"]
+}

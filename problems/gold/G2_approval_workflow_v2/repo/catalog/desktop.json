@@ -1,0 +1,11 @@
+{
+  "quorum": {
+    "one": "ANY",
+    "everyone": "ALL"
+  },
+  "status": {
+    "pending": "IN_TRAY",
+    "approved": "FILED",
+    "rejected": "RETURNED"
+  }
+}

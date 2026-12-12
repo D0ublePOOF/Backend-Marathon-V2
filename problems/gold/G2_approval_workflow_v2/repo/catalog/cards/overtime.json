@@ -1,0 +1,22 @@
+{
+  "fields": [
+    "shift",
+    "staff_count"
+  ],
+  "flow": [
+    {
+      "caption": "floor",
+      "threshold": "one",
+      "reviewers": [
+        "supervisor"
+      ]
+    },
+    {
+      "caption": "clock",
+      "threshold": "one",
+      "reviewers": [
+        "payroll"
+      ]
+    }
+  ]
+}
