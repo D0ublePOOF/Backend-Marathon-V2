@@ -1,0 +1,106 @@
+{
+  "id": "B2_url_shortener_norm",
+  "code": "B2",
+  "tier": "bronze",
+  "order_index": 2,
+  "title": "印厂校样一遍，短链日报多出一批点击",
+  "category": "URL 短链与重定向服务",
+  "tech_stack": "Node.js 24 · Express",
+  "runtime": "node",
+  "difficulty_tags": [
+    "卡片目录",
+    "到期结算",
+    "流量日报"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "MN-company/UrlTrack",
+      "license": "MIT"
+    },
+    {
+      "repo": "ksingh11/API-Lab",
+      "license": "MIT"
+    },
+    {
+      "repo": "sindresorhus/normalize-url",
+      "license": "MIT",
+      "url": "https://github.com/sindresorhus/normalize-url/blob/main/readme.md",
+      "use": "参考 URL 片段和查询参数的独立归一化选项，组合短链目录与印厂双端校样。"
+    }
+  ],
+  "background": "印厂把广告版位和读者共用的一本短码卡册拿来排版。每次换版，机长只想知道哪些片子要换、要撤，哪些要等市场部补卡。",
+  "symptoms": [
+    "头条换成指向同一地址的别名，机长收到了一张多余的换片单。封底从新版消失却没收到撤片通知。",
+    "新机和旧卡片系统对地址大小写、到期时刻和校样流量的处理也对不上。"
+  ],
+  "acceptance_criteria": [
+    "POST /api/print/changes 收 before、after 两张表，每行有 slot、code，可另给毫秒 as_of。按版位比较同一时刻两边的实际印刷目的地。头条从 A 改用同地址 B 可以留原片，撤掉封底要列 drop，新增可用的侧栏要列 add。",
+    "把需要处理的版位放在 rows，每行返回 slot、action。新卡缺失或到期先列 hold，已有版位换成别的有效地址列 replace。先看旧表的版位，再列新增的。版位去两端空白，同表重名退整单。短码登记、旧机校样和读者统计继续按卡册约定办理。"
+  ],
+  "constraints": [
+    "依赖使用本机共享的 Express。HTTP 入口监听回环随机端口。"
+  ],
+  "public_test_cmd": [
+    "node",
+    "--test",
+    "tests/smoke.test.js"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 60,
+  "assessment_points": [
+    {
+      "check": "test_target_identity_normalizes_keys_but_keeps_path_and_value_spelling",
+      "criterion": "忽略片段与不同查询键的先后可复用原卡；仅改变路径大小写、查询值大小写或同键多值的相对顺序则分别建卡。"
+    },
+    {
+      "check": "test_rejected_explicit_name_leaves_the_first_printed_card_as_primary",
+      "criterion": "两代柜台给同一目标印了两个显式卡号后，空别名与另一个目标抢用原别名都须被拒。之后自动选码仍取最早卡号，第二张卡的跳转与第一张的统计各自独立。",
+      "challenge": true,
+      "mechanism": "多张印卡共用目标，拒收和后续点击各归原卡"
+    },
+    {
+      "check": "test_old_and_new_reports_share_counter",
+      "criterion": "同卡从两个入口跳转后，统计返回首次拼写的 `code`、总数 `clicks`、按 UTC 日期为键的 `daily`。每次成功跳转各计一次。"
+    },
+    {
+      "check": "test_old_historical_proof_and_live_reader_use_different_clocks",
+      "criterion": "旧机回看截止前的校样能看到目标，但不改变当前时钟。读者仍收到 410，新版当前校样显示到期，两次校样和被拒跳转都不能留下流量。"
+    },
+    {
+      "check": "test_simultaneous_card_prints",
+      "criterion": "多个印厂同时抢订仅大小写不同的同一别名，只能有一次 201，其余返回 409。"
+    },
+    {
+      "check": "test_proof_groups_register_and_missing_names_by_first_appearance",
+      "criterion": "校样按第一次出现的短码顺序排 `rows`，忽略大小写去重。已登记卡用登记拼写，缺卡用首次输入去空白后的拼写。每行有 `code/state/target`。"
+    },
+    {
+      "check": "test_plate_changes_follow_positions_and_compare_destinations",
+      "criterion": "按版位核对两张印版。换同地址别名可留原片，撤掉、换地址和新增的版位按交付顺序开单。"
+    },
+    {
+      "check": "test_print_day_and_equal_deadline_choose_hold_for_the_new_plate",
+      "criterion": "按拟印时刻处理旧版缺卡、新版到期和新卡找不到的版位，核对暂缓与恢复印刷的动作。"
+    },
+    {
+      "check": "test_rejected_layout_can_be_corrected_without_creating_reader_traffic",
+      "criterion": "重复版位或坏卡使整张换片单退回。更正后可以重开，成功与退单都不增加读者流量。"
+    }
+  ],
+  "retry_focus": [
+    [
+      "同一版位先后试卡号大小写不同、不同短码同地址、相同路径但不同查询值，分别判断要不要动印片。",
+      "把旧表最后一个版位移到新表第一行，再撤一个、加两个，核对换片单实际顺序。"
+    ],
+    [
+      "在卡的到期毫秒和前一毫秒分别开换片单，新卡不可印时也要告诉机长这个版位。",
+      "退掉一张末行重复的换片单，修正后再开。两张单前后的 /api/stats 数据应当相同。"
+    ]
+  ]
+}
