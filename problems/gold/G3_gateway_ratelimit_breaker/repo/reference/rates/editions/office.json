@@ -1,0 +1,8 @@
+{
+  "service": "editions",
+  "office": "地区刊发",
+  "stations": [
+    "print",
+    "web"
+  ]
+}

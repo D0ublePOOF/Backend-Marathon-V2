@@ -1,0 +1,17 @@
+[
+  {
+    "customer": "Finance report",
+    "path": "/legacy/export",
+    "sent": true
+  },
+  {
+    "customer": "Finance report",
+    "path": "/proxy/drafts",
+    "sent": false
+  },
+  {
+    "customer": "Finance report",
+    "path": "/archive/draft",
+    "sent": true
+  }
+]

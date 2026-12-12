@@ -1,0 +1,6 @@
+{
+  "service": "alerts",
+  "from": "2026-01-01",
+  "until": "2027-01-01",
+  "edition": "R2601-alerts"
+}

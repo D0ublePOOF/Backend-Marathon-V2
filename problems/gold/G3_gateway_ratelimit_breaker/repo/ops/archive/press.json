@@ -1,0 +1,17 @@
+[
+  {
+    "customer": "Night edition desk",
+    "path": "/legacy/ping",
+    "sent": true
+  },
+  {
+    "customer": "Night edition desk",
+    "path": "/proxy/labels",
+    "sent": false
+  },
+  {
+    "customer": "Night edition desk",
+    "path": "/legacy/label-roll",
+    "sent": true
+  }
+]

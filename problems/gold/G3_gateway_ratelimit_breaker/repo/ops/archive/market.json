@@ -1,0 +1,17 @@
+[
+  {
+    "customer": "Retail settlement",
+    "path": "/archive/balance",
+    "sent": true
+  },
+  {
+    "customer": "Retail settlement",
+    "path": "/proxy/manifest",
+    "sent": false
+  },
+  {
+    "customer": "Retail settlement",
+    "path": "/archive/manifest",
+    "sent": true
+  }
+]

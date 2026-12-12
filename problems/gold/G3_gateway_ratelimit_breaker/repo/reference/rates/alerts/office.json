@@ -1,0 +1,7 @@
+{
+  "service": "alerts",
+  "office": "夜间派发",
+  "stations": [
+    "web"
+  ]
+}

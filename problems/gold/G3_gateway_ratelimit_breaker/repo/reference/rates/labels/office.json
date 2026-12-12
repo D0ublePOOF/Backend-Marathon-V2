@@ -1,0 +1,7 @@
+{
+  "service": "labels",
+  "office": "印刷中心",
+  "stations": [
+    "print"
+  ]
+}

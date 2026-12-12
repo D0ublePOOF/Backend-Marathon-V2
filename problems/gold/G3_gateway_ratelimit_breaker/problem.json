@@ -1,0 +1,165 @@
+{
+  "id": "G3_gateway_ratelimit_breaker",
+  "code": "G3",
+  "tier": "gold",
+  "order_index": 3,
+  "category": "API 网关限流与熔断代理",
+  "upstream_sources": [
+    {
+      "repo": "Durga1534/rate-limiter-api-gateway",
+      "license": "MIT"
+    },
+    {
+      "repo": "expressjs/express",
+      "license": "MIT"
+    },
+    {
+      "repo": "nodeshift/opossum",
+      "license": "Apache-2.0",
+      "url": "https://github.com/nodeshift/opossum/blob/main/lib/status.js",
+      "usage": "独立实现固定宽度的滚动回执桶，分别统计新旧入口及整批健康结果。"
+    }
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 100,
+  "title": "导出排队与冷却期的班次交接",
+  "runtime": "polyglot",
+  "tech_stack": "Node.js Express · Rust · 常驻标准流进程",
+  "difficulty_tags": [
+    "代理回执",
+    "历史费率",
+    "跨班恢复"
+  ],
+  "background": "白班和夜班共用同一组印机。客户可以当场印，也能先把一串活件寄存在柜台，等先件回单到齐再分段领印。原柜和接班柜都要能查清每份活的去向。",
+  "symptoms": [
+    "客户在印刷柜存了两份标签，只领走第一份。换班后从网页补打刚才的调度单，机器又印了一份，班报里却查不清这份该记在哪一班。",
+    "有些活件的先件还没送回成功单就被领走。也有活在收工前送进机器，回来时已经过了截止，余下的份数没人接。"
+  ],
+  "acceptance_criteria": [
+    "让两个柜台共用一套额度、冷却、批印和班报。存单锁定原柜当时的价；印机回执收齐后，按实际送出的份数记在原柜的那个班次。营业中还能收活、等先件和分段领印。",
+    "把活件号和每次的调度单号分开查。两份标签先印一份，补打原调度单应该拿到原回单；另开一张才从第二份开始印。领不动时要查清是在等先件、预算不够、共享额度用完，还是机器仍在冷却。"
+  ],
+  "constraints": [
+    "Rust 内核由 rustc 离线编译；保持 Express createApp 的时钟、后端与配置注入接口。 旧工作进程和旧客户端可分别与新版本混跑，运维中的普通文本状态命令仍有效。"
+  ],
+  "public_test_cmd": [
+    "node",
+    "--test",
+    "tests/smoke.test.js",
+    "tests/closing.test.js"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "assessment_points": [
+    {
+      "check": "test_seeded_weight_and_reset",
+      "criterion": "轻查询、标签、导出分别按 1、2、5 单位进入滑动窗口。混合请求按实际权重累计，老事件跨过左端点即释放。"
+    },
+    {
+      "check": "test_only_one_recovery_docket",
+      "criterion": "半开期间已有一个探针挂起时，其他客户的并发请求全部收到 503。探针成功后按配置继续半开或关闭。",
+      "challenge": true,
+      "mechanism": "半开探测单额竞争"
+    },
+    {
+      "check": "test_invalid_batch_frees_original_customer_budget",
+      "criterion": "客户交批件时末行份数为零，整张批件返回 400，后端没有收到早先的有效行。旧柜台改正同一批件后仍有完整十单位额度。"
+    },
+    {
+      "check": "test_traffic_print_batch_contract",
+      "criterion": "旧打印台对签约客户按当日费率记账。2026-01-01 的 Office 打印两份标签计 6 单位，全部归入 print。"
+    },
+    {
+      "check": "test_traffic_delta_atomic_batch",
+      "criterion": "班报对比和普通班报读取同一批回执。上期因超额整批被拒，本期一次批单三份都返回 5xx 时，差异只新增一次已准入故障。",
+      "challenge": true,
+      "mechanism": "跨期整批业务回执对账"
+    },
+    {
+      "check": "test_deposit_tariff_crosses_shift_and_station",
+      "criterion": "签约客户在印刷柜存单，跨过费率生效窗才在网页领印。额度和班报仍认原柜封存的逐份标价。",
+      "challenge": true,
+      "mechanism": "原柜存价与领件班报"
+    },
+    {
+      "check": "test_counterfoil_replays_canonical_predecessor_sets",
+      "criterion": "同一活件在两柜分别使用旧服务名、乱序和重复的可替代先件组补打，返回原存单；改先件则有单号冲突。",
+      "challenge": true,
+      "mechanism": "双柜存单与替代先件组"
+    },
+    {
+      "check": "test_first_ready_job_uses_deadline_then_filing_order",
+      "criterion": "最急的两件分别因工作量和开窗时间领不了，下一对同截止活件由先收的先印。重新开足预算后能领回之前那件。",
+      "challenge": true,
+      "mechanism": "混合预算和开窗时段排程"
+    },
+    {
+      "check": "test_partial_print_resumes_across_row_boundaries",
+      "criterion": "活件中间有昂贵的一份，领印只取连续前缀。另一柜接着领时从上一次实际送出的份数开始，可在一行中间停下。",
+      "challenge": true,
+      "mechanism": "跨行连续份数续打"
+    },
+    {
+      "check": "test_refused_segment_does_not_spend_or_own_run_number",
+      "criterion": "柜台已耗用普通批印额度，无法领走排好的整段。拒单不改活件，额度恢复后同一调度号能领齐那一段。",
+      "challenge": true,
+      "mechanism": "窗口与离线领件共账"
+    },
+    {
+      "check": "test_substitute_slips_release_each_required_group",
+      "criterion": "可替代先件里一个已撤，一个已印；另一必备组仍未齐时不能领后件。补齐后优先领快到期的后件。",
+      "challenge": true,
+      "mechanism": "替代与必备先件放行"
+    },
+    {
+      "check": "test_lost_receipt_propagates_through_delivery_chain",
+      "criterion": "取消一份备选时活件还能等另一票。后一票过期后，接连依赖的两层活件都要记 stranded，先前的终态原样可查。",
+      "challenge": true,
+      "mechanism": "前件销号的多层传递"
+    },
+    {
+      "check": "test_busy_spool_reprints_only_one_delivery",
+      "criterion": "印机持有在途回执时，同号同预算等待原件，不同号不能再取。读活件和班报均不能提前把在途份额算成已交付。",
+      "challenge": true,
+      "mechanism": "在途调度票与跨班实收"
+    },
+    {
+      "check": "test_business_return_is_charged_without_infrastructure_fault",
+      "criterion": "印机退回 4xx 时，已送份额仍记在原柜的班次，余份不再领，业务票记失败；上游故障计数保持原值。",
+      "challenge": true,
+      "mechanism": "业务退件与班报故障分账"
+    },
+    {
+      "check": "test_segment_settled_after_closing_keeps_delivered_prefix",
+      "criterion": "只够送出活件的一部分，等印机回执时过了收工线。已入机的照常结账，余件过期，同号重印仍拿同一张回单。",
+      "challenge": true,
+      "mechanism": "在途件越过截止后的清账"
+    },
+    {
+      "check": "test_recovery_period_does_not_consume_offline_order",
+      "criterion": "普通交付导致印机暂时冷却，离线领件与它共享该状态。冷却期间收到的调度单可以原号重领，活件只送一次。",
+      "challenge": true,
+      "mechanism": "冷却与离线单号重领"
+    },
+    {
+      "check": "test_book_scope_and_unfiled_predecessor",
+      "criterion": "两位客户各有同号簿，另一客户的先件不能作证明；退回后在本簿收齐即可原号办理，两个柜都能补打。",
+      "challenge": true,
+      "mechanism": "先件与调度簿的客户边界"
+    }
+  ],
+  "retry_focus": [
+    [
+      "先用同一客户在两个柜台对照存单、调度单和班报。存件和领件之间若换价或换班，单价、记账柜台、记账时刻各认哪一笔？",
+      "一组先件中若有可替代的票，撤掉其中一张后看看还有没有别的票能让它开印。再拿两个已开窗的件，检查预算塞不下第一份时会轮到谁。"
+    ],
+    [
+      "一行是多份材料，领印沿原单取放得下的连续几份。共享窗口拒单时机器没有收件，印机回了 4xx 时却已经实打过；把两张调度单并排核账。",
+      "收工前送出半件，收工后才收到回执。看在途时的现况、收齐后的实际份数和余件状态，再去旧柜补打同一调度号。"
+    ]
+  ]
+}

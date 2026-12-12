@@ -1,0 +1,7 @@
+{
+  "service": "invoices",
+  "office": "票据台",
+  "stations": [
+    "print"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "service": "balance",
+  "from": "2026-06-01",
+  "until": "2026-10-01",
+  "edition": "R2606-balance"
+}

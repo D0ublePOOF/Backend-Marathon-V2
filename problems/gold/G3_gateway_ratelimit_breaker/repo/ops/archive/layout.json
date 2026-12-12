@@ -1,0 +1,17 @@
+[
+  {
+    "customer": "Layout proof",
+    "path": "/archive/manifest",
+    "sent": true
+  },
+  {
+    "customer": "Layout proof",
+    "path": "/proxy/invoices",
+    "sent": false
+  },
+  {
+    "customer": "Layout proof",
+    "path": "/legacy/invoice-run",
+    "sent": true
+  }
+]

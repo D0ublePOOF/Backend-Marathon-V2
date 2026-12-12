@@ -1,0 +1,8 @@
+{
+  "service": "export",
+  "office": "批量档案室",
+  "stations": [
+    "print",
+    "web"
+  ]
+}

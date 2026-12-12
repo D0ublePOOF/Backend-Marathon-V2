@@ -1,0 +1,17 @@
+[
+  {
+    "customer": "Weekend print queue",
+    "path": "/legacy/print-run",
+    "sent": true
+  },
+  {
+    "customer": "Weekend print queue",
+    "path": "/proxy/export",
+    "sent": false
+  },
+  {
+    "customer": "Weekend print queue",
+    "path": "/legacy/export",
+    "sent": true
+  }
+]

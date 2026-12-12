@@ -1,0 +1,7 @@
+{
+  "service": "balance",
+  "office": "帐务台",
+  "stations": [
+    "print"
+  ]
+}

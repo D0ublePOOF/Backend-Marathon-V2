@@ -1,0 +1,7 @@
+{
+  "service": "light",
+  "office": "值班台",
+  "stations": [
+    "web"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "service": "manifest",
+  "office": "配送中心",
+  "stations": [
+    "print",
+    "web"
+  ]
+}

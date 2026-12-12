@@ -1,0 +1,6 @@
+{
+  "service": "light",
+  "from": "2026-08-01",
+  "until": "2027-01-01",
+  "edition": "R2608-light"
+}

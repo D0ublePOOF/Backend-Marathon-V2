@@ -1,0 +1,6 @@
+{
+  "service": "manifest",
+  "from": "2026-07-01",
+  "until": "2027-04-01",
+  "edition": "R2607-manifest"
+}

@@ -1,0 +1,8 @@
+{
+  "service": "tariffs",
+  "office": "合同管理",
+  "stations": [
+    "print",
+    "web"
+  ]
+}
