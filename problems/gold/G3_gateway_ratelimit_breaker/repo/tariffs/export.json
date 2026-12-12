@@ -1,0 +1,6 @@
+{
+  "service": "export",
+  "route": "/proxy/export",
+  "legacy": "/legacy/export",
+  "weight": 5
+}

@@ -1,0 +1,6 @@
+{
+  "service": "tariffs",
+  "route": "/proxy/tariffs",
+  "legacy": "/archive/tariffs",
+  "weight": 2
+}

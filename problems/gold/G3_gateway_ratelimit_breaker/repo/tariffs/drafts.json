@@ -1,0 +1,6 @@
+{
+  "service": "drafts",
+  "route": "/proxy/drafts",
+  "legacy": "/archive/draft",
+  "weight": 1
+}

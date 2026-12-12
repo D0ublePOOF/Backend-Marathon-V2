@@ -1,0 +1,6 @@
+{
+  "service": "posters",
+  "route": "/proxy/posters",
+  "legacy": "/legacy/poster-set",
+  "weight": 4
+}

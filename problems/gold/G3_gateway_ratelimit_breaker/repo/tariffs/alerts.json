@@ -1,0 +1,6 @@
+{
+  "service": "alerts",
+  "route": "/proxy/alerts",
+  "legacy": "/archive/alerts",
+  "weight": 1
+}

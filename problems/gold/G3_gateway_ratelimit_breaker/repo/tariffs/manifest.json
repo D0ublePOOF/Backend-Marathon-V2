@@ -1,0 +1,6 @@
+{
+  "service": "manifest",
+  "route": "/proxy/manifest",
+  "legacy": "/archive/manifest",
+  "weight": 3
+}

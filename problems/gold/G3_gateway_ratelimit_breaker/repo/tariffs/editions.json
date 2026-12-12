@@ -1,0 +1,6 @@
+{
+  "service": "editions",
+  "route": "/proxy/editions",
+  "legacy": "/legacy/print-run",
+  "weight": 3
+}

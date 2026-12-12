@@ -1,0 +1,6 @@
+{
+  "service": "invoices",
+  "route": "/proxy/invoices",
+  "legacy": "/legacy/invoice-run",
+  "weight": 4
+}

@@ -1,0 +1,6 @@
+{
+  "service": "balance",
+  "route": "/proxy/balance",
+  "legacy": "/archive/balance",
+  "weight": 1
+}

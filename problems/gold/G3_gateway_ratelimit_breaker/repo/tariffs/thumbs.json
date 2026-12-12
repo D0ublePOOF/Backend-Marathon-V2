@@ -1,0 +1,6 @@
+{
+  "service": "thumbs",
+  "route": "/proxy/thumbnails",
+  "legacy": "/legacy/contact-sheet",
+  "weight": 2
+}

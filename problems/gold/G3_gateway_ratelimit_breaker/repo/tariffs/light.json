@@ -1,0 +1,6 @@
+{
+  "service": "light",
+  "route": "/proxy/light",
+  "legacy": "/legacy/ping",
+  "weight": 1
+}

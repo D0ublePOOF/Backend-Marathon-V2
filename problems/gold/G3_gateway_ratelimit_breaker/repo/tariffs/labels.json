@@ -1,0 +1,6 @@
+{
+  "service": "labels",
+  "route": "/proxy/labels",
+  "legacy": "/legacy/label-roll",
+  "weight": 2
+}
