@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "compose",
+    "data": {
+      "leaf": "issue-compose",
+      "issue": 0,
+      "kind": "replace",
+      "line": "Wire report"
+    }
+  },
+  {
+    "desk": "compose",
+    "data": {
+      "leaf": "issue-compose",
+      "issue": 1,
+      "kind": "cut",
+      "line": "Wire II",
+      "from": 0,
+      "until": 4
+    }
+  }
+]

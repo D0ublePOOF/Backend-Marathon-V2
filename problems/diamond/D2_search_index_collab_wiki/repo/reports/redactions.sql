@@ -1,0 +1,1 @@
+SELECT r.doc,r.rev,length(prev.body)-length(r.body) AS removed FROM revision r JOIN revision prev ON prev.doc=r.doc AND prev.rev=r.rev-1 WHERE length(r.body)<length(prev.body) ORDER BY removed DESC,r.doc;

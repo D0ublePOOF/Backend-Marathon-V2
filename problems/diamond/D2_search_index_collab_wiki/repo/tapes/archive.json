@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "archive",
+    "data": {
+      "record": "issue-archive",
+      "revision": 0,
+      "command": "replace",
+      "content": "Café report"
+    }
+  },
+  {
+    "desk": "archive",
+    "data": {
+      "record": "issue-archive",
+      "revision": 1,
+      "command": "cut",
+      "content": "Café II",
+      "from": 0,
+      "until": 5
+    }
+  }
+]

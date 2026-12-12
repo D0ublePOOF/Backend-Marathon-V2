@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "press",
+    "data": {
+      "slug": "issue-press",
+      "generation": 0,
+      "action": "replace",
+      "typeset": "Atlas report"
+    }
+  },
+  {
+    "desk": "press",
+    "data": {
+      "slug": "issue-press",
+      "generation": 1,
+      "action": "cut",
+      "typeset": "Atlas II",
+      "offset": 0,
+      "until": 5
+    }
+  }
+]

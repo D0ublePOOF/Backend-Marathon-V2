@@ -1,0 +1,28 @@
+[
+  {
+    "desk": "wire",
+    "data": {
+      "slug": "weather",
+      "edition": 0,
+      "op": "replace",
+      "line": "Fog"
+    }
+  },
+  {
+    "desk": "wire",
+    "data": {
+      "slug": "weather",
+      "edition": 1,
+      "op": "retire"
+    }
+  },
+  {
+    "desk": "wire",
+    "data": {
+      "slug": "weather",
+      "edition": 2,
+      "op": "replace",
+      "line": "Clear"
+    }
+  }
+]

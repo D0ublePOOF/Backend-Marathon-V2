@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "newsletter",
+    "data": {
+      "piece": "issue-newsletter",
+      "release": 0,
+      "method": "replace",
+      "subject": "川流 report"
+    }
+  },
+  {
+    "desk": "newsletter",
+    "data": {
+      "piece": "issue-newsletter",
+      "release": 1,
+      "method": "cut",
+      "subject": "川流 II",
+      "start": 0,
+      "end": 2
+    }
+  }
+]

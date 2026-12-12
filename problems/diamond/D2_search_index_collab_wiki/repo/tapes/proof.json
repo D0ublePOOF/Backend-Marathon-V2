@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "proof",
+    "data": {
+      "sheet": "issue-proof",
+      "version": 0,
+      "mode": "replace",
+      "proof": "Press report"
+    }
+  },
+  {
+    "desk": "proof",
+    "data": {
+      "sheet": "issue-proof",
+      "version": 1,
+      "mode": "cut",
+      "proof": "Press II",
+      "left": 0,
+      "right": 5
+    }
+  }
+]

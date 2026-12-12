@@ -1,0 +1,30 @@
+[
+  {
+    "desk": "desk",
+    "data": {
+      "doc": "correction",
+      "base": 0,
+      "action": "replace",
+      "text": "City 🌤 outlook"
+    }
+  },
+  {
+    "desk": "desk",
+    "data": {
+      "doc": "correction",
+      "base": 1,
+      "action": "cut",
+      "begin": 5,
+      "end": 7,
+      "text": "rain"
+    }
+  },
+  {
+    "desk": "desk",
+    "data": {
+      "doc": "correction",
+      "base": 2,
+      "action": "retire"
+    }
+  }
+]

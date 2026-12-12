@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "tablet",
+    "data": {
+      "paper": "issue-tablet",
+      "edition": 0,
+      "verb": "replace",
+      "text": "Layout report"
+    }
+  },
+  {
+    "desk": "tablet",
+    "data": {
+      "paper": "issue-tablet",
+      "edition": 1,
+      "verb": "cut",
+      "text": "Layout II",
+      "anchor": 0,
+      "focus": 6
+    }
+  }
+]

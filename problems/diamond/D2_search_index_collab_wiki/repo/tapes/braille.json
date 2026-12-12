@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "braille",
+    "data": {
+      "page": "issue-braille",
+      "base": 0,
+      "task": "replace",
+      "label": "München report"
+    }
+  },
+  {
+    "desk": "braille",
+    "data": {
+      "page": "issue-braille",
+      "base": 1,
+      "task": "cut",
+      "label": "München II",
+      "start": 0,
+      "limit": 7
+    }
+  }
+]

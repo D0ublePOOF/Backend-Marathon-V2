@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "terminal",
+    "data": {
+      "name": "issue-terminal",
+      "version": 0,
+      "kind": "replace",
+      "data": "Résumé report"
+    }
+  },
+  {
+    "desk": "terminal",
+    "data": {
+      "name": "issue-terminal",
+      "version": 1,
+      "kind": "cut",
+      "data": "Résumé II",
+      "left": 0,
+      "right": 8
+    }
+  }
+]

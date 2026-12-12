@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "desk",
+    "data": {
+      "doc": "issue-desk",
+      "base": 0,
+      "action": "replace",
+      "text": "Evening report"
+    }
+  },
+  {
+    "desk": "desk",
+    "data": {
+      "doc": "issue-desk",
+      "base": 1,
+      "action": "cut",
+      "text": "Evening II",
+      "begin": 0,
+      "end": 7
+    }
+  }
+]

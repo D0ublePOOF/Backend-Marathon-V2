@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "wire",
+    "data": {
+      "slug": "issue-wire",
+      "edition": 0,
+      "op": "replace",
+      "line": "March report"
+    }
+  },
+  {
+    "desk": "wire",
+    "data": {
+      "slug": "issue-wire",
+      "edition": 1,
+      "op": "cut",
+      "line": "March II",
+      "first": 0,
+      "last": 5
+    }
+  }
+]

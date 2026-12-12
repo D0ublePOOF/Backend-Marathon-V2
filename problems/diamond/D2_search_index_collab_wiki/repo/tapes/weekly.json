@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "weekly",
+    "data": {
+      "article": "issue-weekly",
+      "edition": 0,
+      "act": "replace",
+      "body": "Local report"
+    }
+  },
+  {
+    "desk": "weekly",
+    "data": {
+      "article": "issue-weekly",
+      "edition": 1,
+      "act": "cut",
+      "body": "Local II",
+      "begin": 0,
+      "stop": 5
+    }
+  }
+]

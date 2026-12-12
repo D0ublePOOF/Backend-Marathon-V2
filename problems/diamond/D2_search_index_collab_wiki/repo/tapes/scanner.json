@@ -1,0 +1,22 @@
+[
+  {
+    "desk": "scanner",
+    "data": {
+      "folio": "issue-scanner",
+      "issue": 0,
+      "job": "replace",
+      "copy": "天河 report"
+    }
+  },
+  {
+    "desk": "scanner",
+    "data": {
+      "folio": "issue-scanner",
+      "issue": 1,
+      "job": "cut",
+      "copy": "天河 II",
+      "offset": 0,
+      "limit": 6
+    }
+  }
+]

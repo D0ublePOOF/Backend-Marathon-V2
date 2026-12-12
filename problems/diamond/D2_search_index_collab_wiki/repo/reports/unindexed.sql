@@ -1,0 +1,1 @@
+SELECT id FROM doc WHERE retired=0 AND NOT EXISTS(SELECT 1 FROM term WHERE doc=id) ORDER BY id;
