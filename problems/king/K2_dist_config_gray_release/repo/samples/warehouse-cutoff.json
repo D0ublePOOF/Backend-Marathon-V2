@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-warehouse-cutoff",
+        "profile": "logistics"
+      }
+    ],
+    [
+      "v3",
+      "publish",
+      {
+        "tenant": "ops-warehouse-cutoff",
+        "request": "REQ-warehouse-cutoff",
+        "expect": 0,
+        "config": {
+          "global": {
+            "channel": "warehouse-cutoff"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "dispatch": {
+              "policy": "normal"
+            }
+          }
+        },
+        "weight": 2500,
+        "salt": "warehouse-cutoff"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-warehouse-cutoff",
+        "request": "go-warehouse-cutoff",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-warehouse-cutoff",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "dispatch"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-warehouse-cutoff",
+        "report": "applications"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "warehouse-cutoff",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

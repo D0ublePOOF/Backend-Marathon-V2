@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS plans(tenant TEXT NOT NULL REFERENCES tenants,
+    generation INTEGER NOT NULL,
+    stable INTEGER NOT NULL,
+    candidate INTEGER,
+    weight INTEGER NOT NULL,
+    salt TEXT NOT NULL,
+    operation TEXT NOT NULL,
+    PRIMARY KEY(tenant,generation),
+    FOREIGN KEY(tenant,stable) REFERENCES releases(tenant,release),
+    FOREIGN KEY(tenant,candidate) REFERENCES releases(tenant,release));

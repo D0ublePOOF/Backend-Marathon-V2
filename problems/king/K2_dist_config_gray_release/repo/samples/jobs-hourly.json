@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-jobs-hourly",
+        "profile": "events"
+      }
+    ],
+    [
+      "v2",
+      "publish",
+      {
+        "project": "ops-jobs-hourly",
+        "change_id": "REQ-jobs-hourly",
+        "if_generation": 0,
+        "document": {
+          "global": {
+            "channel": "jobs-hourly"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "worker": {
+              "policy": "normal"
+            }
+          }
+        },
+        "basis_points": 2500,
+        "cohort_seed": "jobs-hourly"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-jobs-hourly",
+        "request": "go-jobs-hourly",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-jobs-hourly",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "worker"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-jobs-hourly",
+        "report": "scope_counts"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "jobs-hourly",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

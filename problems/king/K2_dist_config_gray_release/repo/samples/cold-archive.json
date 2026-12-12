@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-cold-archive",
+        "profile": "archive"
+      }
+    ],
+    [
+      "v3",
+      "publish",
+      {
+        "tenant": "ops-cold-archive",
+        "request": "REQ-cold-archive",
+        "expect": 0,
+        "config": {
+          "global": {
+            "channel": "cold-archive"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "snapshots": {
+              "policy": "normal"
+            }
+          }
+        },
+        "weight": 2500,
+        "salt": "cold-archive"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-cold-archive",
+        "request": "go-cold-archive",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-cold-archive",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "snapshots"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-cold-archive",
+        "report": "register"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "cold-archive",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

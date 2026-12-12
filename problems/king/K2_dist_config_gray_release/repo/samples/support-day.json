@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-support-day",
+        "profile": "helpdesk"
+      }
+    ],
+    [
+      "v1",
+      "publish",
+      {
+        "namespace": "ops-support-day",
+        "ticket": "REQ-support-day",
+        "base": 0,
+        "segments": {
+          "global": {
+            "channel": "support-day"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "triage": {
+              "policy": "normal"
+            }
+          }
+        },
+        "percent_bp": 2500,
+        "campaign": "support-day"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-support-day",
+        "request": "go-support-day",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-support-day",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "triage"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-support-day",
+        "report": "environments"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "support-day",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-renewal",
+        "profile": "billing"
+      }
+    ],
+    [
+      "v2",
+      "publish",
+      {
+        "project": "ops-renewal",
+        "change_id": "REQ-renewal",
+        "if_generation": 0,
+        "document": {
+          "global": {
+            "channel": "renewal"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "ledger": {
+              "policy": "normal"
+            }
+          }
+        },
+        "basis_points": 2500,
+        "cohort_seed": "renewal"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-renewal",
+        "request": "go-renewal",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-renewal",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "ledger"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-renewal",
+        "report": "traffic"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "renewal",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

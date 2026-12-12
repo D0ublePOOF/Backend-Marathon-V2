@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-kiosk-map",
+        "profile": "maps"
+      }
+    ],
+    [
+      "v1",
+      "publish",
+      {
+        "namespace": "ops-kiosk-map",
+        "ticket": "REQ-kiosk-map",
+        "base": 0,
+        "segments": {
+          "global": {
+            "channel": "kiosk-map"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "prefetch": {
+              "policy": "normal"
+            }
+          }
+        },
+        "percent_bp": 2500,
+        "campaign": "kiosk-map"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-kiosk-map",
+        "request": "go-kiosk-map",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-kiosk-map",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "prefetch"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-kiosk-map",
+        "report": "timeline"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "kiosk-map",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

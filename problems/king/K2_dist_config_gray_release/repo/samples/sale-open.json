@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-sale-open",
+        "profile": "retail"
+      }
+    ],
+    [
+      "v3",
+      "publish",
+      {
+        "tenant": "ops-sale-open",
+        "request": "REQ-sale-open",
+        "expect": 0,
+        "config": {
+          "global": {
+            "channel": "sale-open"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "checkout": {
+              "policy": "normal"
+            }
+          }
+        },
+        "weight": 2500,
+        "salt": "sale-open"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-sale-open",
+        "request": "go-sale-open",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-sale-open",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "checkout"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-sale-open",
+        "report": "labels"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "sale-open",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}

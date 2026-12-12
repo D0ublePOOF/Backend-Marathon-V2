@@ -1,0 +1,72 @@
+{
+  "commands": [
+    [
+      "v3",
+      "open",
+      {
+        "tenant": "ops-media-week",
+        "profile": "media"
+      }
+    ],
+    [
+      "v3",
+      "publish",
+      {
+        "tenant": "ops-media-week",
+        "request": "REQ-media-week",
+        "expect": 0,
+        "config": {
+          "global": {
+            "channel": "media-week"
+          },
+          "environments": {
+            "production": {
+              "pop": "mainland"
+            }
+          },
+          "applications": {
+            "decoder": {
+              "policy": "normal"
+            }
+          }
+        },
+        "weight": 2500,
+        "salt": "media-week"
+      }
+    ],
+    [
+      "v3",
+      "rollout",
+      {
+        "tenant": "ops-media-week",
+        "request": "go-media-week",
+        "expect": 1,
+        "release": 1,
+        "weight": 10000
+      }
+    ],
+    [
+      "v3",
+      "resolve",
+      {
+        "tenant": "ops-media-week",
+        "subject": "first-kiosk",
+        "environment": "production",
+        "application": "decoder"
+      }
+    ],
+    [
+      "v3",
+      "report",
+      {
+        "tenant": "ops-media-week",
+        "report": "change_counts"
+      }
+    ]
+  ],
+  "published": {
+    "channel": "media-week",
+    "pop": "mainland",
+    "policy": "normal"
+  }
+}
