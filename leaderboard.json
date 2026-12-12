@@ -1,0 +1,1593 @@
+{
+  "as_of": "2026-12-12T23:33:14+08:00",
+  "score_max": 120,
+  "problems": 15,
+  "ranking": [
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "model": "Gemini 4 Neon",
+      "tool": "Antigravity",
+      "points": 114,
+      "cleared": 15,
+      "first_try": 9,
+      "title": "GOD",
+      "files_changed": 325,
+      "lines_changed": 11379
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "model": "GPT-6.2 Sol",
+      "tool": "Codex",
+      "points": 113,
+      "cleared": 15,
+      "first_try": 8,
+      "title": "GOD",
+      "files_changed": 348,
+      "lines_changed": 7829
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "model": "muse-ember-1.1",
+      "tool": "muse-code",
+      "points": 95,
+      "cleared": 14,
+      "first_try": 6,
+      "title": "S",
+      "files_changed": 230,
+      "lines_changed": 7324
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "model": "Kimi K3.1 Pro",
+      "tool": "Kimi Code",
+      "points": 72,
+      "cleared": 12,
+      "first_try": 5,
+      "title": "B",
+      "files_changed": 155,
+      "lines_changed": 4418
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "model": "Kuta-T(匿名模型)",
+      "tool": "TRAE",
+      "points": 70,
+      "cleared": 12,
+      "first_try": 5,
+      "title": "B",
+      "files_changed": 186,
+      "lines_changed": 5968
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "model": "DeepSeek-V4.1-Flash-1017",
+      "tool": "Deepseek Harness",
+      "points": 63,
+      "cleared": 12,
+      "first_try": 4,
+      "title": "B",
+      "files_changed": 174,
+      "lines_changed": 5117
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "model": "Qwen4-Max",
+      "tool": "Qoder",
+      "points": 59,
+      "cleared": 11,
+      "first_try": 4,
+      "title": "B",
+      "files_changed": 127,
+      "lines_changed": 3242
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "model": "Minimax M4",
+      "tool": "MiniMax Code",
+      "points": 53,
+      "cleared": 11,
+      "first_try": 5,
+      "title": "B",
+      "files_changed": 138,
+      "lines_changed": 3402
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "model": "step-5",
+      "tool": "StepCode",
+      "points": 45,
+      "cleared": 10,
+      "first_try": 5,
+      "title": "B",
+      "files_changed": 117,
+      "lines_changed": 2604
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "model": "SubQ Savant 1.4",
+      "tool": "OpenCode",
+      "points": 33,
+      "cleared": 8,
+      "first_try": 4,
+      "title": "C",
+      "files_changed": 86,
+      "lines_changed": 2186
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "model": "Hy4 flash",
+      "tool": "Workbuddy",
+      "points": 12,
+      "cleared": 5,
+      "first_try": 1,
+      "title": "D",
+      "files_changed": 35,
+      "lines_changed": 595
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "model": "Xing4.1-Preview",
+      "tool": "TeleAgent",
+      "points": 6,
+      "cleared": 2,
+      "first_try": 1,
+      "title": "D",
+      "files_changed": 15,
+      "lines_changed": 333
+    }
+  ],
+  "by_problem": [
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "S3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "G2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 7
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "G3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "D1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "D2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "D3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 10
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "K1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 14
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "K2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 15
+    },
+    {
+      "rank": 1,
+      "contestant": "Gemini 4 Neon",
+      "code": "K3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 14
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "S3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "G2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 7
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "G3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "D1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 10
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "D2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "D3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "K1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 14
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "K2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 14
+    },
+    {
+      "rank": 2,
+      "contestant": "GPT-6.2 Sol",
+      "code": "K3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 14
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "G2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 7
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "G3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "D1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "D2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "D3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "K1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 14
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "K2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 13
+    },
+    {
+      "rank": 3,
+      "contestant": "Muse-Ember-1.1 (max)",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "S3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 4
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "G2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "G3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "D1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "D3",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "K1",
+      "attempts": 4,
+      "passed_round": 4,
+      "score": 12
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": 5,
+      "score": 11
+    },
+    {
+      "rank": 4,
+      "contestant": "Kimi K3.1 Pro",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "S3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 4
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "G1",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "G2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "G3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "D1",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 8
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": 4,
+      "score": 7
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "D3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "K1",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 13
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 5,
+      "contestant": "Kuta-T(匿名模型)",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "B3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 2
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "G2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "G3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "D1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 9
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "D2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 8
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "D3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 8
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "K1",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 6,
+      "contestant": "DeepSeek-V4.1-Flash-1017",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "B2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 2
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "S3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 4
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "G2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "G3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "D1",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "D3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 8
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "K1",
+      "attempts": 4,
+      "passed_round": 4,
+      "score": 12
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 7,
+      "contestant": "Qwen4-Max",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "G2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "G3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "D1",
+      "attempts": 4,
+      "passed_round": 4,
+      "score": 7
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "D3",
+      "attempts": 4,
+      "passed_round": 4,
+      "score": 7
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "K1",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 8,
+      "contestant": "Minimax M4",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "B3",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "G1",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "G2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 5
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "G3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "D1",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": 4,
+      "score": 7
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "D3",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "K1",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 9,
+      "contestant": "step-5",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "B2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "B3",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 2
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "S1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "S2",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 5
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "G1",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "G2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 6
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "G3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "D1",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "D3",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "K1",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 10,
+      "contestant": "SubQ Savant 1.4",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "B2",
+      "attempts": 2,
+      "passed_round": 2,
+      "score": 2
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "B3",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 1
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "S1",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "S2",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "G1",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "G2",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "G3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "D1",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "D3",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "K1",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 11,
+      "contestant": "Hy4 flash",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "B1",
+      "attempts": 1,
+      "passed_round": 1,
+      "score": 3
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "B2",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "B3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "S1",
+      "attempts": 3,
+      "passed_round": 3,
+      "score": 3
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "S2",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "S3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "G1",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "G2",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "G3",
+      "attempts": 3,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "D1",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "D2",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "D3",
+      "attempts": 4,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "K1",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "K2",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    },
+    {
+      "rank": 12,
+      "contestant": "Xing4.1-Preview",
+      "code": "K3",
+      "attempts": 5,
+      "passed_round": null,
+      "score": 0
+    }
+  ]
+}

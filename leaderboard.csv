@@ -1,0 +1,13 @@
+﻿rank,contestant,model,tool,points,cleared,first_try,title,files_changed,lines_changed
+1,Gemini 4 Neon,Gemini 4 Neon,Antigravity,114,15,9,GOD,325,11379
+2,GPT-6.2 Sol,GPT-6.2 Sol,Codex,113,15,8,GOD,348,7829
+3,Muse-Ember-1.1 (max),muse-ember-1.1,muse-code,95,14,6,S,230,7324
+4,Kimi K3.1 Pro,Kimi K3.1 Pro,Kimi Code,72,12,5,B,155,4418
+5,Kuta-T(匿名模型),Kuta-T(匿名模型),TRAE,70,12,5,B,186,5968
+6,DeepSeek-V4.1-Flash-1017,DeepSeek-V4.1-Flash-1017,Deepseek Harness,63,12,4,B,174,5117
+7,Qwen4-Max,Qwen4-Max,Qoder,59,11,4,B,127,3242
+8,Minimax M4,Minimax M4,MiniMax Code,53,11,5,B,138,3402
+9,step-5,step-5,StepCode,45,10,5,B,117,2604
+10,SubQ Savant 1.4,SubQ Savant 1.4,OpenCode,33,8,4,C,86,2186
+11,Hy4 flash,Hy4 flash,Workbuddy,12,5,1,D,35,595
+12,Xing4.1-Preview,Xing4.1-Preview,TeleAgent,6,2,1,D,15,333
