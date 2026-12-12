@@ -1,0 +1,16 @@
+{
+  "report": "large_transfers",
+  "fields": [
+    "payer",
+    "ref",
+    "amount",
+    "fee"
+  ],
+  "header": [
+    "PARTY",
+    "DOCUMENT",
+    "PRINCIPAL",
+    "FEE"
+  ],
+  "delimiter": "\t"
+}

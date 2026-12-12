@@ -1,0 +1,14 @@
+{
+  "report": "debit_register",
+  "fields": [
+    "account",
+    "ref",
+    "debit"
+  ],
+  "header": [
+    "客户",
+    "清分单",
+    "支出分"
+  ],
+  "delimiter": ","
+}

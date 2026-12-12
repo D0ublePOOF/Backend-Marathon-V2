@@ -1,0 +1,16 @@
+{
+  "report": "reversed_transfers",
+  "fields": [
+    "receipt",
+    "original",
+    "amount",
+    "fee"
+  ],
+  "header": [
+    "撤销单",
+    "原单",
+    "本金分",
+    "费分"
+  ],
+  "delimiter": ","
+}

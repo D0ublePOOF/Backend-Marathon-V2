@@ -1,0 +1,14 @@
+{
+  "report": "credit_register",
+  "fields": [
+    "ref",
+    "account",
+    "credit"
+  ],
+  "header": [
+    "REFERENCE",
+    "MERCHANT",
+    "CENTS"
+  ],
+  "delimiter": "|"
+}

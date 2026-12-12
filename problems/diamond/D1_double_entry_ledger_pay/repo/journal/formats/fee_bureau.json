@@ -1,0 +1,14 @@
+{
+  "report": "fee_register",
+  "fields": [
+    "ref",
+    "kind",
+    "fee"
+  ],
+  "header": [
+    "BILL",
+    "TYPE",
+    "CHARGE"
+  ],
+  "delimiter": "\t"
+}

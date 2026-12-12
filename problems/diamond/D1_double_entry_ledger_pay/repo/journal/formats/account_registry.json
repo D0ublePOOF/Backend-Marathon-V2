@@ -1,0 +1,12 @@
+{
+  "report": "openings",
+  "fields": [
+    "account",
+    "brought_forward"
+  ],
+  "header": [
+    "编号",
+    "建账额（分）"
+  ],
+  "delimiter": ","
+}

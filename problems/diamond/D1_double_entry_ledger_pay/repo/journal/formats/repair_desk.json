@@ -1,0 +1,12 @@
+{
+  "report": "settlement_exceptions",
+  "fields": [
+    "ref",
+    "residual"
+  ],
+  "header": [
+    "JOURNAL",
+    "RESIDUAL"
+  ],
+  "delimiter": "|"
+}

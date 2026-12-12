@@ -1,0 +1,14 @@
+{
+  "report": "balance_sheet",
+  "fields": [
+    "account",
+    "opening",
+    "balance"
+  ],
+  "header": [
+    "ACCOUNT",
+    "OPEN",
+    "CLOSE"
+  ],
+  "delimiter": ","
+}
