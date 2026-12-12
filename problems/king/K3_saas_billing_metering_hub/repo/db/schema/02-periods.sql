@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS cycle(tenant TEXT NOT NULL, period TEXT NOT NULL, plan TEXT NOT NULL, PRIMARY KEY(tenant,period));

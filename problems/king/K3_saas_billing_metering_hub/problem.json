@@ -1,0 +1,324 @@
+{
+  "id": "K3_saas_billing_metering_hub",
+  "code": "K3",
+  "tier": "king",
+  "order_index": 3,
+  "title": "月末联票托收簿与跨柜改挂",
+  "category": "多租户 SaaS 计费计量与额度结算中枢",
+  "tech_stack": "Node.js Express · Python 3.11/SQLite WAL · C++17 清分进程",
+  "runtime": "polyglot",
+  "difficulty_tags": [
+    "封存发票",
+    "逐票销账",
+    "双时点重算",
+    "跨簿改挂"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "Sanoy24/fastapi-ecommerce",
+      "license": "MIT"
+    },
+    {
+      "repo": "pallets/flask",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "repo": "epogrebnyak/abacus",
+      "license": "GPL-3.0 (design reference only)"
+    },
+    {
+      "repo": "jshttp/etag",
+      "license": "MIT"
+    },
+    {
+      "repo": "moment/luxon",
+      "license": "MIT"
+    },
+    {
+      "repo": "dateutil/dateutil",
+      "license": "Apache-2.0/BSD-3-Clause"
+    },
+    {
+      "repo": "nlohmann/json",
+      "license": "MIT"
+    },
+    {
+      "repo": "nodeca/js-yaml",
+      "license": "MIT"
+    },
+    {
+      "repo": "OpenGamma/Strata",
+      "license": "Apache-2.0",
+      "url": "https://github.com/OpenGamma/Strata/blob/main/modules/basics/src/main/java/com/opengamma/strata/basics/date/StandardBusinessDayConventions.java",
+      "usage": "独立实现经营日约定，用于历史日历推算催收到期日。"
+    },
+    {
+      "repo": "killbill/killbill-api",
+      "license": "Apache-2.0",
+      "url": "https://github.com/killbill/killbill-api/blob/master/src/main/java/org/killbill/billing/invoice/api/InvoiceUserApi.java",
+      "usage": "参考将业务调整关联原发票的设计；本题催收、撤款及台账为新写实现。"
+    },
+    {
+      "repo": "tigerbeetle/tigerbeetle",
+      "license": "Apache-2.0",
+      "url": "https://github.com/tigerbeetle/tigerbeetle",
+      "usage": "借鉴资金分步确认、原交易与后续冲销分开留痕的背景；合约、分摊与双簿通道独立编写。"
+    }
+  ],
+  "background": "多个地区的营业台共同接入计量中心。旧柜台按磁带回放，本期用量先抵资源包，月底按套餐开票。财务要能在换套餐、补录或重开终端之后按原票审查往来流水。",
+  "symptoms": [
+    "月底复盘，同一张发票在营业台、银行联票簿和夜班封存单上的数对不上。一笔早到期的款过了两天才送到，重打旧小票、回看当日与解释月末差额得出了三套说法。",
+    "银行把部分来款从一个簿改挂到另一个簿。两边各自看都够钱，但不是每种来款都能销去对面每一组。有人拿到了一半回执，有人换柜重送后又占了一次票号。"
+  ],
+  "acceptance_criteria": [
+    "修好从计量、开票、托收和退票到跨簿交割的整条账。让会计能拿原票重印，按当时已收的单查账，并把跨期差异解释到每张票。一次不能完整兑现的交易，应留下能据此继续办理的回单或退单。"
+  ],
+  "constraints": [
+    "支持带明确偏移的 ISO 秒时间、文本工单号和账期。计价用量与分额处于有符号 64 位范围。协议示例在 docs、imports、plans 中。"
+  ],
+  "public_test_cmd": [
+    "node",
+    "--test",
+    "tests/smoke.test.js"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_shift.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 150,
+  "retry_focus": [
+    [
+      "先分别重打一张营业原票、银行首次收款回执和今天的余额。同一笔旧钱被分在哪张票，回款、退款和月报为什么可能显示不同内容？",
+      "改挂出错时分别看两簿最后一次收件，先确定是否有一端在另一端拒绝前就已经入账。"
+    ],
+    [
+      "把一张余额特别少、权重特别大的票和两张普通票放在同一档。第一张填满后，剩下的份额还要算给谁？",
+      "拿后来才送到的一张早期单据，分别固定营业日和银行收件号。重新推演后续的每笔收退，还要重打当初交给客户的纸。"
+    ],
+    [
+      "退款按指定原收款实际销过的行倒着退，多次退接着旧位置。相同回单号从另一版柜机重送，先认它第一次接受的意图。",
+      "改挂两边的逐票额都确定以后，按签准通道核对这些钱能否同时过去。早期补单改变某个来源组时，旧双联也要能兑现。"
+    ],
+    [
+      "旧 cut 内，晚到的早款还没进账。月底逐票对比四张余额表，把只过营业日、只过收件号和两个界限一起推进所多出的变化分开。",
+      "一个来源组可走甲或乙，另一个只能走甲。先把甲塞满会挡住后一组。即使两边合计相同，也要找到同时满足来源、目标和各通道限额的分法；整组办不成时查两端下一号。"
+    ]
+  ],
+  "assessment_points": [
+    {
+      "check": "test_monthly_tape_against_independent_model",
+      "criterion": "跨月磁带同时混用时区、超长文本票号和资源包，按 UTC 月逐条核算单位、覆盖量和阶梯价，重启逆序回放不重复消费。",
+      "challenge": true,
+      "mechanism": "乱序表盘与分月阶梯计费"
+    },
+    {
+      "check": "test_late_counter_tape_rebalances_frozen_months",
+      "criterion": "累计表按绝对时间排序，按模 10000 的相邻差量计入后一个读数的 UTC 月。若迟到的读数或更正不改变已开票月合计可以接收；会改变时拒绝整笔，撤票后可用原票重试。",
+      "challenge": true,
+      "mechanism": "跨月插值补录与冻结账期"
+    },
+    {
+      "check": "test_historical_terms_survive_catalog_replacement_and_wide_money",
+      "criterion": "套餐目录更换后旧账期仍按已冻结的数值条款；新账期可用新价格。超出 JS 安全整数的金额按精确十进制字符串返回，维修柜台的金额与修订号一律为十进制字符串。",
+      "challenge": true,
+      "mechanism": "已开票历史定价与新费率超安全整数"
+    },
+    {
+      "check": "test_invoice_replacement_rollback",
+      "criterion": "重打原发票时遇到别月已占用的新号，两侧都保持原发票有效，该月继续拒收普通补记。"
+    },
+    {
+      "check": "test_review_repairs_imported_rollup",
+      "criterion": "历史导入把月汇总改为 1，但原始读数仍可核对。重新结算应按读数恢复 40 分，另一柜台报价一致。",
+      "challenge": true,
+      "mechanism": "从原始表读数修复损坏的历史月汇总"
+    },
+    {
+      "check": "test_night_restart_fences_same_owner",
+      "criterion": "同名接班人在租约边界从新进程接手，旧围栏不能继续；新围栏只办剩余月份，两个月的金额正确，首月不重复。",
+      "challenge": true,
+      "mechanism": "同名接班的围栏与已办月份不重跑"
+    },
+    {
+      "check": "test_night_stale_middle_stops_following",
+      "criterion": "首月已完成时插入六月补记，夜班第二步报 review_stale 并停住，七月仍待办且没有夜间审计。",
+      "challenge": true,
+      "mechanism": "中间任务修订过期与后续不落账"
+    },
+    {
+      "check": "test_seal_postings_after_reissue",
+      "criterion": "换开发票不改变旧封单。新封单列原票、冲销和新票三笔，按新封单的 ETag 查询得到 304。"
+    },
+    {
+      "check": "test_seal_refuses_unbalanced_ledger",
+      "criterion": "历史冲销凭证差一分时，不能按它出新封单；已冻结的账单仍可原样读取。",
+      "challenge": true,
+      "mechanism": "逐票冲销校验与历史凭证保留"
+    },
+    {
+      "check": "test_manifest_pins_calendar_version",
+      "criterion": "YAML 的交班日历已升版，按文件指明的第一版冻结各月证书、原顺序和原始到期秒，保留交班号前导零。",
+      "challenge": true,
+      "mechanism": "旧 YAML 与指定历史日历截止"
+    },
+    {
+      "check": "test_manifest_cross_format_replay",
+      "criterion": "YAML 已归档的交班再按新版结构化字段提交，得到原来那份交班和原顺序。"
+    },
+    {
+      "check": "test_worker_loses_commit_response",
+      "criterion": "账房完成结算却在回送前断开，首次 HTTP 回 503；客户端换柜台重交原票拿到 200，账本只有一条结算记录。",
+      "challenge": true,
+      "mechanism": "持久化完成后的断线与客户主动重放"
+    },
+    {
+      "check": "test_collection_cashbook",
+      "criterion": "collection_cashbook 按租户、首次入账顺序列出回款，保留已撤回款号、原金额和 reversed 的 0/1 标记。"
+    },
+    {
+      "check": "test_collection_due",
+      "criterion": "collection_due 从首次制单的冻结明细还原每期当地日期、UTC 秒和约定整分。重印前变更日历不会改动旧计划。"
+    },
+    {
+      "check": "test_trust_live_terms",
+      "criterion": "跨月发票和银行签条按原票额对齐，营业作废后仍能重印首次签件。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_failed_pledge_is_atomic",
+      "criterion": "多票签押在最后一张遇到已押票，前一张仍能拿去另开一簿。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_saturated_redistribution",
+      "criterion": "大权重的小票填满后，其余未到顶的签条须重新分配。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_exact_ties",
+      "criterion": "相近的大权重只差一个单位，余分按精确余数和原票号处理。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_group_and_rank",
+      "criterion": "获准组内先清旧档，未获准组的低档发票不能吃掉后档的钱。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_return_refers_to_original",
+      "criterion": "两笔来款共用发票时，退款只从指定原款实际销过的行退回。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_return_time_and_reference",
+      "criterion": "早于原款的退票不挂账，修正营业日可沿用票号。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_backdated_refusal_and_reuse",
+      "criterion": "补早款若挤掉后来已受理的销款，两个时点都不动，失败号可再用。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_changed_allocation_and_frozen_slip",
+      "criterion": "补录改变后来一笔的逐票归属，重打小票和按今日所知查账各认自己的数。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_semantic_replay_over_wire",
+      "criterion": "换柜、换别名和调换组名顺序后重放仍取得原编号；撞同义字段应整张拒收。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_dual_cutoff",
+      "criterion": "相同营业日、不同收件界限可分别重打，超前界限不能代入最新值。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_bridge_backdated_shift",
+      "criterion": "双期差异分开列营业变化、晚到款和两者共同改变的逐票归属。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_same_day_provenance",
+      "criterion": "同日收件按正式序号先后入账。退款回到原票，多次重印不复活已退款。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_wide_archived_funds",
+      "criterion": "整分大于网页可精确表示的整数时，签条、销款与余欠可逐分核对。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_two_tellers_race",
+      "criterion": "两台柜机争收最后一笔钱，成功票与收件序号一一对应。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_trust_operating_book_stays_separate",
+      "criterion": "从营业柜开票到银行回款、退票、重印，营业应收与银行余欠各自守恒。",
+      "challenge": true,
+      "mechanism": "逐票销账、双时点重算与冻结原件"
+    },
+    {
+      "check": "test_clearing_two_real_signed_books_can_reassign_a_shared_destination",
+      "criterion": "两本从营业台开票签出的簿，左边有两种实退来源，右边的同一组要让给去向较少的来源。两联逐票扣收并同时记账。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    },
+    {
+      "check": "test_clearing_parent_and_signed_routes_can_be_short_even_when_both_books_have_cash",
+      "criterion": "左簿另一笔收款不能替指定原款退钱。右簿能收到总额但去向签限差一分时也需退票；改好原号便能再次办理。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    },
+    {
+      "check": "test_clearing_backdated_local_history_refuses_both_legs_without_using_numbers",
+      "criterion": "右簿单独可收本笔，插回早日后却会挤掉已签晚款。左簿和改挂号必须一并退回，减额复办的序号连续。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    },
+    {
+      "check": "test_clearing_an_earlier_entry_cannot_break_a_later_partners_signed_limits",
+      "criterion": "补录的普通来款或第三簿改挂都会改变后笔右联的组份额。各簿自身仍有余额时，也要保住先前签过的组间上限。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    },
+    {
+      "check": "test_clearing_frozen_paper_copy_and_each_books_historical_cut_survive_restart",
+      "criterion": "迟到款在签限内重排目标票。冷启动重印两联仍取首签，往日核账则分别按两本簿的业务日与收件号重算。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    },
+    {
+      "check": "test_clearing_competing_counters_can_spend_the_unreturned_parent_only_once",
+      "criterion": "两个柜台用不同凭证争同一笔剩余原款，只有一笔能足额完成。败方用剩余款重交时两本簿都没有跳号。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    },
+    {
+      "check": "test_clearing_ordinary_leg_numbers_and_cross_version_replay_keep_their_issuers",
+      "criterion": "已签普通来款不能冒作本批右联。更换当地联号后，旧机换别名并调整签条顺序可重印原联，改签限则冲突。",
+      "challenge": true,
+      "mechanism": "跨簿通道、双联交割和历史复核"
+    }
+  ]
+}

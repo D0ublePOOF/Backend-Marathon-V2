@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS posting(id INTEGER PRIMARY KEY, tenant TEXT NOT NULL, invoice TEXT NOT NULL, kind TEXT NOT NULL, cents INTEGER NOT NULL, UNIQUE(tenant,invoice,kind));
