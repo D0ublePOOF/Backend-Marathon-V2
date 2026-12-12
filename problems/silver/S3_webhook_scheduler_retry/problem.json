@@ -1,0 +1,133 @@
+{
+  "id": "S3_webhook_scheduler_retry",
+  "code": "S3",
+  "tier": "silver",
+  "order_index": 3,
+  "title": "自动投递结束后，人工补发把原回单改没了",
+  "category": "定时调度与 Webhook 分发器",
+  "tech_stack": "Java 21 · HttpServer · HttpClient.sendAsync",
+  "runtime": "java",
+  "difficulty_tags": [
+    "事件交接",
+    "接收回执",
+    "异步调度"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "ksingh11/API-Lab",
+      "license": "MIT"
+    },
+    {
+      "repo": "pallets/flask (examples/celery)",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "repo": "svix/svix-webhooks",
+      "license": "MIT",
+      "url": "https://github.com/svix/svix-webhooks",
+      "use": "借鉴按消息重发与逐次投递历史，组合本地逻辑时钟、补发票幂等与跨日回单。"
+    }
+  ],
+  "background": "合作方可以按租户和事件暂停收件。值班员用 tick 推进队列，交班时要能说明每张回单原定何时投、现在最早何时可投、实际又在哪一秒送到了对方。原件自动投递失败后，还可以另开补发票。",
+  "symptoms": [
+    "一次投递在 09:00:00 收到 503，回单把下次预约记在 09:00:05。接收方从 09:00:04 歇班到 09:00:12。值班员在第 5 秒推进队列，有时还会打出第二次回调。几张歇班票重叠、错过中间开班的空档或撤掉其中一张时，计划也会算错。",
+    "原件确定失败后，旧柜台给它开了补发票。重送原通知时却拿到了子件，重印补发票有时又多发一次。请让两端的回单、补发链和租户日报都能跟接收方实际收到的请求对上。"
+  ],
+  "acceptance_criteria": [
+    "可以用上面的单子自测。09:00:05 的 tick 应返回 dispatched 为 0，回单的 due 仍是第 5 秒，只留第 0 秒的一次尝试。如果直到第 13 秒才推进，第二次实际投递也收到 503，那么第三次应约在第 28 秒。复班本身不发件，时区和旧机班表的分钟换算已在发题包内接好。",
+    "按租户、原件号和事件区分原通知。原件和每一张人工补发件各有自己的回单、预约和尝试序号，都在该接收方实际开班时才投。重印已收的票、重送原通知和真要开一张新票是三笔不同的柜台业务。计划、回单、全链查询和日报各按公开单据的口径出数。"
+  ],
+  "constraints": [
+    "接收端通过启动配置提供本机回环端口，测试和服务均使用随机端口。"
+  ],
+  "public_test_cmd": [
+    "java",
+    "tools/Launch.java",
+    "dispatch.Smoke"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 75,
+  "assessment_points": [
+    {
+      "check": "test_old_receipt_streams",
+      "criterion": "首次交件返回 201。同一租户、原件号、事件种类的通知在两个入口间重送返回 200 和原回单。同一原件号的不同事件各自投递。"
+    },
+    {
+      "check": "test_receiver_disconnects_then_recovers",
+      "criterion": "接收端临时断开，以 503 记入该次回执。接收端恢复后按正常退避继续，实际发出的 `attempt` 从 1 连续计数。"
+    },
+    {
+      "check": "test_late_shift_measures_retry_delays_from_actual_delivery",
+      "criterion": "值班员晚点调度时，从实际投递时刻算下一次重试，第一次失败后等 5 秒，第二次失败后等 15 秒。回执记下三次实际发送时间，未到下一次到期时不发。"
+    },
+    {
+      "check": "test_parallel_old_and_new_desk_resends_agree_on_equivalent_slips_and_offsets",
+      "criterion": "旧机与网页一起提交同一原件、等价票号和同一绝对时刻，只有一次 201，其余返回 200 及同一子件。再重印旧单仍得到这个回执。"
+    },
+    {
+      "check": "test_redirect_is_final_while_another_receipt_retries_across_utc_midnight",
+      "criterion": "UTC 午夜前同批投递，一张遇到 307 就终止并只记一次，另一张遇到 503 在次日成功重试。两天的报表按各自真实投递日归集状态码。",
+      "challenge": true,
+      "mechanism": "同批永久失败与暂时失败跨 UTC 日期分别结账"
+    },
+    {
+      "check": "test_lineage_from_the_newest_waiting_receipt_includes_prior_attempts",
+      "criterion": "从尚未投递的最新子单查询，结果也包含上游失败单的投递次数。旧机字段是 `first/receipts/sent/state`，值与新版整条链完全对应。"
+    },
+    {
+      "check": "test_competing_slips_only_create_one_successor",
+      "criterion": "同一失败原件并发收到不同重发票时，只创建一个后继。其余票当场返回 409 successor，此后再来一张新票也不能多出另一条谱系。"
+    },
+    {
+      "check": "test_refused_ticket_remains_free_for_an_eligible_source",
+      "criterion": "未成功的请求不占用新票号。例如一张票因来源已有后继被拒后，可以原票号补发另一张尚未补发的失败单。",
+      "challenge": true,
+      "mechanism": "重发被拒不得占票，换合格原件应能重用"
+    },
+    {
+      "check": "test_plan_traces_overlaps_nested_slips_and_touching_receptions",
+      "criterion": "待投件的预计时间跨过重叠、相接和内含歇班窗口，列出实际挡住它的票。查询不产生尝试。"
+    },
+    {
+      "check": "test_late_tick_observes_the_current_window_and_same_ref_can_deliver_to_other_desks",
+      "criterion": "值班员错过间隙、到另一个歇班段才推进时，看本次实际时刻。其他租户或事件的同号件按常投递。"
+    },
+    {
+      "check": "test_retry_waits_without_spending_an_attempt_and_restarts_backoff_from_real_send",
+      "criterion": "自动重试跨歇班不耗次数，恢复后的退避从真实回调时间起算，回单时间和收件方记录一致。"
+    },
+    {
+      "check": "test_cancelling_one_overlapping_slip_keeps_its_neighbour_and_original_filing",
+      "criterion": "撤掉一张重叠歇班票只缩短它负责的等待，重送已撤原票或冲突票都不改变队列。"
+    },
+    {
+      "check": "test_original_and_manual_resend_use_the_same_receiving_shift_and_separate_histories",
+      "criterion": "原件结案后，人工补发子单仍受本接收班次约束，恢复后从第一次投递起单独记账、累计入链。"
+    },
+    {
+      "check": "test_filing_identity_uses_absolute_time_and_each_receiver_owns_its_ticket",
+      "criterion": "等价时区原票可被识别，各租户独立占票，同租户改事件退单，零长预约退单不占票。"
+    },
+    {
+      "check": "test_old_night_slip_stays_cancelled_when_reprinted_and_releases_waiting_delivery",
+      "criterion": "旧接收机开一张跨午夜歇班票。正式台撤掉后，旧机重印同号仍是已撤，计划和真实领取都恢复，等到原订复班时刻也不再重复投递。"
+    }
+  ],
+  "retry_focus": [
+    [
+      "对同一张待投件同时查 /outbox/job 的 due 和 /outbox/plan 的 next。预约在第 5 秒，歇班票先后占第 4 秒到第 12 秒、第 10 秒到第 18 秒。两票都有效时最早能在第 18 秒发。只撤第一张，第 5 秒就有空档；若值班员第 11 秒才来，仍须等到第 18 秒。",
+      "让原件先到 dead，再从旧柜台和网页用同一票号、同一绝对预约时间交补发单。第一次应取得 201 和一张从第 1 次投递起算的子单，第二次应取得 200 和同一子单。回头重送最早的普通通知，核对原 ID 和首次预约。"
+    ],
+    [
+      "沿首轮例子把接收方的三次应答设成 503、429、204。依次在第 0、5、13、27、28 秒推进，领取数应是 1、0、1、0、1。回单只有三次尝试，时间分别是 0、13、28 秒。核对接收方记录、回单尝试和按 UTC 日期统计的日报。",
+      "让两个柜台用不同票号给同一失败回单开后继。只应有一个子 ID，遭拒的票号还能给另一张失败回单使用。旧机用等价时区重印已受理的票，即使子单已经送达，也该拿到那张子单的当前回执。",
+      "给同一租户另一种事件也排一件。计划单应只列从本次起算点连续挡住本件的有效票，包括相接和被包住的窗口；票已结束或窗口之间有空档，就在能收件的那一秒停下。撤票后重送原票，核对票上的 active 和下一次真正投出的时间。"
+    ]
+  ]
+}
