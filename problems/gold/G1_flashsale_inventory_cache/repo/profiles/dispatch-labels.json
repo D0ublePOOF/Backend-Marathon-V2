@@ -1,0 +1,6 @@
+{
+  "reserved": "PICK",
+  "confirmed": "SENT",
+  "cancelled": "VOID",
+  "expired": "LAPSED"
+}
