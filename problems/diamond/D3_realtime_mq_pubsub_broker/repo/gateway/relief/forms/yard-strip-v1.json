@@ -1,0 +1,21 @@
+{
+  "edition": "yard-v1",
+  "columns": [
+    "jump",
+    "ticket",
+    "mark",
+    "try",
+    "wave",
+    "operator",
+    "lease",
+    "wake"
+  ],
+  "states": {
+    "Q": "ready",
+    "H": "leased",
+    "W": "delayed",
+    "X": "dead",
+    "S": "acked"
+  },
+  "empty": "~"
+}
