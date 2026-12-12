@@ -1,0 +1,138 @@
+{
+  "id": "G1_flashsale_inventory_cache",
+  "code": "G1",
+  "tier": "gold",
+  "order_index": 1,
+  "title": "抢购活动的仓站交班差异",
+  "category": "库存扣减与秒杀防超卖服务",
+  "tech_stack": "Node.js Express · Python 3.11 工作进程 · SQLite WAL",
+  "runtime": "polyglot",
+  "timeout_seconds": 100,
+  "difficulty_tags": [
+    "仓站交班",
+    "扫码台兼容",
+    "批量履约"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "jshttp/etag",
+      "license": "MIT"
+    },
+    {
+      "repo": "expressjs/express",
+      "license": "MIT"
+    },
+    {
+      "repo": "jshttp/fresh",
+      "license": "MIT",
+      "url": "https://github.com/jshttp/fresh/tree/v2.0.0",
+      "usage": "封卷分页使用共享 Node 依赖 fresh 2.0.0 校验 HTTP 条件请求。"
+    }
+  ],
+  "background": "联售结束后，两座仓共用一份库存。去程靠预留和发货票，回程还要认运单、箱贴和质检回单。接班人要知道哪件真的回到可售库。",
+  "symptoms": [
+    "两座仓收到同一张出库单退回的几箱货。一件货在两个袋里都有到货记录，暂存台却找不到它。",
+    "甲仓复验了一批暂存件。乙仓重印昨天的分检票，拿到的竟是复验后的袋账。之前的预留和交班也偶尔与实物对不上。"
+  ],
+  "acceptance_criteria": [
+    "先把两仓的预留、出库和交班账核平，再按回仓表办理到货、分检和复验。原单第 3 到第 5 件装一箱，箱贴第 1 件就是原单第 3 件。入袋时只记到货，验为合格才放回可售库存。",
+    "碰到重复认领，先查原发货票，再查箱贴和签过的分检票。另一仓应能分开查到签发时的回单和此刻的袋账。"
+  ],
+  "constraints": [
+    "保留现有 HTTP 字段和交班报表。两个独立网关可同时指向同一份库存，重启任一站点后存量单据继续有效。"
+  ],
+  "public_test_cmd": [
+    "node",
+    "--test",
+    "tests/smoke.test.js"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "assessment_points": [
+    {
+      "check": "test_last_items_shared_between_stations",
+      "criterion": "两个站点同时预留同一 SKU 的最后几件，只有库存允许的请求返回 201，其余返回 409；余额与已开预留数量相符。"
+    },
+    {
+      "check": "test_receipt_payload_survives_reopen",
+      "criterion": "重启后按原客户及 receipt 重放，返回原单号、首次 expires_at 和当前状态。件数或有效期不同返回 409。"
+    },
+    {
+      "check": "test_failed_sheet_leaves_both_stations_and_skus_unchanged",
+      "criterion": "一张交班单里有另一个 SKU 的票，整张单返回 409，本地和外仓票都不变。改正后可以重用这个单号。"
+    },
+    {
+      "check": "test_two_staged_closes_cannot_rebase_each_other",
+      "criterion": "两张暂存单基于同一库存版本，不能相互追认新版本。并发关闭只成功一次，另一单返回 409，只有成功的单有历史余额。"
+    },
+    {
+      "check": "test_arrival_requires_filed_shipment",
+      "criterion": "一个仓位还有原预留，另一货号已出库；两者均不能证明本货号已实际发走，正确的发货票仍可入袋。",
+      "challenge": true,
+      "mechanism": "清单与实发凭据"
+    },
+    {
+      "check": "test_return_claim_shared_by_two_stations",
+      "criterion": "同一发货单分给两个袋。两个站同时认领相交件号，只能签收一个，原单另一区间仍可给第三袋。",
+      "challenge": true,
+      "mechanism": "同一出库件跨袋认领"
+    },
+    {
+      "check": "test_failed_manifest_releases_every_carton",
+      "criterion": "到货清单后一箱引用已封走的原件号，整袋退回，另一袋随后能收走本次未签的第一箱。",
+      "challenge": true,
+      "mechanism": "多箱到货退单"
+    },
+    {
+      "check": "test_local_carton_coordinates_credit_stock_once",
+      "criterion": "原单中段分装两箱，各从箱贴一号起验。多行合格件一次回仓，外站同时看到库存余额及单次修订。",
+      "challenge": true,
+      "mechanism": "箱贴坐标与库存贷记"
+    },
+    {
+      "check": "test_reweigh_covers_adjacent_hold_slices",
+      "criterion": "一张分检票把相邻暂存段分行填写，复验一次横跨两行，只转走领出的件数，余件另行复验。",
+      "challenge": true,
+      "mechanism": "合并领出暂存段"
+    },
+    {
+      "check": "test_reweigh_obeys_parent_and_is_atomic",
+      "criterion": "两张分检票都留有暂存件，一张复验票混入另一原票的件号时整票退回；改正原票可原号重交。",
+      "challenge": true,
+      "mechanism": "复验原票归属"
+    },
+    {
+      "check": "test_filed_counterfoil_survives_reopen",
+      "criterion": "换站重启后按另一个行序重印分检原票，手中是签发当时的袋账；当前袋账已包含复验结果。",
+      "challenge": true,
+      "mechanism": "历史袋账重印"
+    },
+    {
+      "check": "test_one_piece_cannot_leave_hold_twice",
+      "criterion": "两站从同一张暂存票领有公共边界的两段件号，只能过账一份；未领走的一端还保留在原票。",
+      "challenge": true,
+      "mechanism": "两仓争领暂存实物"
+    },
+    {
+      "check": "test_return_ticket_namespace_and_bag_scope",
+      "criterion": "复验和分检使用同一袋的票号簿，票种变化应退回；另一袋可用同号办理自己的分检。",
+      "challenge": true,
+      "mechanism": "跨票种和跨袋编号"
+    }
+  ],
+  "retry_focus": [
+    [
+      "拿一张已发货的原单，从两个站把同一段件号装进不同袋，看看两张单最后各留下了什么。如果后一箱有冲突，还要查第一箱能否改交别袋。",
+      "复验只从指定分检票的暂存件里领。让一小段出暂存，用另一仓分别查库存、当前袋账，再重印原分检票。"
+    ],
+    [
+      "在同一张暂存票上把连续件号分成两行，复验领跨过两行的中段，再领余下的一端。换成跨两张暂存票的件号，核对库里有没有留下半张单。",
+      "同一袋的分检票换行序补打，再用同号去办复验。看看原票、现况和库存修订分别应当怎样变化。"
+    ]
+  ]
+}
