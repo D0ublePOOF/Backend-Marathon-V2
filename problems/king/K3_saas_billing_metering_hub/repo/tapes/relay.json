@@ -1,0 +1,28 @@
+{
+  "office": "shop3",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop3",
+        "plan": "Archive"
+      }
+    },
+    {
+      "path": "/batch/relay",
+      "data": {
+        "station": "shop3",
+        "offset": "721407",
+        "published": "2025-07-01T12:00:00+03:00",
+        "volume": 23
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop3",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

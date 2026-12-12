@@ -1,0 +1,28 @@
+{
+  "office": "shop5",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop5",
+        "plan": "Proof"
+      }
+    },
+    {
+      "path": "/batch/spool",
+      "data": {
+        "branch": "shop5",
+        "job": "721409",
+        "started": "2025-07-01T12:00:00+03:00",
+        "pages": 11
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop5",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

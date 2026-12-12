@@ -1,0 +1,28 @@
+{
+  "office": "shop8",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop8",
+        "plan": "Press"
+      }
+    },
+    {
+      "path": "/batch/shift",
+      "data": {
+        "team": "shop8",
+        "ticket": "721412",
+        "timestamp": "2025-07-01T12:00:00+03:00",
+        "subtotal": 58
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop8",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "office": "shop4",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop4",
+        "plan": "Wire"
+      }
+    },
+    {
+      "path": "/batch/weekly",
+      "data": {
+        "desk": "shop4",
+        "slip": "proof-weekly",
+        "delivery": "2025-07-01T12:00:00+03:00",
+        "units": 12
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop4",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

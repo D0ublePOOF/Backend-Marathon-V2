@@ -1,0 +1,28 @@
+{
+  "office": "shop9",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop9",
+        "plan": "Screen"
+      }
+    },
+    {
+      "path": "/batch/partner",
+      "data": {
+        "partner": "shop9",
+        "key": "proof-partner",
+        "date": "2025-07-01T12:00:00+03:00",
+        "used": 34
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop9",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

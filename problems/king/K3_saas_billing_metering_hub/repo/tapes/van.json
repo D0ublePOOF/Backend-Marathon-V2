@@ -1,0 +1,28 @@
+{
+  "office": "shop12",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop12",
+        "plan": "Partner"
+      }
+    },
+    {
+      "path": "/batch/van",
+      "data": {
+        "depot": "shop12",
+        "trip": "proof-van",
+        "arrival": "2025-07-01T12:00:00+03:00",
+        "stops": 22
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop12",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

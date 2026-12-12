@@ -1,0 +1,28 @@
+{
+  "office": "shop11",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop11",
+        "plan": "Courier"
+      }
+    },
+    {
+      "path": "/batch/wire",
+      "data": {
+        "tenant": "shop11",
+        "serial": "721415",
+        "time": "2025-07-01T12:00:00+03:00",
+        "quantity": 46
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop11",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

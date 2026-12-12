@@ -1,0 +1,59 @@
+{
+  "office": "legacy-events",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "legacy-events",
+        "plan": "Field"
+      }
+    },
+    {
+      "path": "/counter/pack",
+      "data": {
+        "tenant": "legacy-events",
+        "id": "allowance",
+        "units": 2,
+        "until": "2025-02-01T00:00:00Z"
+      }
+    },
+    {
+      "path": "/counter/usage",
+      "data": {
+        "tenant": "legacy-events",
+        "id": "register-0",
+        "qty": 10,
+        "pack": "allowance",
+        "at": "2025-01-16T12:30:00Z"
+      }
+    },
+    {
+      "path": "/counter/issue",
+      "data": {
+        "tenant": "legacy-events",
+        "id": "bill-0",
+        "period": "2025-01"
+      }
+    },
+    {
+      "path": "/counter/plan",
+      "data": {
+        "tenant": "legacy-events",
+        "plan": "Studio"
+      }
+    },
+    {
+      "path": "/counter/void",
+      "data": {
+        "tenant": "legacy-events",
+        "id": "bill-0"
+      }
+    },
+    {
+      "path": "/counter/book",
+      "data": {
+        "tenant": "legacy-events"
+      }
+    }
+  ]
+}

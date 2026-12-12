@@ -1,0 +1,59 @@
+{
+  "office": "legacy-credits",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "legacy-credits",
+        "plan": "Studio"
+      }
+    },
+    {
+      "path": "/counter/pack",
+      "data": {
+        "tenant": "legacy-credits",
+        "id": "allowance",
+        "units": 3,
+        "until": "2025-03-01T00:00:00Z"
+      }
+    },
+    {
+      "path": "/counter/usage",
+      "data": {
+        "tenant": "legacy-credits",
+        "id": "register-1",
+        "qty": 9,
+        "pack": "allowance",
+        "at": "2025-02-16T12:30:00Z"
+      }
+    },
+    {
+      "path": "/counter/issue",
+      "data": {
+        "tenant": "legacy-credits",
+        "id": "bill-1",
+        "period": "2025-02"
+      }
+    },
+    {
+      "path": "/counter/plan",
+      "data": {
+        "tenant": "legacy-credits",
+        "plan": "Archive"
+      }
+    },
+    {
+      "path": "/counter/void",
+      "data": {
+        "tenant": "legacy-credits",
+        "id": "bill-1"
+      }
+    },
+    {
+      "path": "/counter/book",
+      "data": {
+        "tenant": "legacy-credits"
+      }
+    }
+  ]
+}

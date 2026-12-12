@@ -1,0 +1,28 @@
+{
+  "office": "shop6",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop6",
+        "plan": "Pilot"
+      }
+    },
+    {
+      "path": "/batch/meter",
+      "data": {
+        "site": "shop6",
+        "reading": "proof-meter",
+        "observed": "2025-07-01T12:00:00+03:00",
+        "delta": 8
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop6",
+        "period": "2025-07"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "office": "legacy-invoices",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "legacy-invoices",
+        "plan": "Archive"
+      }
+    },
+    {
+      "path": "/counter/pack",
+      "data": {
+        "tenant": "legacy-invoices",
+        "id": "allowance",
+        "units": 4,
+        "until": "2025-04-01T00:00:00Z"
+      }
+    },
+    {
+      "path": "/counter/usage",
+      "data": {
+        "tenant": "legacy-invoices",
+        "id": "register-2",
+        "qty": 25,
+        "pack": "allowance",
+        "at": "2025-03-16T12:30:00Z"
+      }
+    },
+    {
+      "path": "/counter/issue",
+      "data": {
+        "tenant": "legacy-invoices",
+        "id": "bill-2",
+        "period": "2025-03"
+      }
+    },
+    {
+      "path": "/counter/plan",
+      "data": {
+        "tenant": "legacy-invoices",
+        "plan": "Wire"
+      }
+    },
+    {
+      "path": "/counter/void",
+      "data": {
+        "tenant": "legacy-invoices",
+        "id": "bill-2"
+      }
+    },
+    {
+      "path": "/counter/book",
+      "data": {
+        "tenant": "legacy-invoices"
+      }
+    }
+  ]
+}

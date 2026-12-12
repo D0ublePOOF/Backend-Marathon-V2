@@ -1,0 +1,59 @@
+{
+  "office": "legacy-rollover",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "legacy-rollover",
+        "plan": "Proof"
+      }
+    },
+    {
+      "path": "/counter/pack",
+      "data": {
+        "tenant": "legacy-rollover",
+        "id": "allowance",
+        "units": 6,
+        "until": "2025-06-01T00:00:00Z"
+      }
+    },
+    {
+      "path": "/counter/usage",
+      "data": {
+        "tenant": "legacy-rollover",
+        "id": "register-4",
+        "qty": 11,
+        "pack": "allowance",
+        "at": "2025-05-16T12:30:00Z"
+      }
+    },
+    {
+      "path": "/counter/issue",
+      "data": {
+        "tenant": "legacy-rollover",
+        "id": "bill-4",
+        "period": "2025-05"
+      }
+    },
+    {
+      "path": "/counter/plan",
+      "data": {
+        "tenant": "legacy-rollover",
+        "plan": "Pilot"
+      }
+    },
+    {
+      "path": "/counter/void",
+      "data": {
+        "tenant": "legacy-rollover",
+        "id": "bill-4"
+      }
+    },
+    {
+      "path": "/counter/book",
+      "data": {
+        "tenant": "legacy-rollover"
+      }
+    }
+  ]
+}

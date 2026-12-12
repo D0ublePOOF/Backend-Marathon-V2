@@ -1,0 +1,59 @@
+{
+  "office": "legacy-packs",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "legacy-packs",
+        "plan": "Wire"
+      }
+    },
+    {
+      "path": "/counter/pack",
+      "data": {
+        "tenant": "legacy-packs",
+        "id": "allowance",
+        "units": 5,
+        "until": "2025-05-01T00:00:00Z"
+      }
+    },
+    {
+      "path": "/counter/usage",
+      "data": {
+        "tenant": "legacy-packs",
+        "id": "register-3",
+        "qty": 13,
+        "pack": "allowance",
+        "at": "2025-04-16T12:30:00Z"
+      }
+    },
+    {
+      "path": "/counter/issue",
+      "data": {
+        "tenant": "legacy-packs",
+        "id": "bill-3",
+        "period": "2025-04"
+      }
+    },
+    {
+      "path": "/counter/plan",
+      "data": {
+        "tenant": "legacy-packs",
+        "plan": "Proof"
+      }
+    },
+    {
+      "path": "/counter/void",
+      "data": {
+        "tenant": "legacy-packs",
+        "id": "bill-3"
+      }
+    },
+    {
+      "path": "/counter/book",
+      "data": {
+        "tenant": "legacy-packs"
+      }
+    }
+  ]
+}

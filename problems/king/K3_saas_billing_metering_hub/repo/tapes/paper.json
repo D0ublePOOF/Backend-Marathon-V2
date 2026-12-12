@@ -1,0 +1,28 @@
+{
+  "office": "shop2",
+  "operations": [
+    {
+      "path": "/counter/enroll",
+      "data": {
+        "tenant": "shop2",
+        "plan": "Studio"
+      }
+    },
+    {
+      "path": "/batch/paper",
+      "data": {
+        "organisation": "shop2",
+        "ref": "proof-paper",
+        "stamped": "2025-07-01T12:00:00+03:00",
+        "copies": 6
+      }
+    },
+    {
+      "path": "/counter/quote",
+      "data": {
+        "tenant": "shop2",
+        "period": "2025-07"
+      }
+    }
+  ]
+}
