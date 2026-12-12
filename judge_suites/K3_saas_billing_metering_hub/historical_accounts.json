@@ -1,0 +1,205 @@
+{
+ "tenants":["A","archive","rebuild","Other"],
+ "tables":{
+  "account":{"columns":["tenant","plan","generation"],"rows":[
+   ["rebuild","Field",5],
+   ["rebuild","Field",6],
+   ["A","Field",3],
+   ["A","Field",4],
+   ["A","Field",8],
+   ["A","Field",9],
+   ["A","Field",5],
+   ["A","Field",6],
+   ["archive","Field",3],
+   ["archive","Field",4],
+   ["A","Field",7],
+   ["A","Field",15],
+   ["A","Field",16],
+   ["A","Field",10],
+   ["A","Field",11],
+   ["A","Field",18],
+   ["A","Field",19],
+   ["A","Field",20]
+  ]},
+  "cycle":{"columns":["tenant","period","plan"],"rows":[
+   ["rebuild","2025-05","Field"],
+   ["A","2025-05","Field"],
+   ["A","2025-06","Field"],
+   ["archive","2025-05","Field"],
+   ["A","2025-07","Field"]
+  ]},
+  "cycle_terms":{"columns":["tenant","period","terms"],"rows":[
+   ["rebuild","2025-05","{\"ceilings\":[5,10],\"currency\":\"CNY\",\"product\":\"Field\",\"rates\":[10,7,4]}"],
+   ["A","2025-05","{\"ceilings\":[5,10],\"currency\":\"CNY\",\"product\":\"Field\",\"rates\":[10,7,4]}"],
+   ["A","2025-06","{\"ceilings\":[5,10],\"currency\":\"CNY\",\"product\":\"Field\",\"rates\":[10,7,4]}"],
+   ["archive","2025-05","{\"ceilings\":[5,10],\"currency\":\"CNY\",\"product\":\"Field\",\"rates\":[10,7,4]}"],
+   ["A","2025-07","{\"ceilings\":[5,10],\"currency\":\"CNY\",\"product\":\"Field\",\"rates\":[10,7,4]}"]
+  ]},
+  "meter_reading":{"columns":["tenant","meter","instant","period","value"],"rows":[
+   ["rebuild","北",1746057599,"2025-04",9997],
+   ["rebuild","北",1747310400,"2025-05",5],
+   ["rebuild","🚚",1746057599,"2025-04",20],
+   ["rebuild","🚚",1747310400,"2025-05",25],
+   ["A","rack",1743552000,"2025-04",9997],
+   ["A","rack",1746230400,"2025-05",2],
+   ["A","rack",1746403200,"2025-05",8],
+   ["archive","rack",1746014400,"2025-04",9998],
+   ["archive","rack",1747310400,"2025-05",2],
+   ["A","rack",1746057480,"2025-04",9997],
+   ["A","rack",1747310400,"2025-05",5],
+   ["A","rack",1748736000,"2025-06",11]
+  ]},
+  "meter_receipt":{"columns":["tenant","ticket","meter","instant","value"],"rows":[
+   ["rebuild","left","北",1746057599,9997],
+   ["rebuild","right","北",1747310400,5],
+   ["rebuild","spare","🚚",1746057599,20],
+   ["rebuild","spare-end","🚚",1747310400,25],
+   ["A","previous-month","rack",1743552000,9997],
+   ["A","start","rack",1746230400,2],
+   ["A","end","rack",1746403200,8],
+   ["archive","baseline","rack",1746014400,9998],
+   ["archive","may","rack",1747310400,2],
+   ["A","year","rack",1746057480,9997],
+   ["A","may","rack",1747310400,5],
+   ["A","june","rack",1748736000,11]
+  ]},
+  "meter_rollup":{"columns":["tenant","period","units"],"rows":[
+   ["rebuild","2025-05",13],
+   ["A","2025-05",11],
+   ["archive","2025-05",4],
+   ["A","2025-05",8],
+   ["A","2025-06",6]
+  ]},
+  "period_clock":{"columns":["tenant","period","revision"],"rows":[
+   ["rebuild","2025-04",2],
+   ["rebuild","2025-05",2],
+   ["rebuild","2025-05",3],
+   ["A","2025-05",1],
+   ["A","2025-06",1],
+   ["A","2025-05",2],
+   ["A","2025-06",2],
+   ["A","2025-04",1],
+   ["A","2025-05",3],
+   ["A","2025-05",4],
+   ["archive","2025-04",1],
+   ["archive","2025-05",1],
+   ["archive","2025-05",2],
+   ["A","2025-07",1]
+  ]},
+  "billing_review":{"columns":["id","tenant","period","revision","ticket","prior_units","actual_units"],"rows":[
+   [1,"rebuild","2025-05",3,"9007199254740993",13,13],
+   [3,"A","2025-05",2,"future",0,0],
+   [2,"A","2025-05",4,"01",11,11],
+   [1,"archive","2025-05",2,"paper-patch",1,4],
+   [1,"A","2025-05",2,"0/A",8,8],
+   [1,"A","2025-05",2,"first",0,0],
+   [2,"A","2025-06",2,"0/B",6,6]
+  ]},
+  "maintenance_receipt":{"columns":["tenant","ticket","signature","answer"],"rows":[
+   ["rebuild","9007199254740993","{\"operation\":\"reconcile\",\"period\":\"2025-05\"}","{\"ticket\": \"9007199254740993\", \"period\": \"2025-05\", \"units\": 13, \"covered\": 0, \"cents\": 97, \"plan\": \"Field\", \"revision\": \"3\", \"metered\": 13, \"reviews\": [{\"revision\": 3, \"ticket\": \"9007199254740993\", \"prior_units\": 13, \"actual_units\": 13}]}"],
+   ["A","future","{\"operation\":\"reconcile\",\"period\":\"2025-05\"}","{\"ticket\": \"future\", \"period\": \"2025-05\", \"units\": 2, \"covered\": 0, \"cents\": 20, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 0, \"reviews\": [{\"revision\": 2, \"ticket\": \"future\", \"prior_units\": 0, \"actual_units\": 0}]}"],
+   ["A","01","{\"operation\":\"reconcile\",\"period\":\"2025-05\"}","{\"ticket\": \"01\", \"period\": \"2025-05\", \"units\": 11, \"covered\": 0, \"cents\": 89, \"plan\": \"Field\", \"revision\": \"4\", \"metered\": 11, \"reviews\": [{\"revision\": 4, \"ticket\": \"01\", \"prior_units\": 11, \"actual_units\": 11}]}"],
+   ["archive","paper-patch","{\"operation\":\"reconcile\",\"period\":\"2025-05\"}","{\"ticket\": \"paper-patch\", \"period\": \"2025-05\", \"units\": 4, \"covered\": 0, \"cents\": 40, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 4, \"reviews\": [{\"revision\": 2, \"ticket\": \"paper-patch\", \"prior_units\": 1, \"actual_units\": 4}]}"],
+   ["A","0/A","{\"operation\":\"reconcile\",\"period\":\"2025-05\"}","{\"ticket\": \"0/A\", \"period\": \"2025-05\", \"units\": 8, \"covered\": 0, \"cents\": 71, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 8, \"reviews\": [{\"revision\": 2, \"ticket\": \"0/A\", \"prior_units\": 8, \"actual_units\": 8}]}"],
+   ["A","first","{\"operation\":\"reconcile\",\"period\":\"2025-05\"}","{\"ticket\": \"first\", \"period\": \"2025-05\", \"units\": 1, \"covered\": 0, \"cents\": 10, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 0, \"reviews\": [{\"revision\": 2, \"ticket\": \"first\", \"prior_units\": 0, \"actual_units\": 0}]}"],
+   ["A","0009","{\"id\":\"old-paper\",\"operation\":\"reopen\",\"period\":\"2025-05\",\"replacement\":\"reprinted\"}","{\"id\": \"reprinted\", \"cents\": 30, \"ticket\": \"0009\", \"revision\": \"4\"}"],
+   ["A","0/B","{\"operation\":\"reconcile\",\"period\":\"2025-06\"}","{\"ticket\": \"0/B\", \"period\": \"2025-06\", \"units\": 6, \"covered\": 0, \"cents\": 57, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 6, \"reviews\": [{\"revision\": 2, \"ticket\": \"0/B\", \"prior_units\": 6, \"actual_units\": 6}]}"]
+  ]},
+  "usage":{"columns":["tenant","id","period","quantity","instant","covered","pack"],"rows":[
+   ["A","may","2025-05",2,1747310400,0,null],
+   ["A","june","2025-06",2,1748736000,0,null],
+   ["A","old","2025-05",3,1747310400,0,null],
+   ["A","new","2025-06",4,1748736000,0,null],
+   ["A","2025-05","2025-05",1,1746144000,0,null],
+   ["A","2025-06","2025-06",1,1748822400,0,null],
+   ["A","2025-07","2025-07",1,1751414400,0,null],
+   ["A","late-june","2025-06",1,1749513600,0,null]
+  ]},
+  "invoice":{"columns":["tenant","id","period","amount","voided"],"rows":[
+   ["A","old-paper","2025-05",30,0],
+   ["A","allocated","2025-06",40,0],
+   ["A","charge","2025-05",89,0],
+   ["A","old-paper","2025-05",30,1],
+   ["A","reprinted","2025-05",30,0]
+  ]},
+  "posting":{"columns":["id","tenant","invoice","kind","cents"],"rows":[
+   [1,"A","old-paper","issue",30],
+   [2,"A","allocated","issue",40],
+   [2,"A","charge","issue",89],
+   [3,"A","old-paper","void",-30],
+   [4,"A","reprinted","issue",30],
+   [3,"A","old-paper","void",-29]
+  ]},
+  "statement_seal":{"columns":["tenant","period","seal","signature","statement"],"rows":[
+   ["A","2025-05","archive","[\"2025-05\",\"old-paper\"]","{\"period\": \"2025-05\", \"seal\": \"archive\", \"invoice\": \"old-paper\", \"revision\": \"2\", \"balance\": 30, \"cents\": 30, \"units\": 3, \"covered\": 0, \"plan\": \"Field\", \"postings\": [{\"invoice\": \"old-paper\", \"kind\": \"issue\", \"cents\": 30}]}"],
+   ["A","2025-06","archive-june","[\"2025-06\",\"allocated\"]","{\"period\": \"2025-06\", \"seal\": \"archive-june\", \"invoice\": \"allocated\", \"revision\": \"2\", \"balance\": 40, \"cents\": 40, \"units\": 4, \"covered\": 0, \"plan\": \"Field\", \"postings\": [{\"invoice\": \"allocated\", \"kind\": \"issue\", \"cents\": 40}]}"],
+   ["A","2025-05","reprint","[\"2025-05\",\"reprinted\"]","{\"period\": \"2025-05\", \"seal\": \"reprint\", \"invoice\": \"reprinted\", \"revision\": \"4\", \"balance\": 30, \"cents\": 30, \"units\": 3, \"covered\": 0, \"plan\": \"Field\", \"postings\": [{\"invoice\": \"old-paper\", \"kind\": \"issue\", \"cents\": 30}, {\"invoice\": \"old-paper\", \"kind\": \"void\", \"cents\": -30}, {\"invoice\": \"reprinted\", \"kind\": \"issue\", \"cents\": 30}]}"]
+  ]},
+  "night_run":{"columns":["tenant","run","state","fence","owner","expires"],"rows":[
+   ["A","07","pending",0,null,null],
+   ["A","07","running",1,"desk",102],
+   ["A","07","running",1,"night",21],
+   ["A","07","blocked",1,null,null],
+   ["A","07","done",2,null,null]
+  ]},
+  "night_step":{"columns":["tenant","run","place","period","ticket","expect","state","answer"],"rows":[
+   ["A","07",0,"2025-05","0/A",1,"pending",null],
+   ["A","07",1,"2025-06","0/B",1,"pending",null],
+   ["A","07",0,"2025-05","0/A",1,"done","{\"ticket\": \"0/A\", \"period\": \"2025-05\", \"units\": 8, \"covered\": 0, \"cents\": 71, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 8, \"reviews\": [{\"revision\": 2, \"ticket\": \"0/A\", \"prior_units\": 8, \"actual_units\": 8}]}"],
+   ["A","07",0,"2025-05","first",1,"done","{\"ticket\": \"first\", \"period\": \"2025-05\", \"units\": 1, \"covered\": 0, \"cents\": 10, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 0, \"reviews\": [{\"revision\": 2, \"ticket\": \"first\", \"prior_units\": 0, \"actual_units\": 0}]}"],
+   ["A","07",1,"2025-06","second",1,"pending",null],
+   ["A","07",2,"2025-07","third",1,"pending",null],
+   ["A","07",1,"2025-06","second",1,"blocked","{\"error\": \"review_stale\"}"],
+   ["A","07",1,"2025-06","0/B",1,"done","{\"ticket\": \"0/B\", \"period\": \"2025-06\", \"units\": 6, \"covered\": 0, \"cents\": 57, \"plan\": \"Field\", \"revision\": \"2\", \"metered\": 6, \"reviews\": [{\"revision\": 2, \"ticket\": \"0/B\", \"prior_units\": 6, \"actual_units\": 6}]}"]
+  ]},
+  "cycle_calendar":{"columns":["tenant","schedule","revision","definition"],"rows":[
+   ["A","eastern-ledger",1,"{\"start\": \"2038-01\", \"count\": 4, \"offset\": 330, \"day\": 31, \"hour\": 1, \"due\": [2148492600, 2150911800, 2153590200, 2156182200]}"],
+   ["A","shop-months",1,"{\"start\": \"2025-05\", \"count\": 2, \"offset\": 0, \"day\": 31, \"hour\": 12, \"due\": [1748692800, 1751284800]}"],
+   ["A","shop-months",2,"{\"start\": \"2025-06\", \"count\": 2, \"offset\": 0, \"day\": 31, \"hour\": 12, \"due\": [1751284800, 1753963200]}"]
+  ]},
+  "production_handoff":{"columns":["tenant","manifest","signature","result"],"rows":[
+   ["A","000745","[\"shop-months\",\"1\",[[\"2025-05\",\"archive\"],[\"2025-06\",\"archive-june\"]]]","{\"manifest\": \"000745\", \"schedule\": \"shop-months\", \"revision\": \"1\", \"items\": [{\"period\": \"2025-05\", \"due\": 1748692800, \"seal\": \"archive\", \"position\": 0}, {\"period\": \"2025-06\", \"due\": 1751284800, \"seal\": \"archive-june\", \"position\": 1}]}"]
+  ]},
+  "production_release":{"columns":["tenant","manifest","schedule","revision","period","due","seal","position"],"rows":[
+   ["A","000745","shop-months",1,"2025-05",1748692800,"archive",0],
+   ["A","000745","shop-months",1,"2025-06",1751284800,"archive-june",1]
+  ]}
+ },
+ "states":{
+  "test_review_late_meter_rollup":{"tenant":"rebuild","tables":{"account":[0],"cycle":[0],"cycle_terms":[0],"meter_reading":[0,1,2,3],"meter_receipt":[0,1,2,3],"meter_rollup":[0],"period_clock":[0,1]},"given":{}},
+  "test_review_receipt_after_restart":{"tenant":"rebuild","tables":{"account":[1],"billing_review":[0],"cycle":[0],"cycle_terms":[0],"maintenance_receipt":[0],"meter_reading":[0,1,2,3],"meter_receipt":[0,1,2,3],"meter_rollup":[0],"period_clock":[0,2]},"given":{"answer":{"ticket":"9007199254740993","period":"2025-05","units":13,"covered":0,"cents":"97","plan":"Field","revision":"3","metered":13,"reviews":[{"revision":3,"ticket":"9007199254740993","prior_units":13,"actual_units":13}]}}},
+  "test_review_rejected_ticket_reusable":{"tenant":"A","tables":{"account":[2],"cycle":[1,2],"cycle_terms":[1,2],"period_clock":[3,4],"usage":[0,1]},"given":{}},
+  "test_review_concurrent_retry":{"tenant":"A","tables":{"account":[3],"billing_review":[1],"cycle":[1,2],"cycle_terms":[1,2],"maintenance_receipt":[1],"period_clock":[5,4],"usage":[0,1]},"given":{}},
+  "test_invoice_replacement_rollback":{"tenant":"A","tables":{"account":[4],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"statement_seal":[0,1],"usage":[2,3]},"given":{}},
+  "test_invoice_replace_two_counters":{"tenant":"A","tables":{"account":[5],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"statement_seal":[0,1],"usage":[2,3]},"given":{}},
+  "test_review_preserves_posted_quote":{"tenant":"A","tables":{"account":[6],"cycle":[1],"cycle_terms":[1],"invoice":[2],"meter_reading":[4,5,6],"meter_receipt":[4,5,6],"meter_rollup":[1],"period_clock":[7,8],"posting":[2]},"given":{}},
+  "test_review_closed_month_late_reading":{"tenant":"A","tables":{"account":[7],"billing_review":[2],"cycle":[1],"cycle_terms":[1],"invoice":[2],"maintenance_receipt":[2],"meter_reading":[4,5,6],"meter_receipt":[4,5,6],"meter_rollup":[1],"period_clock":[7,9],"posting":[2]},"given":{}},
+  "test_review_repairs_imported_rollup":{"tenant":"archive","tables":{"account":[8],"cycle":[3],"cycle_terms":[3],"meter_reading":[7,8],"meter_receipt":[7,8],"meter_rollup":[2],"period_clock":[10,11]},"given":{}},
+  "test_invoice_uses_terms_after_repair":{"tenant":"archive","tables":{"account":[9],"billing_review":[3],"cycle":[3],"cycle_terms":[3],"maintenance_receipt":[3],"meter_reading":[7,8],"meter_receipt":[7,8],"meter_rollup":[2],"period_clock":[10,12]},"given":{}},
+  "test_night_submit_versions":{"tenant":"A","tables":{"account":[3],"cycle":[1,2],"cycle_terms":[1,2],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"period_clock":[7,3,4]},"given":{}},
+  "test_night_receipt_step_order":{"tenant":"A","tables":{"account":[6],"cycle":[1,2],"cycle_terms":[1,2],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[0],"night_step":[0,1],"period_clock":[7,3,4]},"given":{"steps":[{"period":"2025-05","ticket":"0/A","expect":"1"},{"period":"2025-06","ticket":"0/B","expect":"1"}]}},
+  "test_night_one_tick_one_month":{"tenant":"A","tables":{"account":[7],"cycle":[1,2],"cycle_terms":[1,2],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[0],"night_step":[0,1],"period_clock":[7,3,4]},"given":{}},
+  "test_night_restart_fences_same_owner":{"tenant":"A","tables":{"account":[4],"billing_review":[4],"cycle":[1,2],"cycle_terms":[1,2],"maintenance_receipt":[4],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[1],"night_step":[2,1],"period_clock":[7,5,4]},"given":{}},
+  "test_night_stale_middle_stops_following":{"tenant":"A","tables":{"account":[10],"billing_review":[5],"cycle":[1,2,4],"cycle_terms":[1,2,4],"maintenance_receipt":[5],"night_run":[2],"night_step":[3,4,5],"period_clock":[5,4,13],"usage":[4,5,6]},"given":{}},
+  "test_night_blocked_is_terminal":{"tenant":"A","tables":{"account":[5],"billing_review":[5],"cycle":[1,2,4],"cycle_terms":[1,2,4],"maintenance_receipt":[5],"night_run":[3],"night_step":[3,6,5],"period_clock":[5,6,13],"usage":[4,5,6,7]},"given":{}},
+  "test_seal_checks_invoice_and_revision":{"tenant":"A","tables":{"account":[6],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"usage":[2,3]},"given":{}},
+  "test_seal_bytes_and_validator":{"tenant":"A","tables":{"account":[6],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"usage":[2,3]},"given":{}},
+  "test_seal_conditional_fetch_and_replay":{"tenant":"A","tables":{"account":[7],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"statement_seal":[0],"usage":[2,3]},"given":{"expected":{"period":"2025-05","seal":"archive","invoice":"old-paper","revision":"2","balance":"30","cents":"30","units":3,"covered":0,"plan":"Field","postings":[{"invoice":"old-paper","kind":"issue","cents":"30"}]},"tag":"\"6c~qMKuaknmnh63Fq5qXB0V3u4V2br3M_WHM9NvxrSrD8s\""}},
+  "test_seal_tenant_id_and_month":{"tenant":"A","tables":{"account":[10],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"statement_seal":[0],"usage":[2,3]},"given":{"tag":"\"6c~qMKuaknmnh63Fq5qXB0V3u4V2br3M_WHM9NvxrSrD8s\""}},
+  "test_seal_postings_after_reissue":{"tenant":"A","tables":{"account":[11],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,3,4],"statement_seal":[0,1],"usage":[2,3]},"given":{}},
+  "test_seal_refuses_unbalanced_ledger":{"tenant":"A","tables":{"account":[12],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,3,4],"statement_seal":[0,1,2],"usage":[2,3]},"given":{"snapshot":{"period":"2025-05","seal":"reprint","invoice":"reprinted","revision":"4","balance":"30","cents":"30","units":3,"covered":0,"plan":"Field","postings":[{"invoice":"old-paper","kind":"issue","cents":"30"},{"invoice":"old-paper","kind":"void","cents":"-30"},{"invoice":"reprinted","kind":"issue","cents":"30"}]}}},
+  "test_worker_dies_between_requests":{"tenant":"A","tables":{"account":[12],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,5,4],"statement_seal":[0,1,2],"usage":[2,3]},"given":{}},
+  "test_calendar_local_month_length":{"tenant":"A","tables":{"account":[13],"billing_review":[4,6],"cycle":[1,2],"cycle_terms":[1,2],"maintenance_receipt":[4,7],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[4],"night_step":[2,7],"period_clock":[7,5,6]},"given":{}},
+  "test_calendar_historical_versions":{"tenant":"A","tables":{"account":[14],"billing_review":[4,6],"cycle":[1,2],"cycle_calendar":[0],"cycle_terms":[1,2],"maintenance_receipt":[4,7],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[4],"night_step":[2,7],"period_clock":[7,5,6]},"given":{"historical":{"account":"A","book":"eastern-ledger","first":"2038-01","months":4,"utc_minutes":330,"cut_day":31,"cut_hour":1,"observed":"0"},"snapshot":{"schedule":"eastern-ledger","revision":"1","months":[{"due":2148492600,"period":"2038-01"},{"due":2150911800,"period":"2038-02"},{"due":2153590200,"period":"2038-03"},{"due":2156182200,"period":"2038-04"}]}}},
+  "test_manifest_invalid_certificate_atomic":{"tenant":"A","tables":{"account":[15],"cycle":[1,2],"cycle_calendar":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,5,4],"statement_seal":[0,1,2],"usage":[2,3]},"given":{}},
+  "test_manifest_pins_calendar_version":{"tenant":"A","tables":{"account":[15],"cycle":[1,2],"cycle_calendar":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,5,4],"statement_seal":[0,1,2],"usage":[2,3]},"given":{"decline":"account: A\nlist: 000745\ncalendar: shop-months\nedition: 1\nbills:\n  - month: 2025-05\n    certificate: archive\n  - month: 2025-06\n    certificate: absent\n","path":"/handoff/v1/import"}},
+  "test_manifest_cross_format_replay":{"tenant":"A","tables":{"account":[16],"cycle":[1,2],"cycle_calendar":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,5,4],"production_handoff":[0],"production_release":[0,1],"statement_seal":[0,1,2],"usage":[2,3]},"given":{"expected":{"manifest":"000745","schedule":"shop-months","revision":"1","items":[{"period":"2025-05","seal":"archive","position":0,"due":1748692800},{"period":"2025-06","seal":"archive-june","position":1,"due":1751284800}]}}},
+  "test_manifest_owns_months_and_order":{"tenant":"A","tables":{"account":[17],"cycle":[1,2],"cycle_calendar":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,5,4],"production_handoff":[0],"production_release":[0,1],"statement_seal":[0,1,2],"usage":[2,3]},"given":{"native":{"tenant":"A","manifest":"000745","schedule":"shop-months","revision":"1","items":[{"period":"2025-05","seal":"archive"},{"period":"2025-06","seal":"archive-june"}]}}},
+  "test_manifest_export_formats":{"tenant":"A","tables":{"account":[17],"cycle":[1,2],"cycle_calendar":[1,2],"cycle_terms":[1,2],"invoice":[3,1,4],"maintenance_receipt":[6],"period_clock":[9,6],"posting":[0,1,5,4],"production_handoff":[0],"production_release":[0,1],"statement_seal":[0,1,2],"usage":[2,3]},"given":{"expected":{"manifest":"000745","schedule":"shop-months","revision":"1","items":[{"period":"2025-05","seal":"archive","position":0,"due":1748692800},{"period":"2025-06","seal":"archive-june","position":1,"due":1751284800}]}}},
+  "test_night_active_owner_exclusive":{"tenant":"A","tables":{"account":[10],"cycle":[1,2],"cycle_terms":[1,2],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[1],"night_step":[0,1],"period_clock":[7,3,4]},"given":{}},
+  "test_calendar_competing_writers":{"tenant":"A","tables":{"account":[14],"billing_review":[4,6],"cycle":[1,2],"cycle_calendar":[0],"cycle_terms":[1,2],"maintenance_receipt":[4,7],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[4],"night_step":[2,7],"period_clock":[7,5,6]},"given":{}},
+  "test_calendar_history_is_tenant_scoped":{"tenant":"A","tables":{"account":[14],"billing_review":[4,6],"cycle":[1,2],"cycle_calendar":[0],"cycle_terms":[1,2],"maintenance_receipt":[4,7],"meter_reading":[9,10,11],"meter_receipt":[9,10,11],"meter_rollup":[3,4],"night_run":[4],"night_step":[2,7],"period_clock":[7,5,6]},"given":{}},
+  "test_seal_conditional_is_tenant_scoped":{"tenant":"A","tables":{"account":[7],"cycle":[1,2],"cycle_terms":[1,2],"invoice":[0,1],"period_clock":[5,6],"posting":[0,1],"statement_seal":[0],"usage":[2,3]},"given":{}},
+  "test_worker_loses_commit_response":{"tenant":"A","tables":{"account":[2],"cycle":[1,2],"cycle_terms":[1,2],"period_clock":[3,4],"usage":[0,1]},"given":{}}
+ }
+}

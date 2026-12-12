@@ -1,0 +1,134 @@
+{
+  "archive": {
+    "unit": "byte",
+    "fields": {
+      "id": "record",
+      "rev": "revision",
+      "text": "content",
+      "from": "from",
+      "until": "until",
+      "mode": "command"
+    }
+  },
+  "braille": {
+    "unit": "scalar",
+    "fields": {
+      "id": "page",
+      "rev": "base",
+      "text": "label",
+      "from": "start",
+      "until": "limit",
+      "mode": "task"
+    }
+  },
+  "compose": {
+    "unit": "utf16",
+    "fields": {
+      "id": "leaf",
+      "rev": "issue",
+      "text": "line",
+      "from": "from",
+      "until": "until",
+      "mode": "kind"
+    }
+  },
+  "desk": {
+    "unit": "utf16",
+    "fields": {
+      "id": "doc",
+      "rev": "base",
+      "text": "text",
+      "from": "begin",
+      "until": "end",
+      "mode": "action"
+    }
+  },
+  "newsletter": {
+    "unit": "scalar",
+    "fields": {
+      "id": "piece",
+      "rev": "release",
+      "text": "subject",
+      "from": "start",
+      "until": "end",
+      "mode": "method"
+    }
+  },
+  "press": {
+    "unit": "byte",
+    "fields": {
+      "id": "slug",
+      "rev": "generation",
+      "text": "typeset",
+      "from": "offset",
+      "until": "until",
+      "mode": "action"
+    }
+  },
+  "proof": {
+    "unit": "utf16",
+    "fields": {
+      "id": "sheet",
+      "rev": "version",
+      "text": "proof",
+      "from": "left",
+      "until": "right",
+      "mode": "mode"
+    }
+  },
+  "scanner": {
+    "unit": "byte",
+    "fields": {
+      "id": "folio",
+      "rev": "issue",
+      "text": "copy",
+      "from": "offset",
+      "until": "limit",
+      "mode": "job"
+    }
+  },
+  "tablet": {
+    "unit": "utf16",
+    "fields": {
+      "id": "paper",
+      "rev": "edition",
+      "text": "text",
+      "from": "anchor",
+      "until": "focus",
+      "mode": "verb"
+    }
+  },
+  "terminal": {
+    "unit": "byte",
+    "fields": {
+      "id": "name",
+      "rev": "version",
+      "text": "data",
+      "from": "left",
+      "until": "right",
+      "mode": "kind"
+    }
+  },
+  "weekly": {
+    "unit": "scalar",
+    "fields": {
+      "id": "article",
+      "rev": "edition",
+      "text": "body",
+      "from": "begin",
+      "until": "stop",
+      "mode": "act"
+    }
+  },
+  "wire": {
+    "unit": "scalar",
+    "fields": {
+      "id": "slug",
+      "rev": "edition",
+      "text": "line",
+      "from": "first",
+      "until": "last",
+      "mode": "op"
+    }
+  }
+}
