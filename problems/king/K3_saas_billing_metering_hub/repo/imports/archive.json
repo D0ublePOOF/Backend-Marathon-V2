@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "owner",
+    "id": "accession",
+    "at": "instant",
+    "qty": "size",
+    "pack": "credit"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "site",
+    "id": "reading",
+    "at": "observed",
+    "qty": "delta",
+    "pack": "allocation"
+  }
+}

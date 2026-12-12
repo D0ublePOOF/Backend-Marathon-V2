@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "depot",
+    "id": "trip",
+    "at": "arrival",
+    "qty": "stops",
+    "pack": "pass"
+  }
+}

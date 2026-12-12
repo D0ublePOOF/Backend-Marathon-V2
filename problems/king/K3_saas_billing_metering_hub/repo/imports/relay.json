@@ -1,0 +1,10 @@
+{
+  "serial": "decimal",
+  "fields": {
+    "tenant": "station",
+    "id": "offset",
+    "at": "published",
+    "qty": "volume",
+    "pack": "pool"
+  }
+}

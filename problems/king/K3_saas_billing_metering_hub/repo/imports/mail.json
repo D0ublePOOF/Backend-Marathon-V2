@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "office",
+    "id": "item",
+    "at": "accepted",
+    "qty": "pieces",
+    "pack": "wallet"
+  }
+}

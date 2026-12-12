@@ -1,0 +1,17 @@
+{
+  "v1": {
+    "tenant": "account", "run": "sheet", "steps": "jobs", "owner": "desk",
+    "now": "epoch", "lease": "hold", "fence": "claim",
+    "step": {"period": "month", "ticket": "folio", "expect": "observed"}
+  },
+  "v2": {
+    "tenant": "namespace", "run": "batch", "steps": "commands", "owner": "steward",
+    "now": "clock", "lease": "seconds", "fence": "generation",
+    "step": {"period": "cycle", "ticket": "job", "expect": "cursor"}
+  },
+  "v3": {
+    "tenant": "tenant", "run": "run", "steps": "steps", "owner": "owner",
+    "now": "now", "lease": "lease", "fence": "fence",
+    "step": {"period": "period", "ticket": "ticket", "expect": "expect"}
+  }
+}

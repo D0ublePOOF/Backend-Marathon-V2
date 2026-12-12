@@ -1,0 +1,10 @@
+{
+  "serial": "decimal",
+  "fields": {
+    "tenant": "account",
+    "id": "seq",
+    "at": "when",
+    "qty": "count",
+    "pack": "bundle"
+  }
+}

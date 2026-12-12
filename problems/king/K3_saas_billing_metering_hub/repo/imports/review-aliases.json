@@ -1,0 +1,26 @@
+{
+  "v1": {
+    "tenant": "account",
+    "period": "month",
+    "ticket": "folio",
+    "expect": "observed",
+    "id": "invoice",
+    "replacement": "reprint"
+  },
+  "v2": {
+    "tenant": "namespace",
+    "period": "cycle",
+    "ticket": "job",
+    "expect": "cursor",
+    "id": "cancelled",
+    "replacement": "new_id"
+  },
+  "v3": {
+    "tenant": "tenant",
+    "period": "period",
+    "ticket": "ticket",
+    "expect": "expect",
+    "id": "id",
+    "replacement": "replacement"
+  }
+}

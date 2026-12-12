@@ -1,0 +1,5 @@
+{
+  "v1": {"tenant":"account","period":"month","seal":"certificate","expect":"observed","invoice":"bill"},
+  "v2": {"tenant":"namespace","period":"cycle","seal":"edition","expect":"cursor","invoice":"document"},
+  "v3": {"tenant":"tenant","period":"period","seal":"seal","expect":"expect","invoice":"invoice"}
+}

@@ -1,0 +1,5 @@
+{
+  "v1": {"tenant":"account","schedule":"book","start":"first","count":"months","offset":"utc_minutes","day":"cut_day","hour":"cut_hour","expect":"observed","target":"edition"},
+  "v2": {"tenant":"namespace","schedule":"calendar","start":"initial","count":"size","offset":"zone_offset","day":"day_of_month","hour":"closing_hour","expect":"cursor","target":"version"},
+  "v3": {"tenant":"tenant","schedule":"schedule","start":"start","count":"count","offset":"offset","day":"day","hour":"hour","expect":"expect","target":"target"}
+}

@@ -1,0 +1,5 @@
+{
+  "v1": {"tenant":"account","manifest":"list","schedule":"calendar","revision":"edition","items":"bills","period":"month","seal":"certificate"},
+  "v2": {"tenant":"namespace","manifest":"handover","schedule":"publication","revision":"cursor","items":"attachments","period":"cycle","seal":"credential"},
+  "v3": {"tenant":"tenant","manifest":"manifest","schedule":"schedule","revision":"revision","items":"items","period":"period","seal":"seal"}
+}

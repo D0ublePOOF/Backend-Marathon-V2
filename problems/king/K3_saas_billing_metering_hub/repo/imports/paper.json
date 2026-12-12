@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "organisation",
+    "id": "ref",
+    "at": "stamped",
+    "qty": "copies",
+    "pack": "book"
+  }
+}

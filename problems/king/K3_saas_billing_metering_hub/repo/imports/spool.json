@@ -1,0 +1,10 @@
+{
+  "serial": "decimal",
+  "fields": {
+    "tenant": "branch",
+    "id": "job",
+    "at": "started",
+    "qty": "pages",
+    "pack": "lot"
+  }
+}

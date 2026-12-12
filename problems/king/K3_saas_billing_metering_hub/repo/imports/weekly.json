@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "desk",
+    "id": "slip",
+    "at": "delivery",
+    "qty": "units",
+    "pack": "voucher"
+  }
+}

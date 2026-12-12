@@ -1,0 +1,10 @@
+{
+  "serial": "decimal",
+  "fields": {
+    "tenant": "tenant",
+    "id": "serial",
+    "at": "time",
+    "qty": "quantity",
+    "pack": "pack"
+  }
+}

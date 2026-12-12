@@ -1,0 +1,10 @@
+{
+  "serial": "text",
+  "fields": {
+    "tenant": "partner",
+    "id": "key",
+    "at": "date",
+    "qty": "used",
+    "pack": "pin"
+  }
+}
