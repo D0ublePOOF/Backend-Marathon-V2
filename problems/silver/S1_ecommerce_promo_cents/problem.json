@@ -1,0 +1,118 @@
+{
+  "id": "S1_ecommerce_promo_cents",
+  "code": "S1",
+  "tier": "silver",
+  "order_index": 1,
+  "title": "原单一分没差，退款后的分账单却合不拢",
+  "category": "电商购物车与优惠券结算",
+  "tech_stack": "Python 3.11 · FastAPI · SQLAlchemy · SQLite · C11",
+  "runtime": "polyglot",
+  "difficulty_tags": [
+    "门店交接",
+    "组合促销",
+    "分期退款"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "Sanoy24/fastapi-ecommerce",
+      "license": "MIT"
+    },
+    {
+      "repo": "moneyphp/money",
+      "license": "MIT",
+      "url": "https://github.com/moneyphp/money/blob/master/src/Money.php",
+      "use": "参考 Money::allocate 的比例分配，组合计价、分次退款与双端渠道分账。"
+    }
+  ],
+  "background": "门店用一张凭条退回同一小票上的几件商品。老柜台仍接受逐件退货，也要能重印网页办过的退货凭条。",
+  "symptoms": [
+    "客人先在旧柜退了一件，又来前台退两种货。前台收下第一行，到最后一行发现超量，退单后账上却少了一笔钱。隔天重打同号凭条，累计额还跟着今天的退款变了。",
+    "结账、行分摊、分次退款和分账预览原本共用一张小票，门槛差一分或多种券轮用时，几个柜台曾各算出一个余额。"
+  ],
+  "acceptance_criteria": [
+    "按原小票上的行实付和已经退过的数量结算整张凭条。收下后，单件退货、日结和分账预览都应看到这一笔。退货失败，客人可以改好原票再交。",
+    "重送同张原票、重印旧凭条和另开一笔新退货要能区分。票号随原订单走，扫码的先后有意义，同一种商品允许分多次扫。收银用整数分入账，旧柜台的券和分账单据照常办理。"
+  ],
+  "constraints": [
+    "使用离线 gcc 编译随题原生计价器；保留旧收银、网页订单与日结的公开入口。"
+  ],
+  "public_test_cmd": [
+    "pytest",
+    "-q",
+    "tests/test_smoke.py"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 75,
+  "assessment_points": [
+    {
+      "check": "test_counter_threshold",
+      "criterion": "999 分的购物车低于 10 元门槛，结账返回 400。满足门槛时，1 元券从原价扣 100 分。"
+    },
+    {
+      "check": "test_old_till_receipt",
+      "criterion": "旧机销售按传入 `lines` 顺序回传 `stock/net`。分摊尾数相同时，较早的购物行先得到一分，日结 `outstanding` 与整单实付相符。"
+    },
+    {
+      "check": "test_two_registers_return_one_sale",
+      "criterion": "两个收银台并行退同一行，成功数量之和不能超过已售数量。全部退完时返回的退款合计等于行实付，日结余额为零。"
+    },
+    {
+      "check": "test_staff_selects_order_of_percentage_vouchers",
+      "criterion": "百分券按输入顺序逐张取整。例如 2 分的货先扣 25% 再扣 50% 后实付 0 分，反过来实付 1 分。"
+    },
+    {
+      "check": "test_coupon_remainder_can_belong_to_later_line",
+      "criterion": "补分看余数大小，不只看录入位置。原价 2 分与 5 分两行合计优惠 2 分时，两行最终实付为 1 分和 4 分。"
+    },
+    {
+      "check": "test_ratio_products_stay_exact_beyond_native_integer_range",
+      "criterion": "金额和渠道权重都接近 64 位上限时，仍按精确比例分配，不能因权重总和或乘积很大而错分最后一分。"
+    },
+    {
+      "check": "test_reopened_till_returns_only_the_unpaid_refund_remainder_after_a_rejected_batch",
+      "criterion": "实付 13 分的三件商品先退一件得 4 分。超量退货被拒后订单不变；重新打开同一账本再退剩余两件，应退 9 分，日结累计退满 13 分。",
+      "challenge": true,
+      "mechanism": "跨会话退货，超量回滚后精确退完尾款"
+    },
+    {
+      "check": "test_old_purse_sheet_preserves_the_cashier_order",
+      "criterion": "旧机权重 `parts` 只接受十进制数字字符串，可有前导零。旧回单为 `sale/due/purses`，每行 `register/net` 与网页同一分账口径。"
+    },
+    {
+      "check": "test_ticket_uses_prior_item_refunds_and_first_scan_order",
+      "criterion": "单件退货之后再扫多件，凭条按原行的累计应退补差分，保留扫码行序，日结看到实退金额。"
+    },
+    {
+      "check": "test_manual_return_rejection_leaves_all_lines_and_ticket_available",
+      "criterion": "末行超退拒掉整单，之前扫描的行和票号都还能用于更正后的全额退货。"
+    },
+    {
+      "check": "test_ticket_reprint_recovers_issued_totals_after_another_register_posts",
+      "criterion": "下一笔退款完成之后，用换序、合并扫描行的原票重送，并在旧机重印开票时的顺序、金额和累计。"
+    },
+    {
+      "check": "test_ticket_number_belongs_to_a_sale_and_a_different_order_can_reuse_it",
+      "criterion": "同单同票号不能改数量，另一张原单可使用同号，订单账和凭条互相独立。"
+    },
+    {
+      "check": "test_duplicate_ticket_from_two_registers_posts_one_credit",
+      "criterion": "两台柜台同时送同一退货凭条，只能有一笔首签、一次实付，其余取得签发时的回单。"
+    }
+  ],
+  "retry_focus": [
+    [
+      "找一张实付无法按件均分的小票。先从旧柜退一件，再在同一凭条上扫描两种商品，把已退件数、已退分和本次补差列在一起。",
+      "在第二行制造超退，再查订单和凭条。改好数量重新用原票号提交，核对两行和日结。"
+    ],
+    [
+      "用相同票号重送时，把相同商品的扫描行合起来，换一下扫码顺序。中间再退一件，重印的顺序、退款和累计额仍取首次签发时。",
+      "两个柜台同时送同一张票，随后在另一张原订单使用相同票号。看各张原单到底写入几笔实退。"
+    ]
+  ]
+}

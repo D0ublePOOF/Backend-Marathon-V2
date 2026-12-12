@@ -1,0 +1,2 @@
+"""Storefront compatibility adapters."""
+
