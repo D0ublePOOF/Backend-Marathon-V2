@@ -1,0 +1,196 @@
+{
+  "id": "D1_double_entry_ledger_pay",
+  "code": "D1",
+  "order_index": 1,
+  "title": "清分日切：回执、流水与期末余额",
+  "category": "复式记账与支付清分账本",
+  "tech_stack": "Node.js 24 / Python 3.11 / SQLite WAL / JSONL IPC",
+  "runtime": "polyglot",
+  "timeout_seconds": 120,
+  "difficulty_tags": [
+    "支付清分",
+    "双进程",
+    "日终对账",
+    "历史接口"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "tigerbeetle/tigerbeetle",
+      "license": "Apache-2.0",
+      "url": "https://github.com/tigerbeetle/tigerbeetle",
+      "usage": "借鉴账户借贷发生额与余额历史，在现有日切上独立实现冻结周转表。"
+    }
+  ],
+  "background": "清分台把营业账、银行回单和商户的托收簿分别交给夜班。柜台已经能把新旧收银机的金额和字段换成同一格式。会计要核清每笔收款实际填了哪张应收单，退票后还欠多少。",
+  "symptoms": [
+    "清分台在多柜台收付、冲正和旧机重投后出现分厘差。夜班重印结过的账，有时带出下一班的流水，银行差异和复核意见也对不上存档。",
+    "商户一天收了两笔款，合计能对上。银行退头一笔时，托收簿却把后来那笔款也挪了位置。换历史纸带续簿后，出纳还遇到过缺了一张票、总额却正好相抵的通知单。"
+  ],
+  "acceptance_criteria": [
+    "修好营业记账、冻结日切和银行复核。一次办成的回执换柜、换班后还能重印，后来的营业流水不会混进旧卷。",
+    "托收按每张原票留底。同池先按顺位、再按权重补应收，退回时照原来的占款和余款逐笔撤掉。比如收 9 分，当时只欠 6 分，这张票就记占款 6 分、余款 3 分；后来又有收款，退这 9 分仍只撤原来两栏。",
+    "按《商户托收簿 · 夜班交割规程》接好委托、日切或历史纸带、跨期续簿与银行通知。旧柜台已经把纸带和元金额换成规范字段。首期只带历史纸带也能办，银行按原票逐张核销。"
+  ],
+  "constraints": [
+    "使用本机标准库与文件账套，所有业务命令均可通过 docs/wire.md 指定的入口执行。"
+  ],
+  "entry_files_hint": [],
+  "public_test_cmd": [
+    "python",
+    "checks/smoke.py"
+  ],
+  "hidden_test_cmd": [
+    "python",
+    "__hidden_judge__/run.py"
+  ],
+  "assessment_points": [
+    {
+      "check": "expense_claim_reopened_after_shift",
+      "criterion": "网关重启后同一付款的原金额和原手续费可以重发；只改手续费返回 CONFLICT，原三方分录不变。"
+    },
+    {
+      "check": "opposing_shifts_share_available_funds",
+      "criterion": "多个柜台抢同一账户余额时，本金与手续费一起检查、一起扣除。余额不足返回 FUNDS，不能多开票也不能漏记费。",
+      "challenge": true,
+      "mechanism": "跨柜并发防透支"
+    },
+    {
+      "check": "cancel_and_reconcile_statement",
+      "criterion": "原付款按同一个冲销号重发只冲销一次。改新的冲销号返回 REVERSED，反向分录抵销原单，包括手续费。"
+    },
+    {
+      "check": "concurrent_closing_and_legacy_replays_keep_original_receipt",
+      "criterion": "多个终端并发发布同一日切只形成一个结果。负修订返回 INVALID，合法但不符返回 CONFLICT；日后重发仍取首次发布回执。",
+      "challenge": true,
+      "mechanism": "新旧台日切并发重放"
+    },
+    {
+      "check": "bank_tape_detects_explicit_missing_and_unexpected_rows",
+      "criterion": "银行单同时有少报、多报和余额不符时，按账户排序给出 expected、actual 和有符号差，缺的一边为 null。"
+    },
+    {
+      "check": "certificate_hash_uses_canonical_frozen_bytes",
+      "criterion": "含非 ASCII 凭证号的日切发布后，证书按整份 document 的 ASCII 紧凑排序 JSON 算 SHA-256。凭证与日切余额均包含在同一签章中。",
+      "challenge": true,
+      "mechanism": "冻结凭证逐笔签章"
+    },
+    {
+      "check": "bank_review_rejection_can_be_corrected",
+      "criterion": "漏交差异户处置时返回 COVERAGE，同一编号仍可补交。成功后从另一柜台读回首次处置，真实收款余额不变。"
+    },
+    {
+      "check": "test_turnover_gross_sides",
+      "criterion": "转出后冲销只增加贷方，先前借方发生额仍保留。付款、收款和手续费户按同一卷的冻结修订出数。"
+    },
+    {
+      "check": "remit_signed_docs",
+      "criterion": "商户重投换序且面额补零的委托应取得原票，改单权重须报告冲突。",
+      "challenge": true,
+      "mechanism": "委托身份和 Unicode 排序"
+    },
+    {
+      "check": "remit_archival_bound",
+      "criterion": "纸带尾行超出带头水位时整卷退回。重报有效卷后规范化版次与本金。",
+      "challenge": true,
+      "mechanism": "历史带边界与冲突"
+    },
+    {
+      "check": "remit_capped_weight",
+      "criterion": "同级票先触限后，余下的本金按仍有额度的单据权重分整分。",
+      "challenge": true,
+      "mechanism": "受限加权分配"
+    },
+    {
+      "check": "remit_residue_collation",
+      "criterion": "出现同余数时按应收单编号的码点次序分掉尾零。",
+      "challenge": true,
+      "mechanism": "分数余数和码点顺序"
+    },
+    {
+      "check": "remit_rank_pool",
+      "criterion": "同池低顺位在高顺位填满后才占款；不在该路由的来款和其他商户的来款分别处理。",
+      "challenge": true,
+      "mechanism": "池和顺位边界"
+    },
+    {
+      "check": "remit_big_minor_units",
+      "criterion": "超出浮点精度的历史款按整分分摊，逐行及合计都能复算。",
+      "challenge": true,
+      "mechanism": "大额分摊"
+    },
+    {
+      "check": "remit_unwind_at_original_shares",
+      "criterion": "后来又进款后退旧票，按那张原票的占款和余款精确回退，保留双向原票轨迹。",
+      "challenge": true,
+      "mechanism": "原分配可逆"
+    },
+    {
+      "check": "remit_bad_origins",
+      "criterion": "错误金额、错商户和重复退回均不能出卷，换对过的带后原卷号可用。",
+      "challenge": true,
+      "mechanism": "跨带原票校验"
+    },
+    {
+      "check": "remit_posted_window",
+      "criterion": "封卷后的入账、手续费和商户对外出账不能成为本卷应收款。",
+      "challenge": true,
+      "mechanism": "冻结日切到托收"
+    },
+    {
+      "check": "remit_snapshot_status",
+      "criterion": "待结和过期日切不能用于出托收簿，营业账保持可继续办理。",
+      "challenge": true,
+      "mechanism": "日切状态传递"
+    },
+    {
+      "check": "remit_cutover_between_sources",
+      "criterion": "纸带起卷、日切续簿后，能认出同一原付款，回退本金及其余款。",
+      "challenge": true,
+      "mechanism": "跨格式和原票方向"
+    },
+    {
+      "check": "remit_same_totals_changed_prefix",
+      "criterion": "两份来源过去的总额相等但原票不同应拒绝续簿，更正后同号可重试。",
+      "challenge": true,
+      "mechanism": "历史证据连续性"
+    },
+    {
+      "check": "remit_ancestry_and_siblings",
+      "criterion": "隔期对账只列净变化，旁支或逆序不相比较，续簿保留原约定。",
+      "challenge": true,
+      "mechanism": "卷谱和增量"
+    },
+    {
+      "check": "remit_paper_replay_and_race",
+      "criterion": "纸带端重开读首次结果，两个工位持不同路由共用一卷号只能留下一份。",
+      "challenge": true,
+      "mechanism": "跨终端和并发身份"
+    },
+    {
+      "check": "remit_advice_zero_and_swaps",
+      "criterion": "银行逐票列缺行、多行和两栏差额，原票退后净零仍占一行。",
+      "challenge": true,
+      "mechanism": "通知与原票对账"
+    },
+    {
+      "check": "remit_counter_tape_control",
+      "criterion": "旧纸带元金额超过浮点精度，能按连续跳号和逐行余额与新端重放。",
+      "challenge": true,
+      "mechanism": "有符号纸带与跳号"
+    }
+  ],
+  "retry_focus": [
+    [
+      "先用只有一张应收单的商户办一笔收款，再从已发布的日切和外来的历史带各读一次。比较商户实收本金、营业余额和托收余款，顺手查原付款号及退票号。",
+      "一张票在收款时占了哪些单，就要能在退回时逐单列出来。若两笔款的总数能对上，再检查银行是否把它们记在了彼此名下。"
+    ],
+    [
+      "同池有一张很快填满的票时，把它能收的整分先扣掉，余下的款重新按仍有额度的同档票分。同档还有欠款就不能跳到后面的顺位。",
+      "续簿先看父卷水位，再逐张核旧段的原票和冲正。总额碰巧相等不够。旁支的卷、营业后迟来的付款和本期未退的余款各有出处。"
+    ],
+    [
+      "同档应收单面额为 2、70、60 分，权重为 8、3、1，收 13 分后各占 2、8、3 分。先让小票填满，再算其余两张的余数。",
+      "银行通知中，已经全退的原票仍占一行，两栏是零。原料少这一行、多了一张或两栏金额对不上，都要列出；总数相同也能有差异。"
+    ]
+  ]
+}
