@@ -1,0 +1,153 @@
+{
+  "id": "G2_approval_workflow_v2",
+  "code": "G2",
+  "tier": "gold",
+  "order_index": 2,
+  "title": "月末 OA 档案室交接",
+  "category": "企业审批流与动态表单引擎",
+  "tech_stack": "Java 21 HttpServer · Python 3.11 模板规则子进程",
+  "runtime": "polyglot",
+  "timeout_seconds": 100,
+  "difficulty_tags": [
+    "模板换版",
+    "审批流水",
+    "档案兼容"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "gothinkster/flask-realworld-example-app",
+      "license": "MIT"
+    },
+    {
+      "repo": "miguelgrinberg/microblog",
+      "license": "MIT"
+    },
+    {
+      "repo": "stefankoegl/python-json-pointer",
+      "license": "BSD-3-Clause",
+      "url": "https://github.com/stefankoegl/python-json-pointer",
+      "usage": "按 JSON Pointer 读取跨语言档案快照，路径解析为独立实现。"
+    }
+  ],
+  "background": "月末，档案室要把一份老卷上已经办过的签章转到另一份待办卷。两份卷可能用不同版模板，柜台同时收散票、邮件袋和退回后的补件。",
+  "symptoms": [
+    "报销卷先签了 7 元，退回后改寄 9 元。柜员拿着旧版卷号办转签，原签名还在，看到的金额却成了 9 元。",
+    "新版调过座次，两个同名复核岗的章有时串位。一张补章单还曾被两个柜台各登进时间线一次。"
+  ],
+  "acceptance_criteria": [
+    "修好两代柜台的发版、收件、签收和归档。转签时，先把原卷翻到盖章单上 at 指的修订，用那一轮的信封；目标取自己眼下这一轮。上面那张 7 元的单要核对当年的 7 元材料。",
+    "材料相符后，再查目标当前岗位缺谁的章。原卷可能有后来补签或从别卷转来的章。查收件时间线，保证转来的每一枚都说得清出处，也能按原号重印。"
+  ],
+  "constraints": [
+    "保留 /api 的发布、建单、查询、投票、重提接口，以及旧桌面卡和归档报表。接口输入输出均为 UTF-8 JSON。"
+  ],
+  "public_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "tests/test_smoke.py"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "assessment_points": [
+    {
+      "check": "test_new_edition_and_older_inflight",
+      "criterion": "已在途单据使用开单时的模板。重新发版后新单使用新字段和审批人，旧审批人不能代签新单。"
+    },
+    {
+      "check": "test_reopened_case_preserves_envelopes_per_round",
+      "criterion": "驳回再提交须按原模板校验。缺字段时原单不改；成功后从首节点开始新轮，mail 报表按原轮次、原顺序保留两轮附件。",
+      "challenge": true,
+      "mechanism": "跨轮绑定旧模板"
+    },
+    {
+      "check": "test_dispatch_rolls_back_if_a_later_signature_is_misdirected",
+      "criterion": "文件袋的末票错投其他审核人，返回 403。该次操作之前的实例、投递报告和修订号完全保留。"
+    },
+    {
+      "check": "test_compare_actual_publication_history_and_duplicate_caption",
+      "criterion": "比较模板版本时，同名节点以名字和出现次序识别。增删字段与审批人变化分开列明；缺版返回 404，倒序比较返回 400。",
+      "challenge": true,
+      "mechanism": "重名节点版本对照"
+    },
+    {
+      "check": "test_excerpt_dispatch_cross_section",
+      "criterion": "一次投递两张签收票，摘录中的装袋编号与时间线中的编号一致。整袋占一次修订，保留每票自己的节点和意见。"
+    },
+    {
+      "check": "test_cut_belongs_to_original_envelope",
+      "criterion": "原卷退回重寄后按旧版转签，核对旧轮信封。新轮内容不同，同一目标不能持新轮章证明旧材料。",
+      "challenge": true,
+      "mechanism": "指定版与收件轮次"
+    },
+    {
+      "check": "test_signature_must_fit_original_revision",
+      "criterion": "原卷 ALL 席位只收一票时不能出齐章证明；同一轮次第二枚亲签入卷后，原号可以重交。",
+      "challenge": true,
+      "mechanism": "截点处原岗齐章"
+    },
+    {
+      "check": "test_caption_occurrence_survives_new_edition",
+      "criterion": "模板加了插岗，又有两个同名复核席。目标第二次复核只能翻原版第二席的本地签章。",
+      "challenge": true,
+      "mechanism": "同名席位跨版对位"
+    },
+    {
+      "check": "test_target_all_adds_only_missing_signers",
+      "criterion": "目标已有一枚本地亲签，转签补上目标还缺的另两枚，保留原卷的收件顺序并合成一次修订。",
+      "challenge": true,
+      "mechanism": "目标补章与时间线"
+    },
+    {
+      "check": "test_changed_roster_may_block_entire_transfer",
+      "criterion": "目标改版新增必签人，旧卷只覆盖一部分时整单退回。先补本地缺章再交原票，原故障不应留下任何签名。",
+      "challenge": true,
+      "mechanism": "换名单后整卷转签"
+    },
+    {
+      "check": "test_new_any_uses_first_eligible_original",
+      "criterion": "原卷整袋收到三张顺序各异的亲签，目标新版 ANY 席只取最早的合资格人，不越过下一席。",
+      "challenge": true,
+      "mechanism": "原件与目标签章顺序"
+    },
+    {
+      "check": "test_original_must_not_be_a_transferred_stamp",
+      "criterion": "B 卷凭 A 卷完成盖章，C 卷不得拿 B 卷的转签章再转一次；改拿实际存亲签的原卷即可办理。",
+      "challenge": true,
+      "mechanism": "亲签来源追溯"
+    },
+    {
+      "check": "test_seal_reprinted_after_target_changes",
+      "criterion": "目标又办过后续席位后，原号还要重印签发时的回单；改用另一版或另一份原卷都不能占用已盖号。",
+      "challenge": true,
+      "mechanism": "原号历史重印"
+    },
+    {
+      "check": "test_transfer_race_has_one_archival_event",
+      "criterion": "两个柜台在同一目标版上持不同号同时转签，只能多一次修订。赢单可重打，落败单不能增补历史。",
+      "challenge": true,
+      "mechanism": "目标版并行盖章"
+    },
+    {
+      "check": "test_target_refile_uses_its_current_round_only",
+      "criterion": "目标上一轮附件比原卷多，但该轮已经退回。本轮改寄后应只核当前信封，回单与时间线都留在新轮。",
+      "challenge": true,
+      "mechanism": "目标当前轮信封"
+    }
+  ],
+  "retry_focus": [
+    [
+      "先按原卷的 at 找到当时那一轮。查看该轮到这一版为止已经亲收的签名，包括邮件袋中一次交来的多枚。拿今天的记录总数当修订号容易错。",
+      "新模板里可能插了一个不同岗位，原本又有两个同名复核岗。对照登记簿认出原席，再看目标当前席已经有谁亲签。"
+    ],
+    [
+      "原卷 ALL 岗得在指定版已经收齐本地原章。目标 ALL 岗可能已有自己的亲签，只补还缺的合资格人，补不齐就整单退回。",
+      "拿成功转签的那份卷再给第三份卷办章，检查原件能追到哪里。两个柜台在同一目标版上同时开单，还要比较最终时间线和两个原号的回单。"
+    ]
+  ]
+}
