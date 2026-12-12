@@ -1,0 +1,122 @@
+{
+  "id": "S2_multitenant_jwt_rbac",
+  "code": "S2",
+  "tier": "silver",
+  "order_index": 2,
+  "title": "分部刚换岗，网页、手持机和交班单各列一份菜单",
+  "category": "多租户权限与 JWT 认证网关",
+  "tech_stack": "Node.js 24 · Express · JWT · Python 3.11 stdin/stdout",
+  "runtime": "polyglot",
+  "difficulty_tags": [
+    "班次交接",
+    "岗位目录",
+    "手持终端"
+  ],
+  "upstream_sources": [
+    {
+      "repo": "vijayshikhare/community-resource-board",
+      "license": "MIT"
+    },
+    {
+      "repo": "gothinkster/node-express-realworld-example-app",
+      "license": "MIT"
+    },
+    {
+      "repo": "apache/casbin-node-casbin",
+      "license": "Apache-2.0",
+      "url": "https://github.com/apache/casbin-node-casbin/blob/master/src/rbac/defaultRoleManager.ts",
+      "use": "参考按 domain 展开间接岗位的语义，组合本地岗位替换、班次菜单和双端交班比较。"
+    }
+  ],
+  "background": "分部向当班员工发待办单。网页开件，手持机也会补送纸条；转交、结件和复开以后，员工想查某一班结束时手里还有哪些工作。",
+  "symptoms": [
+    "手持机补录了昨天的转交，网页仍把单子列在开件人的名下。原件复开、临调结束或分部更正岗位时，接件员的可做清单和暂存清单也没一起变。",
+    "总部岗位与分部同名岗位、旧名册的兼岗和借调历来都要算进本人菜单。值班员还要能查下一班，不影响正在使用的排班。"
+  ],
+  "acceptance_criteria": [
+    "用正式排班和分部单据复原员工在所查班次持有的未结工作，再按那一班的岗位菜单划分可做和暂存。纸条可能迟到，补录同一张单不应多出工作，复开要能追溯上一个实际接手人。",
+    "网页和旧机看的是同一本账，查询顺序以原件开立时为准。目录更正、旧岗位和大小班的交接查询继续按原排班约定工作。"
+  ],
+  "constraints": [
+    "会话沿用现行签发校验流程。目录文件为本机发布快照，业务规则由 Python 处理。"
+  ],
+  "public_test_cmd": [
+    "node",
+    "--test",
+    "tests/smoke.test.js"
+  ],
+  "hidden_test_cmd": [
+    "pytest",
+    "-q",
+    "--tb=short",
+    "__hidden_judge__/test_judge.py"
+  ],
+  "entry_files_hint": [],
+  "timeout_seconds": 75,
+  "assessment_points": [
+    {
+      "check": "test_handset_import",
+      "criterion": "旧名册按竖线拆岗位，忽略空格和重复。不同员工组合出不同岗位与上级，桌面和手机都按显示目录给出本人动作。"
+    },
+    {
+      "check": "test_deputy_rotations",
+      "criterion": "员工岗位跨多层继承且两条继承路径相交、其中有循环时，桌面菜单按目录顺序列出所有可用动作，每个动作只列一次，单项查询与菜单一致。"
+    },
+    {
+      "check": "test_begin_relief",
+      "criterion": "临时授权在起始班生效，到结束班失效。同时落入个人撤下清单的动作必须剔除。"
+    },
+    {
+      "check": "test_reissued_display_order_changes_live_menu_and_reopens_an_omitted_action",
+      "criterion": "同号重发调整显示目录时，暂时移出的动作要从菜单、快照和单项查询一起消失。目录排回旧动作再加入一个此前没展示的动作后，桌面与交班都按最新顺序完整显示。"
+    },
+    {
+      "check": "test_branch_replaces_both_grants_and_bases_of_a_role",
+      "criterion": "分部替换岗位时，原岗位的动作和上级同时撤下。再把该岗位换成空对象，手机不再列任何动作，快照计数变为零。"
+    },
+    {
+      "check": "test_branch_can_replace_publication_without_changing_issue_labels",
+      "criterion": "发行文件内容被原子替换、名册与岗位发行号却仍相同时，已有会话的单项查询和快照也要反映新发行。"
+    },
+    {
+      "check": "test_exact_switch_between_overlapping_relief_teams",
+      "criterion": "上一项临时授权结束、另一项同时开始时，两边都有的动作进 `kept`，只在旧班的进 `lost`，只在新班的进 `gained`。",
+      "challenge": true,
+      "mechanism": "交接边界同时拆分新增、撤下和两班共用的动作"
+    },
+    {
+      "check": "test_handset_issues_use_legacy_comparison_fields",
+      "criterion": "旧手持交班返回 `organisation/badge/roster/revision/from/to/add/remove/keep`。后三个列表按同样顺序，但每项形如 `{\"code\":\"动作\"}`，当前班与目标班相同时只会有保留项。"
+    },
+    {
+      "check": "test_worklist_merges_two_journals_in_business_order_and_excludes_future_changes",
+      "criterion": "两端交来的晚到开件单与重复纸条按业务班次和流水合账；查不同班时不带入未来的结件。"
+    },
+    {
+      "check": "test_closed_ticket_reopens_for_its_last_actual_holder",
+      "criterion": "结件、关单期间迟到的转交、原件复开串起来，工单回到最后一次实际持有人。"
+    },
+    {
+      "check": "test_temporary_station_menu_changes_work_buckets_at_the_target_shift",
+      "criterion": "在临调首班、末班和撤下岗位时，保留实际领件并按目标班的岗位动作分单，在线菜单仍照当前班。"
+    },
+    {
+      "check": "test_handset_reprints_an_old_slip_in_opening_order_after_transfers",
+      "criterion": "旧机按纸条打印本人可做和暂存的工单，后交入的老单保留最初开件位置。"
+    },
+    {
+      "check": "test_corrected_release_with_unchanged_issue_numbers_updates_history_and_local_menu",
+      "criterion": "部门同版号更正待办流水和岗位定义后，再查旧班和现班，两张表都按此次完整发行计算。"
+    }
+  ],
+  "retry_focus": [
+    [
+      "把一张开件单、转交和结件按真实班次排好。对比同一流水先从网页到达、再由纸条补送时的领件单。",
+      "用两个班次查看同一批还未结清的单。临时兼岗会改变这一班能做的工作，原件的持有人并没有因此转交。"
+    ],
+    [
+      "取一张先转交后结件的单，关单期间再来一张转交，然后复开。按第一次开件的先后插回打印清单。",
+      "让分部用相同版号重新发一套岗位和单据，再分别打印旧机当班单和网页往班单。两种数据都该来自本次发行。"
+    ]
+  ]
+}

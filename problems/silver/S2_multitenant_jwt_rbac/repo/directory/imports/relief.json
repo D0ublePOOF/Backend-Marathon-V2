@@ -1,0 +1,14 @@
+{
+  "user": "jane",
+  "roles": [],
+  "shift": 9,
+  "relief": [
+    {
+      "from": 9,
+      "until": 12,
+      "actions": [
+        "report"
+      ]
+    }
+  ]
+}

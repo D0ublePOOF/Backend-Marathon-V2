@@ -1,0 +1,56 @@
+{
+  "roster": 1,
+  "edition": 1,
+  "catalog": {
+    "display": [
+      "report",
+      "draft",
+      "review",
+      "publish"
+    ],
+    "roles": {
+      "writer": {
+        "actions": [
+          "draft"
+        ]
+      },
+      "proof": {
+        "actions": [
+          "review"
+        ]
+      },
+      "editor": {
+        "actions": [
+          "publish"
+        ],
+        "includes": [
+          "proof"
+        ]
+      },
+      "deputy": {
+        "actions": [],
+        "includes": [
+          "editor"
+        ]
+      },
+      "auditor": {
+        "actions": [
+          "report"
+        ]
+      }
+    }
+  },
+  "tenants": {
+    "east": {
+      "members": [
+        {
+          "user": "ann",
+          "roles": [
+            "writer"
+          ],
+          "shift": 12
+        }
+      ]
+    }
+  }
+}

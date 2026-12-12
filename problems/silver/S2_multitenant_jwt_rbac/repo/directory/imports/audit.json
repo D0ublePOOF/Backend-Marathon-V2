@@ -1,0 +1,11 @@
+{
+  "user": "wen",
+  "roles": [
+    "auditor",
+    "writer"
+  ],
+  "withdrawn": [
+    "draft"
+  ],
+  "shift": 3
+}
