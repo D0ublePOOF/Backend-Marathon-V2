@@ -1,0 +1,4 @@
+* -text
+*.md linguist-documentation
+**/vendor/** linguist-vendored
+**/legacy_upstream/** linguist-vendored

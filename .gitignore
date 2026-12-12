@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+node_modules/
+*.class
+*.o
+*.exe
+/data/*.db*
+/config/
+/temp_results/
+/runtime_sandboxes/
+.DS_Store
